@@ -1,6 +1,6 @@
 cask "removemacai" do
-  version "1.9.0"
-  sha256 "a3a6c321067adf262b339907b4496e3f59d2efe5fe808be97548143135172288"
+  version "1.9.1"
+  sha256 "b4aa351e5f8d37bca2e393418697f608bd8c2b620d2bc0e9e586d1d545a32bee"
 
   url "https://github.com/MotoBwi/RemoveMacAI/releases/download/v#{version}/RemoveMacAI-#{version}.dmg"
   name "RemoveMacAI"
