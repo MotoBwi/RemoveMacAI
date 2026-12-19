@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2
+
+- Closing the window with the menu bar icon on now leaves RemoveMacAI only in the menu bar. The Dock icon comes back when the window opens again, and Quit removes it everywhere.
+
 ## 1.9.1
 
 - The menu bar health check now lists each issue with what it found, and clicking one opens the page that fixes it.

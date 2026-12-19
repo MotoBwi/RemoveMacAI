@@ -402,6 +402,10 @@ func selfTest() -> Bool {
   check(Permissions.standInPath(for: "com.bad/../x y").hasPrefix(Storage.home + "/Applications/RemoveMacAI Cleanup ")
     && !Permissions.standInPath(for: "com.bad/../x y").dropFirst((Storage.home + "/Applications/").count).contains("/"),
     "a stand-in app stays inside ~/Applications whatever the bundle id holds")
+  // Dock icon: gone while only the menu bar icon is left, back with the window.
+  check(!AppDelegate.shouldShowInDock(mainWindowOpen: false, menuBarIcon: true)
+    && AppDelegate.shouldShowInDock(mainWindowOpen: true, menuBarIcon: true)
+    && AppDelegate.shouldShowInDock(mainWindowOpen: false, menuBarIcon: false), "a closed window leaves the app only in the menu bar")
   // Menu bar: each health check problem opens the page that fixes it.
   check(MenuBarGuardView.page(for: "leftover-background-items") == .background
     && MenuBarGuardView.page(for: "leftover-permissions") == .permissions

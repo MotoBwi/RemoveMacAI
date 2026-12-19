@@ -80,6 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       _ = try? reopen.sendEvent(options: [.noReply], timeout: 1)
     }
     Pro.repairAgents()
+    watchMainWindow()
     #if DEBUG
       if let dir = ProcessInfo.processInfo.environment["REMOVEMACAI_SNAPSHOTS"] { Snapshots.run(into: dir) }
     #endif
@@ -87,6 +88,44 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
   func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
     !MenuBarGuardView.isEnabled()
+  }
+
+  /// With the menu bar icon on, closing the window leaves the app only in the
+  /// menu bar: its Dock icon goes away and comes back when a window opens again.
+  private func watchMainWindow() {
+    let center = NotificationCenter.default
+    center.addObserver(forName: NSWindow.willCloseNotification, object: nil, queue: .main) { note in
+      let closing = note.object as? NSWindow
+      DispatchQueue.main.async { AppDelegate.updateDockIcon(ignoring: closing) }
+    }
+    center.addObserver(forName: NSWindow.didBecomeKeyNotification, object: nil, queue: .main) { note in
+      guard let window = note.object as? NSWindow, AppDelegate.isMainWindow(window) else { return }
+      AppDelegate.showInDock()
+    }
+  }
+
+  static func isMainWindow(_ window: NSWindow) -> Bool {
+    window.canBecomeMain && !(window is NSPanel)
+  }
+
+  /// The Dock icon is shown while a main window is open, or when there is no menu bar icon to come back to.
+  static func shouldShowInDock(mainWindowOpen: Bool, menuBarIcon: Bool) -> Bool {
+    mainWindowOpen || !menuBarIcon
+  }
+
+  static func updateDockIcon(ignoring closing: NSWindow? = nil) {
+    let open = NSApp.windows.contains { $0 !== closing && $0.isVisible && isMainWindow($0) }
+    if shouldShowInDock(mainWindowOpen: open, menuBarIcon: MenuBarGuardView.isEnabled()) {
+      showInDock()
+    } else if NSApp.activationPolicy() != .accessory {
+      NSApp.setActivationPolicy(.accessory)
+    }
+  }
+
+  static func showInDock() {
+    guard NSApp.activationPolicy() != .regular else { return }
+    NSApp.setActivationPolicy(.regular)
+    NSApp.activate(ignoringOtherApps: true)
   }
 
   /// Asks GitHub for the latest release, only when chosen from the menu.

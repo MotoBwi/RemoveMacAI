@@ -108,6 +108,8 @@ struct MenuBarGuardView: View {
       VStack(spacing: 4) {
         menuButton("Hide Menu Bar Icon", systemImage: "eye.slash") {
           UserDefaults.standard.set(false, forKey: Self.enabledKey)
+          // Without the menu bar icon the app needs its window and Dock icon to stay reachable.
+          if !NSApp.windows.contains(where: { $0.isVisible && AppDelegate.isMainWindow($0) }) { openMainWindow() }
         }
         menuButton("Quit RemoveMacAI", systemImage: "power") {
           NSApp.terminate(nil)
@@ -149,6 +151,7 @@ struct MenuBarGuardView: View {
   }
 
   private func openMainWindow() {
+    AppDelegate.showInDock()
     openWindow(id: "main")
     NSApp.activate(ignoringOtherApps: true)
   }
