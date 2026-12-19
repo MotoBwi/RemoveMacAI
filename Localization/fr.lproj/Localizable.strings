@@ -673,3 +673,14 @@
 "Archives" = "Archives";
 "Disk Images" = "Images disque";
 "Other Files" = "Autres fichiers";
+
+/* Ghost Files */
+"Ghost Files" = "Fichiers fantômes";
+"Data left behind by uninstalled apps" = "Données laissées par des apps désinstallées";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "Recherche dans votre Bibliothèque les fichiers portant le nom d’apps qui ne sont plus installées. Les fichiers Apple, RemoveMacAI et les dossiers partagés sont ignorés, et rien ne bouge tant que vous ne les choisissez pas.";
+"Folder" = "Dossier";
+"All Folders" = "Tous les dossiers";
+"Looking through Library…" = "Analyse de la Bibliothèque…";
+"No leftover files found." = "Aucun fichier résiduel trouvé.";
+"%lld items, %@ in all" = "%lld éléments, %@ au total";
+"Move %lld items to the Trash?" = "Placer %lld éléments dans la Corbeille ?";

@@ -957,6 +957,115 @@ struct LargeFilesView: View {
   }
 }
 
+struct GhostFilesView: View {
+  @Environment(AppModel.self) private var model
+  @State private var folder: String?
+  @State private var confirming = false
+
+  var folders: [String] {
+    Array(Set(model.ghostFiles.map(\.folder))).sorted()
+  }
+
+  var shown: [GhostFile] {
+    model.ghostFiles.filter { folder == nil || $0.folder == folder }
+  }
+
+  var body: some View {
+    Form {
+      Section {
+        HStack(alignment: .top, spacing: 14) {
+          Image(systemName: "questionmark.folder").font(.title).foregroundStyle(.tint)
+          VStack(alignment: .leading, spacing: 3) {
+            Text("Data left behind by uninstalled apps").font(.headline)
+            Text("Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it.")
+              .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          }
+          Spacer()
+          if model.scanningGhostFiles { ProgressView().controlSize(.small) } else { Button("Scan Again") { model.scanGhostFiles() } }
+        }
+        .padding(.vertical, 4)
+        if !folders.isEmpty {
+          Picker("Folder", selection: $folder) {
+            Text("All Folders").tag(String?.none)
+            ForEach(folders, id: \.self) { Text(L($0)).tag(String?.some($0)) }
+          }
+        }
+      }
+
+      Section {
+        if model.scanningGhostFiles && model.ghostFiles.isEmpty {
+          HStack {
+            ProgressView().controlSize(.small)
+            Text("Looking through Library…").foregroundStyle(.secondary)
+          }
+        } else if model.ghostFilesScanned && shown.isEmpty {
+          Text("No leftover files found.").foregroundStyle(.secondary)
+        }
+        ForEach(shown) { file in row(file) }
+      } header: {
+        if !shown.isEmpty {
+          Text("\(shown.count) items, \(UISize.of(shown.reduce(0) { $0 + $1.bytes })) in all").textCase(nil)
+        }
+      }
+
+      Section {
+        HStack {
+          if let message = model.ghostFilesMessage {
+            Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          } else {
+            Text(model.ghostFilesChosen.isEmpty
+              ? "Nothing selected"
+              : "Selected: \(UISize.of(model.chosenGhostFiles.reduce(0) { $0 + $1.bytes }))").monospacedDigit()
+          }
+          Spacer()
+          if model.trashingGhostFiles { ProgressView().controlSize(.small) }
+          Button("Move to Trash…") { confirming = true }
+            .buttonStyle(.borderedProminent)
+            .disabled(model.ghostFilesChosen.isEmpty || model.trashingGhostFiles)
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("Ghost Files")
+    .task { if !model.ghostFilesScanned && !model.scanningGhostFiles { model.scanGhostFiles() } }
+    .confirmationDialog("Move \(model.chosenGhostFiles.count) items to the Trash?", isPresented: $confirming) {
+      Button("Move to Trash", role: .destructive) { model.trashChosenGhostFiles() }
+    } message: {
+      Text("That is \(UISize.of(model.chosenGhostFiles.reduce(0) { $0 + $1.bytes })). You can put them back from the Trash until you empty it.")
+    }
+  }
+
+  func row(_ file: GhostFile) -> some View {
+    HStack(spacing: 10) {
+      Toggle("", isOn: Binding(
+        get: { model.ghostFilesChosen.contains(file.id) },
+        set: { if $0 { model.ghostFilesChosen.insert(file.id) } else { model.ghostFilesChosen.remove(file.id) } }
+      ))
+      .toggleStyle(.checkbox)
+      .labelsHidden()
+      VStack(alignment: .leading, spacing: 2) {
+        Text(file.bundleID).lineLimit(1).truncationMode(.middle)
+        Text(shortPath(file.path))
+          .font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+      }
+      Spacer()
+      Text(UISize.of(file.bytes)).monospacedDigit().foregroundStyle(.secondary)
+      Button {
+        NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file.path)])
+      } label: {
+        Image(systemName: "magnifyingglass")
+      }
+      .buttonStyle(.borderless)
+      .help("Show in Finder")
+    }
+    .padding(.vertical, 2)
+  }
+
+  func shortPath(_ path: String) -> String {
+    path.hasPrefix(Storage.home + "/") ? "~" + path.dropFirst(Storage.home.count) : path
+  }
+}
+
 struct UninstallView: View {
   @Environment(AppModel.self) private var model
   @State private var search = ""
@@ -1106,19 +1215,30 @@ struct ChangesView: View {
         }
       }
       Section("Other changes") {
-        let entries = model.journal.entries.sorted { $0.value.date > $1.value.date }
-        if entries.isEmpty {
+        let rows = groupedEntries
+        if rows.isEmpty {
           Text("None.").foregroundStyle(.secondary)
         }
-        ForEach(entries, id: \.key) { key, entry in
-          LabeledContent {
-            Text(entry.date, style: .date).foregroundStyle(.secondary)
-          } label: {
+        ForEach(rows) { row in
+          HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
-              Text(title(entry.tweak))
-              Text(key).font(.caption.monospaced()).foregroundStyle(.tertiary)
+              Text(title(row.id))
+              ForEach(row.keys, id: \.self) { key in
+                Text(key).font(.caption.monospaced()).foregroundStyle(.tertiary)
+              }
+            }
+            Spacer()
+            Text(row.date, style: .date).foregroundStyle(.secondary)
+            if Engine.canRevert(row.id) {
+              if model.undoingID == row.id {
+                ProgressView().controlSize(.small)
+              } else {
+                Button(L("Undo")) { model.undoItem(row.id) }
+                  .disabled(model.undoingID != nil)
+              }
             }
           }
+          .padding(.vertical, 2)
         }
       }
       Section {
@@ -1127,7 +1247,7 @@ struct ChangesView: View {
             .foregroundStyle(.secondary)
           Spacer()
           Button("Undo Everything…", role: .destructive) { confirming = true }
-            .disabled(!model.snapshot.profile.on && model.journal.entries.isEmpty)
+            .disabled((!model.snapshot.profile.on && model.journal.entries.isEmpty) || model.undoingID != nil)
         }
       }
     }
@@ -1138,6 +1258,23 @@ struct ChangesView: View {
     } message: {
       Text("macOS asks you to remove the profile in System Settings. Deleted models download again when a feature needs them, and files in the Trash stay there.")
     }
+  }
+
+  private struct EntryGroup: Identifiable {
+    let id: String
+    let keys: [String]
+    let date: Date
+  }
+
+  private var groupedEntries: [EntryGroup] {
+    Dictionary(grouping: model.journal.entries, by: { $0.value.tweak })
+      .map { id, items in
+        EntryGroup(
+          id: id,
+          keys: items.map(\.key).sorted(),
+          date: items.map(\.value.date).max() ?? .distantPast)
+      }
+      .sorted { $0.date != $1.date ? $0.date > $1.date : $0.id < $1.id }
   }
 
   func title(_ id: String) -> String {

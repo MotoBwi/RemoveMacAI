@@ -43,6 +43,7 @@ struct DetailView: View {
     case .permissions: PermissionsView()
     case .storage: StorageView()
     case .largeFiles: LargeFilesView()
+    case .ghostFiles: GhostFilesView()
     case .uninstall: UninstallView()
     case .changes: ChangesView()
     case .pro: ProView()
@@ -76,6 +77,7 @@ struct Sidebar: View {
         Section("Clean Up") {
           row(.storage)
           row(.largeFiles)
+          row(.ghostFiles)
           row(.uninstall)
           row(.changes)
         }

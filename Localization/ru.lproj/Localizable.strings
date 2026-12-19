@@ -673,3 +673,14 @@
 "Archives" = "Архивы";
 "Disk Images" = "Образы дисков";
 "Other Files" = "Другие файлы";
+
+/* Ghost Files */
+"Ghost Files" = "Фантомные файлы";
+"Data left behind by uninstalled apps" = "Данные от удалённых приложений";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "Ищет в вашей Библиотеке файлы с именами приложений, которых больше нет на Mac. Файлы Apple, RemoveMacAI и общие папки пропускаются, и ничего не перемещается без вашего выбора.";
+"Folder" = "Папка";
+"All Folders" = "Все папки";
+"Looking through Library…" = "Поиск в Библиотеке…";
+"No leftover files found." = "Оставшихся файлов не найдено.";
+"%lld items, %@ in all" = "%lld объектов, всего %@";
+"Move %lld items to the Trash?" = "Переместить %lld объектов в Корзину?";

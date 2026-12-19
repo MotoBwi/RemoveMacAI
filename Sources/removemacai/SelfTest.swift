@@ -432,6 +432,32 @@ func selfTest() -> Bool {
   check(largeFound == ["Downloads/more/bigger.iso", "Downloads/big.zip", "top.mp4"]
     || largeFound == ["Downloads/more/bigger.iso", "top.mp4", "Downloads/big.zip"],
     "the scan finds big files biggest first and skips Library, hidden folders, apps and small files")
+  // Ghost Files: reverse-DNS bundle ID parsing and safe scanning.
+  check(GhostFiles.bundleID(from: "com.example.gone.plist") == "com.example.gone"
+    && GhostFiles.bundleID(from: "org.vendor.app.savedState") == "org.vendor.app"
+    && GhostFiles.bundleID(from: "com.apple.Safari.plist") == nil
+    && GhostFiles.bundleID(from: "io.github.motobwi.removemacai.app.plist") == nil
+    && GhostFiles.bundleID(from: "group.com.example.shared") == nil
+    && GhostFiles.bundleID(from: "Google") == nil,
+    "ghost files only check third-party reverse-DNS bundle identifiers")
+  check(GhostFiles.belongsToInstalled("com.example.app.helper", installed: ["com.example.app"])
+    && !GhostFiles.belongsToInstalled("com.example.app2", installed: ["com.example.app"]),
+    "helpers of installed apps stay protected while other apps stay detectable")
+  let ghostHome = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-ghost-\(UUID().uuidString)").path
+  defer { try? fm.removeItem(atPath: ghostHome) }
+  for rel in ["Library/Application Support/com.example.gone", "Library/Preferences", "Library/Caches/com.example.installed", "Library/Caches/com.apple.Safari", "Library/Caches/Google"] {
+    try? fm.createDirectory(atPath: ghostHome + "/" + rel, withIntermediateDirectories: true)
+  }
+  fm.createFile(atPath: ghostHome + "/Library/Application Support/com.example.gone/data.bin", contents: Data(count: 8_192))
+  fm.createFile(atPath: ghostHome + "/Library/Preferences/com.example.gone.plist", contents: Data(count: 4_096))
+  fm.createFile(atPath: ghostHome + "/Library/Caches/com.example.installed/cache.bin", contents: Data(count: 4_096))
+  fm.createFile(atPath: ghostHome + "/Library/Caches/com.apple.Safari/cache.bin", contents: Data(count: 4_096))
+  fm.createFile(atPath: ghostHome + "/Library/Caches/Google/data.bin", contents: Data(count: 4_096))
+  let ghostFound = GhostFiles.scan(in: ghostHome, installed: ["com.example.installed"], isKnownInstalled: { _ in false })
+  check(ghostFound.count == 2
+    && Set(ghostFound.map(\.bundleID)) == ["com.example.gone"]
+    && ghostFound.allSatisfy { $0.bytes > 0 },
+    "ghost scan finds only orphaned reverse-DNS app data and skips installed, Apple and plain folders")
   // Uninstaller: what counts as an app's leftover.
   let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
   check(Uninstaller.matches("com.google.Chrome.plist", bundleID: chrome.bundleID, name: chrome.name), "a preferences file named after the bundle id is a leftover")
@@ -603,6 +629,8 @@ func selfTest() -> Bool {
       case "bootout":
         if failStop { return .init(status: 5, output: "stop failed") }
         running.remove(label)
+      case "bootstrap":
+        break
       default: return .init(status: 1, output: "unexpected launchctl operation")
       }
       return .init(status: 0, output: "")
@@ -640,6 +668,25 @@ func selfTest() -> Bool {
       check(Engine.revertAll().isEmpty && disabled == ["com.example.unrelated"]
         && Engine.loadJournal().entries.isEmpty && Snapshot().state(tweak) == .notApplied,
         "retry restores all Music launch entries and leaves unrelated jobs alone")
+      // Per-item undo restores only the chosen tweak and leaves other journal entries untouched.
+      var singleJournal = Engine.Journal()
+      let otherTweak = Tweaks.tweak("media-keys")!
+      check(Engine.apply(tweak, journal: &singleJournal).isEmpty
+        && Engine.apply(otherTweak, journal: &singleJournal).isEmpty,
+        "applying two tweaks records both in the journal")
+      Engine.save(singleJournal)
+      check(Engine.canRevert(tweak.id) && Engine.canRevert("background:gui/com.example.agent")
+        && !Engine.canRevert("removed-tweak"),
+        "canRevert accepts known tweaks and background items only")
+      check(Engine.revertItem(tweak.id).isEmpty
+        && disabled.contains("com.apple.rcd")
+        && !disabled.contains(second)
+        && Set(Engine.loadJournal().entries.values.map(\.tweak)) == [otherTweak.id],
+        "revertItem undoes only the selected tweak and leaves other entries intact")
+      check(Engine.revertItem(otherTweak.id).isEmpty
+        && disabled == ["com.example.unrelated"]
+        && Engine.loadJournal().entries.isEmpty,
+        "revertItem restores the remaining tweak cleanly")
       journal = Engine.Journal()
       disabled.insert(second)
       check(Engine.apply(tweak, journal: &journal).isEmpty && Engine.apply(tweak, journal: &journal).isEmpty
@@ -768,6 +815,10 @@ func selfTest() -> Bool {
   var rootOwned = StorageItem(id: "test", title: "test", detail: "")
   rootOwned.paths = ["/usr"]
   check(Pro.ownPaths(rootOwned).paths.isEmpty, "the weekly clean-up skips files another user owns, so it never asks for a password")
+  check(Pro.cleanableItems.map(\.id) == Pro.cleanable
+    && Pro.cleanableItems.allSatisfy { !$0.title.isEmpty }
+    && Set(Pro.cleanableItems.map(\.id)).count == Pro.cleanable.count,
+    "weekly clean-up items keep unique IDs and non-empty titles")
 
   do {
     let real = (KnowledgeGraph.folder, KnowledgeGraph.entities, KnowledgeGraph.stopServices, KnowledgeGraph.startService)

@@ -81,6 +81,7 @@ The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar br
 | Typing | Autocorrect, smart quotes and dashes, the double-space period, automatic capitals, the accent menu on held keys |
 | Background items | Updaters and helpers other apps install, such as Google's updater, shown with what they run and switched off one by one |
 | App Permissions | Which apps may use the camera, microphone, screen recording, Full Disk Access, Accessibility, Input Monitoring, Automation, your files, contacts, calendars, photos and more. Flags permissions left behind by apps that are gone, and takes one back so the app has to ask again. |
+| Ghost Files | Finds files in `~/Library` left behind by uninstalled third-party apps, skipping Apple files, RemoveMacAI and shared folders, and moves what you pick to the Trash. |
 | Uninstall Apps | Any app in Applications together with what it left in Library: settings, caches, containers, saved state, logs and its background items. Apple's apps are never listed. |
 | Storage | Old macOS installers, aerial wallpaper videos, iPhone and iPad update files, Xcode build data and device support, unavailable simulators, app caches, Time Machine local snapshots, and Apple's optional apps (GarageBand and its sound library, iMovie, Keynote, Numbers, Pages) |
 
@@ -109,6 +110,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
 | `removemacai update [--yes]` | Download the latest release, check its checksum, signature and notarization, and install it over this app |
 | `removemacai large-files [--min <MB>]` | List the biggest files in your home folder, biggest first |
+| `removemacai ghosts [--clean-up] [--dry-run] [--yes]` | List or move to the Trash data left in `~/Library` by uninstalled apps |
 | `removemacai permissions --clean-up [--yes]` | Remove permissions that apps no longer on this Mac left behind |
 | `removemacai permissions [--json]` | List which apps were given each privacy permission |
 | `removemacai uninstall [<app>]` | List apps you can uninstall; name one to move it and its leftovers to the Trash (`--dry-run` shows them first) |

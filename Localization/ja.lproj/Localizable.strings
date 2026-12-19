@@ -672,3 +672,14 @@
 "Archives" = "アーカイブ";
 "Disk Images" = "ディスクイメージ";
 "Other Files" = "その他のファイル";
+
+/* Ghost Files */
+"Ghost Files" = "残存ファイル";
+"Data left behind by uninstalled apps" = "アンインストール済みアプリが残したデータ";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "Library 内から、もうインストールされていないアプリ名のファイルを探します。Apple のファイル、RemoveMacAI、共有フォルダは除外され、選ぶまで移動されません。";
+"Folder" = "フォルダ";
+"All Folders" = "すべてのフォルダ";
+"Looking through Library…" = "Library を検索中…";
+"No leftover files found." = "残存ファイルは見つかりませんでした。";
+"%lld items, %@ in all" = "%lld 項目、合計 %@";
+"Move %lld items to the Trash?" = "%lld 項目をゴミ箱に入れますか？";

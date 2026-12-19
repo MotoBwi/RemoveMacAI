@@ -673,3 +673,14 @@
 "Archives" = "आर्काइव";
 "Disk Images" = "डिस्क इमेज";
 "Other Files" = "दूसरी फ़ाइलें";
+
+/* Ghost Files */
+"Ghost Files" = "घोस्ट फ़ाइलें";
+"Data left behind by uninstalled apps" = "हटाए गए ऐप्स का बचा डेटा";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "आपकी Library में उन ऐप्स की फ़ाइलें ढूँढता है जो अब इंस्टॉल नहीं हैं। Apple फ़ाइलें, RemoveMacAI और शेयर किए गए फ़ोल्डर छोड़े जाते हैं, और आपके चुने बिना कुछ नहीं हटाया जाता।";
+"Folder" = "फ़ोल्डर";
+"All Folders" = "सभी फ़ोल्डर";
+"Looking through Library…" = "Library देखी जा रही है…";
+"No leftover files found." = "कोई बची हुई फ़ाइल नहीं मिली।";
+"%lld items, %@ in all" = "%lld आइटम, कुल %@";
+"Move %lld items to the Trash?" = "%lld आइटम ट्रैश में भेजें?";

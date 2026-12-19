@@ -27,6 +27,8 @@ let usage = """
     removemacai permissions [--json]      which apps may use the camera, microphone, screen, files and more
     removemacai permissions --clean-up [--yes]  remove permissions left by apps that are gone
     removemacai large-files [--min <MB>]  the biggest files in your home folder
+    removemacai ghosts [--clean-up] [--dry-run] [--yes]
+                                          data left in Library by uninstalled apps
     removemacai uninstall [<app>] [--dry-run] [--yes]
                                           remove an app and what it left in Library
     removemacai export <file.mobileconfig> [--preset p] [<names>] [--keep a,b] [--no-ai]
@@ -66,7 +68,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "large-files", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "large-files", "ghosts", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -207,6 +209,14 @@ case "large-files":
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   if let extra = args.first { Term.fail("unexpected argument \(extra)") }
   exit(LargeFiles.command(minimumMB: minimum) ? 0 : 1)
+case "ghosts":
+  args.removeFirst()
+  let cleanUp = flag("--clean-up")
+  let dryRun = flag("--dry-run")
+  let yes = flag("--yes") || flag("-y")
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  exit(GhostFiles.command(cleanUp: cleanUp, dryRun: dryRun, yes: yes) ? 0 : 1)
 case "uninstall":
   args.removeFirst()
   let dryRun = flag("--dry-run")

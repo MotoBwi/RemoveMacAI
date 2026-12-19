@@ -673,3 +673,14 @@
 "Archives" = "압축 파일";
 "Disk Images" = "디스크 이미지";
 "Other Files" = "기타 파일";
+
+/* Ghost Files */
+"Ghost Files" = "잔여 파일";
+"Data left behind by uninstalled apps" = "삭제된 앱이 남긴 데이터";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "Library 안에서 더 이상 설치되어 있지 않은 앱 이름의 파일을 찾습니다. Apple 파일, RemoveMacAI, 공유 폴더는 건너뛰며 선택하기 전에는 아무것도 이동하지 않습니다.";
+"Folder" = "폴더";
+"All Folders" = "모든 폴더";
+"Looking through Library…" = "Library 살펴보는 중…";
+"No leftover files found." = "남아 있는 파일이 없습니다.";
+"%lld items, %@ in all" = "%lld개 항목, 총 %@";
+"Move %lld items to the Trash?" = "%lld개 항목을 휴지통으로 이동할까요?";

@@ -672,3 +672,14 @@
 "Archives" = "Arşivler";
 "Disk Images" = "Disk Görüntüleri";
 "Other Files" = "Diğer Dosyalar";
+
+/* Ghost Files */
+"Ghost Files" = "Kalıntı Dosyalar";
+"Data left behind by uninstalled apps" = "Kaldırılan uygulamaların bıraktığı veriler";
+"Looks inside your Library for files named after apps that are no longer installed. Apple files, RemoveMacAI, and shared folders are skipped, and nothing moves until you pick it." = "Library klasörünüzde artık yüklü olmayan uygulamaların adını taşıyan dosyaları arar. Apple dosyaları, RemoveMacAI ve paylaşılan klasörler atlanır ve siz seçmeden hiçbir şey taşınmaz.";
+"Folder" = "Klasör";
+"All Folders" = "Tüm Klasörler";
+"Looking through Library…" = "Library taranıyor…";
+"No leftover files found." = "Kalıntı dosya bulunamadı.";
+"%lld items, %@ in all" = "%lld öğe, toplam %@";
+"Move %lld items to the Trash?" = "%lld öğe Çöp Sepeti’ne taşınsın mı?";

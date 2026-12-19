@@ -23,7 +23,13 @@ enum Pro {
 
   /// Storage items a weekly clean-up may move. All of them rebuild or download
   /// again on their own, and they all go to the Trash.
-  static let cleanable = ["derived-data", "device-support", "ios-firmware", "installers"]
+  static let cleanableItems: [(id: String, title: String)] = [
+    ("derived-data", "Xcode build data"),
+    ("device-support", "Xcode device support"),
+    ("ios-firmware", "iPhone and iPad updates"),
+    ("installers", "macOS installers"),
+  ]
+  static let cleanable = cleanableItems.map(\.id)
 
   struct State: Codable, Equatable {
     var key: String?

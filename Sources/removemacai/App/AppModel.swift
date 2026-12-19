@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, uninstall, changes, pro
+  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, ghostFiles, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -14,6 +14,7 @@ enum Page: Hashable {
     case .permissions: return "App Permissions"
     case .storage: return "Storage"
     case .largeFiles: return "Large Files"
+    case .ghostFiles: return "Ghost Files"
     case .uninstall: return "Uninstall Apps"
     case .changes: return "Undo"
     case .pro: return "RemoveMacAI Pro"
@@ -29,6 +30,7 @@ enum Page: Hashable {
     case .permissions: return "hand.raised"
     case .storage: return "internaldrive"
     case .largeFiles: return "doc.badge.ellipsis"
+    case .ghostFiles: return "questionmark.folder"
     case .uninstall: return "trash"
     case .changes: return "arrow.uturn.backward"
     case .pro: return "star.circle"
@@ -371,6 +373,21 @@ final class AppModel {
 
   // MARK: undo
 
+  var undoingID: String?
+
+  func undoItem(_ id: String) {
+    guard undoingID == nil else { return }
+    undoingID = id
+    Task.detached(priority: .userInitiated) {
+      let problems = Engine.revertItem(id)
+      await MainActor.run {
+        self.undoingID = nil
+        self.reload(resetChoices: true)
+        if !problems.isEmpty { self.run = .finished(problems: problems, freed: nil) }
+      }
+    }
+  }
+
   func undoEverything() {
     run = .working("Undoing changes")
     cancelWait = false
@@ -518,6 +535,49 @@ final class AppModel {
         var message = String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
         if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
         self.largeFilesMessage = message
+      }
+    }
+  }
+
+  // MARK: ghost files
+
+  var ghostFiles: [GhostFile] = []
+  var ghostFilesChosen: Set<String> = []
+  var scanningGhostFiles = false
+  var ghostFilesScanned = false
+  var trashingGhostFiles = false
+  var ghostFilesMessage: String?
+
+  func scanGhostFiles() {
+    scanningGhostFiles = true
+    ghostFilesMessage = nil
+    Task.detached(priority: .userInitiated) {
+      let files = GhostFiles.scan()
+      await MainActor.run {
+        self.ghostFiles = files
+        self.ghostFilesChosen = self.ghostFilesChosen.intersection(Set(files.map(\.id)))
+        self.scanningGhostFiles = false
+        self.ghostFilesScanned = true
+      }
+    }
+  }
+
+  var chosenGhostFiles: [GhostFile] { ghostFiles.filter { ghostFilesChosen.contains($0.id) } }
+
+  func trashChosenGhostFiles() {
+    let chosen = chosenGhostFiles
+    guard !chosen.isEmpty else { return }
+    trashingGhostFiles = true
+    Task.detached(priority: .userInitiated) {
+      let result = GhostFiles.trash(chosen)
+      await MainActor.run {
+        let moved = Set(chosen.map(\.id))
+        self.ghostFiles.removeAll { moved.contains($0.id) && !FileManager.default.fileExists(atPath: $0.path) }
+        self.ghostFilesChosen = []
+        self.trashingGhostFiles = false
+        var message = String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
+        if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
+        self.ghostFilesMessage = message
       }
     }
   }

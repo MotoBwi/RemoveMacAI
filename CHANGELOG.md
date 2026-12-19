@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.0
+
+- New Ghost Files page and `removemacai ghosts` command. It scans `~/Library` for files left behind by uninstalled third-party apps, skips Apple files, RemoveMacAI, and shared folders, and moves selected items to the Trash (`--clean-up`, `--dry-run`, `--yes`).
+- Per-item Undo on the Undo page. Recorded changes are grouped by tweak with an individual Undo button next to each one.
+- Sunday clean-up checkboxes on the Pro page so you can choose which rebuildable items (`derived-data`, `device-support`, `ios-firmware`, `installers`) run every week.
+
 ## 1.6.1
 
 - Copies installed with Homebrew now update themselves too, with Install and Restart. The Homebrew cask says so with `auto_updates true`, so `brew upgrade` leaves the app to update itself.

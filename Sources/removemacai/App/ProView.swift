@@ -22,6 +22,22 @@ struct ProView: View {
         Toggle("Clean up every Sunday", isOn: Binding(
           get: { !state.weeklyClean.isEmpty },
           set: { on in change { Pro.setWeeklyClean(on ? Pro.cleanable : []) } }))
+        if !state.weeklyClean.isEmpty {
+          VStack(alignment: .leading, spacing: 8) {
+            ForEach(Pro.cleanableItems, id: \.id) { item in
+              Toggle(L(item.title), isOn: Binding(
+                get: { state.weeklyClean.contains(item.id) },
+                set: { on in
+                  var selected = Set(state.weeklyClean)
+                  if on { selected.insert(item.id) } else { selected.remove(item.id) }
+                  change { Pro.setWeeklyClean(Pro.cleanable.filter(selected.contains)) }
+                }))
+                .toggleStyle(.checkbox)
+            }
+          }
+          .padding(.leading, 18)
+          .padding(.vertical, 2)
+        }
         Text("The clean-up moves Xcode build data and device support, iPhone and iPad updates, and old macOS installers to the Trash. It never asks for your password.")
           .font(.caption).foregroundStyle(.secondary)
           .fixedSize(horizontal: false, vertical: true)

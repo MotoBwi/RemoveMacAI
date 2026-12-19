@@ -371,6 +371,29 @@ enum Engine {
     return problems
   }
 
+  static func canRevert(_ id: String) -> Bool {
+    Tweaks.tweak(id) != nil || id.hasPrefix("background:")
+  }
+
+  private static func revertID(_ id: String, journal: inout Journal) -> (problems: [String], restart: [String]) {
+    if let tweak = Tweaks.tweak(id) {
+      return (revert(tweak, journal: &journal), tweak.restart)
+    } else if id.hasPrefix("background:") {
+      return (BackgroundItems.revert(id, journal: &journal), [])
+    }
+    return ([], [])
+  }
+
+  /// Undoes one item from the journal (a tweak or a background item).
+  static func revertItem(_ id: String) -> [String] {
+    var journal = loadJournal()
+    if let blocked = journalBlocked { return [blocked] }
+    let (problems, restart) = revertID(id, journal: &journal)
+    save(journal)
+    Shell.restart(restart)
+    return problems
+  }
+
   /// Undoes every change in the journal, including ones from tweaks that
   /// are no longer in the catalog.
   static func revertAll() -> [String] {
@@ -380,12 +403,9 @@ enum Engine {
     let ids = Set(journal.entries.values.map(\.tweak))
     var restart: [String] = []
     for id in ids.sorted() {
-      if let tweak = Tweaks.tweak(id) {
-        problems += revert(tweak, journal: &journal)
-        restart += tweak.restart
-      } else if id.hasPrefix("background:") {
-        problems += BackgroundItems.revert(id, journal: &journal)
-      }
+      let result = revertID(id, journal: &journal)
+      problems += result.problems
+      restart += result.restart
     }
     save(journal)
     Shell.restart(restart)
