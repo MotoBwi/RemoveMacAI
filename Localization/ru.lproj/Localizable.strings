@@ -761,3 +761,4 @@
 "Scan caches, large files, duplicates, and ghost files." = "Проверить кэши, большие файлы, дубликаты и фантомные файлы.";
 "Caches" = "Кэши";
 "%lld/%lld" = "%lld/%lld";
+"Open the page that fixes this" = "Открыть страницу, где это исправить";

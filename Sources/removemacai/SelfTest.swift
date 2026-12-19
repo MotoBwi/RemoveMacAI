@@ -402,6 +402,12 @@ func selfTest() -> Bool {
   check(Permissions.standInPath(for: "com.bad/../x y").hasPrefix(Storage.home + "/Applications/RemoveMacAI Cleanup ")
     && !Permissions.standInPath(for: "com.bad/../x y").dropFirst((Storage.home + "/Applications/").count).contains("/"),
     "a stand-in app stays inside ~/Applications whatever the bundle id holds")
+  // Menu bar: each health check problem opens the page that fixes it.
+  check(MenuBarGuardView.page(for: "leftover-background-items") == .background
+    && MenuBarGuardView.page(for: "leftover-permissions") == .permissions
+    && MenuBarGuardView.page(for: "knowledge-graph") == .group(.privacy)
+    && MenuBarGuardView.page(for: "apple-intelligence") == .intelligence
+    && MenuBarGuardView.page(for: "update-drift") == .changes, "a health check problem in the menu opens the page that fixes it")
   // Large files: what the scan looks at and how files are sorted into kinds.
   check(LargeFileKind(path: "/x/Movie.MOV") == .video && LargeFileKind(path: "/x/Setup.dmg") == .installer
     && LargeFileKind(path: "/x/a.tar.gz") == .archive && LargeFileKind(path: "/x/win.iso") == .diskImage

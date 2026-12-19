@@ -761,3 +761,4 @@
 "Scan caches, large files, duplicates, and ghost files." = "캐시, 대용량 파일, 중복 및 잔여 파일을 스캔합니다.";
 "Caches" = "캐시";
 "%lld/%lld" = "%lld/%lld";
+"Open the page that fixes this" = "이 문제를 고치는 페이지 열기";

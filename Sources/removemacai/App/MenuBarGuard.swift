@@ -58,13 +58,34 @@ struct MenuBarGuardView: View {
       }
 
       if let report = doctorReport {
-        let warningCount = report.warnings
-        HStack(spacing: 6) {
-          Image(systemName: warningCount == 0 ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
-            .foregroundStyle(warningCount == 0 ? .green : .orange)
-          Text(warningCount == 0 ? "Health check passed" : "\(warningCount) issues found")
-            .font(.caption)
-            .foregroundStyle(.secondary)
+        let problems = report.checks.filter { $0.status == .warn }
+        if problems.isEmpty {
+          HStack(spacing: 6) {
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Text("Health check passed").font(.caption).foregroundStyle(.secondary)
+          }
+        } else {
+          VStack(alignment: .leading, spacing: 4) {
+            ForEach(problems, id: \.id) { check in
+              Button { open(check) } label: {
+                HStack(alignment: .top, spacing: 6) {
+                  Image(systemName: "exclamationmark.circle.fill").foregroundStyle(.orange)
+                  VStack(alignment: .leading, spacing: 1) {
+                    Text(L(check.title)).font(.caption.weight(.semibold))
+                    Text(L(check.detail)).font(.caption).foregroundStyle(.secondary)
+                      .fixedSize(horizontal: false, vertical: true)
+                  }
+                  Spacer(minLength: 0)
+                  Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
+                }
+                .padding(6)
+                .contentShape(Rectangle())
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color.orange.opacity(0.10)))
+              }
+              .buttonStyle(.plain)
+              .help("Open the page that fixes this")
+            }
+          }
         }
       }
 
@@ -107,6 +128,24 @@ struct MenuBarGuardView: View {
       return L("Apple Intelligence is partly off")
     }
     return L("Apple Intelligence is off")
+  }
+
+  /// The page of the main window that shows and fixes what a check found.
+  static func page(for checkID: String) -> Page {
+    switch checkID {
+    case "apple-intelligence": return .intelligence
+    case "knowledge-graph": return .group(.privacy)
+    case "leftover-background-items": return .background
+    case "leftover-permissions": return .permissions
+    default: return .changes
+    }
+  }
+
+  private func open(_ check: DoctorCheck) {
+    let page = Self.page(for: check.id)
+    if page != .intelligence && page != .changes && !model.showMoreTools { model.setMoreTools(true) }
+    model.page = page
+    openMainWindow()
   }
 
   private func openMainWindow() {

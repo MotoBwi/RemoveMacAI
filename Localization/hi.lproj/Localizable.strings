@@ -761,3 +761,4 @@
 "Scan caches, large files, duplicates, and ghost files." = "कैश, बड़ी फ़ाइलें, डुप्लिकेट और घोस्ट फ़ाइलें स्कैन करें।";
 "Caches" = "कैश";
 "%lld/%lld" = "%lld/%lld";
+"Open the page that fixes this" = "वह पेज खोलें जो इसे ठीक करता है";

@@ -761,3 +761,4 @@
 "Scan caches, large files, duplicates, and ghost files." = "Analysez caches, gros fichiers, doublons et fichiers fantômes.";
 "Caches" = "Caches";
 "%lld/%lld" = "%lld/%lld";
+"Open the page that fixes this" = "Ouvrir la page qui corrige cela";

@@ -760,3 +760,4 @@
 "Scan caches, large files, duplicates, and ghost files." = "キャッシュ、大きなファイル、重複、残存ファイルをスキャンします。";
 "Caches" = "キャッシュ";
 "%lld/%lld" = "%lld/%lld";
+"Open the page that fixes this" = "これを直すページを開く";
