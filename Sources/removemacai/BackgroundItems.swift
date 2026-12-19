@@ -82,7 +82,7 @@ enum BackgroundItems {
       for name in names.sorted() where name.hasSuffix(".plist") {
         let path = folder + "/" + name
         guard let dict = NSDictionary(contentsOfFile: path) as? [String: Any],
-          let label = dict["Label"] as? String, !label.hasPrefix("com.apple."), !label.hasPrefix("io.github.omlahore.removemacai")
+          let label = dict["Label"] as? String, !label.hasPrefix("com.apple."), !label.hasPrefix("io.github.motobwi.removemacai")
         else { continue }
         let arguments = dict["ProgramArguments"] as? [String] ?? []
         let program = dict["Program"] as? String ?? arguments.first ?? ""

@@ -18,7 +18,7 @@ enum Mobile {
       }
     }
 
-    var profileIdentifier: String { "io.github.omlahore.removemacai.\(rawValue.lowercased())" }
+    var profileIdentifier: String { "io.github.motobwi.removemacai.\(rawValue.lowercased())" }
     var systemName: String { self == .iPhone ? "iOS" : "iPadOS" }
   }
 

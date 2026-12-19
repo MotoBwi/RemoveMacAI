@@ -49,8 +49,6 @@
 "All done" = "सब हो गया";
 "Finished, with a few problems" = "पूरा हुआ, कुछ समस्याओं के साथ";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "Apple Intelligence के %@ मॉडल हटाए गए। macOS फ़ाइलें अपने समय पर साफ़ करता है, इसलिए स्टोरेज सेटिंग्ज़ कुछ समय तक पुराना आकार दिखा सकती हैं।";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "RemoveMacAI मेरा ख़ाली समय में अकेले किया गया प्रोजेक्ट है। अगर यह आपके काम आया, तो आप GitHub पर इसे स्पॉन्सर कर सकते हैं।";
-"Sponsor on GitHub" = "GitHub पर स्पॉन्सर करें";
 "Changed your mind? Undo in the sidebar puts everything back." = "मन बदल गया? साइडबार में पूर्ववत करें सब कुछ वापस कर देता है।";
 "See What Changed" = "देखें क्या बदला";
 "Done" = "हो गया";
@@ -455,7 +453,7 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS ने कुछ फ़ाइलें पहुँच से बाहर रखीं। Full Disk Access मिलने पर RemoveMacAI उन्हें हटा सकता है।";
 "Open Full Disk Access Settings" = "Full Disk Access सेटिंग्ज़ खोलें";
 
-/* RemoveMacAI Pro and sponsoring */
+/* RemoveMacAI Pro */
 "Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro आपके Mac को वैसा ही रखता है जैसा आपने उसे सेट किया था। macOS अपडेट के बाद यह वे सेटिंग्स वापस लगा देता है जिन्हें अपडेट ने रीसेट कर दिया था, और हर रविवार उन फ़ाइलों को ट्रैश में डाल देता है जो अपने आप फिर से बन जाती हैं।";
 "License" = "लाइसेंस";
 "License key" = "लाइसेंस की";
@@ -480,7 +478,6 @@
 "Some didn't change. Open RemoveMacAI to see them." = "कुछ नहीं बदलीं। उन्हें देखने के लिए RemoveMacAI खोलें।";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "इस macOS में Apple Intelligence के ऐसे फ़ीचर हैं जिन्हें प्रोफ़ाइल अभी कवर नहीं करती। उन्हें बंद करने के लिए RemoveMacAI खोलें।";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "अपने आप फिर से बनने वाली %@ फ़ाइलें ट्रैश में डाली गईं। जगह खाली करने के लिए ट्रैश खाली करें।";
-"Sponsor RemoveMacAI" = "RemoveMacAI को स्पॉन्सर करें";
 "RemoveMacAI Pro" = "RemoveMacAI Pro";
 "Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro हर macOS अपडेट के बाद ये सेटिंग्स वापस लगा देता है और हर रविवार सफ़ाई करता है।";
 "See RemoveMacAI Pro" = "RemoveMacAI Pro देखें";

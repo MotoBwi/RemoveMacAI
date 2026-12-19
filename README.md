@@ -5,9 +5,6 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/275773?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-275773" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/omlahore/omlahore/main/profile/trendshift-daily.svg" alt="omlahore%2FRemoveMacAI | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/275773?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-275773" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/omlahore/omlahore/main/profile/trendshift-weekly.svg" alt="omlahore%2FRemoveMacAI | Trendshift" width="250" height="55"/></a>
-</p>
 
 # RemoveMacAI
 
@@ -18,7 +15,7 @@ Turn off Apple Intelligence and delete its models. The app starts with just that
 </p>
 
 <p align="center">
-  <a href="https://omlahore.github.io/RemoveMacAI/">omlahore.github.io/RemoveMacAI</a>
+  <a href="https://motobwi.github.io/RemoveMacAI/">motobwi.github.io/RemoveMacAI</a>
 </p>
 
 Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work first: mapping Apple's asset service, the model sets and the settings keys the Apple Intelligence part relies on.
@@ -164,7 +161,7 @@ Open a photo in Photos, choose **Edit**, then **Tools > Clean Up**. Photos Clean
 The profile persists across updates. If an update resets one of the other settings, RemoveMacAI shows it as not applied and you can apply it again.
 
 **A macOS update stops partway through its download.**
-A profile made by RemoveMacAI 1.3.3 or earlier can cause this: macOS keeps retrying the Apple Intelligence models it blocks for about 2 hours with the Mac awake, then installs the update ([#109](https://github.com/omlahore/RemoveMacAI/issues/109)). To avoid the wait, get the latest version, run `removemacai off` and approve the new profile at least 3 hours before you update macOS. If you keep some features on, add the same `--keep` as before. A download that already started keeps retrying the old address until it times out, even after a restart.
+A profile made by RemoveMacAI 1.3.3 or earlier can cause this: macOS keeps retrying the Apple Intelligence models it blocks for about 2 hours with the Mac awake, then installs the update. To avoid the wait, get the latest version, run `removemacai off` and approve the new profile at least 3 hours before you update macOS. If you keep some features on, add the same `--keep` as before. A download that already started keeps retrying the old address until it times out, even after a restart.
 
 **Storage settings still lists Apple Intelligence after the models were deleted.**
 Apple's asset service releases the models right away, but macOS deletes the files on its own schedule. Until then, System Settings > General > Storage keeps counting them under Apple Intelligence.
@@ -186,41 +183,20 @@ Apple silicon.
 |---|---|
 | 27 | Supported, tested on 27.0. On 27.0.1, use 0.2.3 or later. |
 | 26 | Runs since 1.1.0. Most of the testing has been on 27. |
-| 15.1 and later (Sequoia) | In testing, use [1.2.0-beta.1](https://github.com/omlahore/RemoveMacAI/releases/tag/v1.2.0-beta.1). Spatial Photos isn't on 15, so it's left out there. |
+| 15.1 and later (Sequoia) | In testing, use [1.2.0-beta.1](https://github.com/MotoBwi/RemoveMacAI/releases/tag/v1.2.0-beta.1). Spatial Photos isn't on 15, so it's left out there. |
 | 15.0 and earlier | Not supported, Apple Intelligence starts in 15.1 |
 
 ## Uninstall
 
-Run `removemacai revert` or click Undo Everything in the app, then delete the app or run `brew uninstall removemacai`.
+Run `removemacai revert` or click Undo Everything in the app, then delete the app.
 
 ## Acknowledgements
 
 The Apple Intelligence part of RemoveMacAI is built on [pared](https://github.com/4evy/pared), a complete working tool by 4evy that first mapped the asset service, the model sets and several of the settings keys. Its license is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-## Contributors
-
-Thanks to everyone who has sent fixes, features, bug reports and testing.
-
-<a href="https://github.com/omlahore/RemoveMacAI/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=omlahore/RemoveMacAI" alt="Contributors" />
-</a>
-
-Made with [contrib.rocks](https://contrib.rocks).
-
-## Star history
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/omlahore/RemoveMacAI/stars/stars-dark.svg" />
-  <img alt="RemoveMacAI GitHub stars over time" src="https://raw.githubusercontent.com/omlahore/RemoveMacAI/stars/stars-light.svg" />
-</picture>
-
-## Support
-
-If RemoveMacAI is useful to you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore). If your company uses it, the company tier puts your logo here.
-
 ## Author
 
-I'm [Om Lahore](https://omlahore.github.io) and I'm available for work, both full-time roles and freelance projects like macOS apps, Claude Code setup for teams, and AWS and CI/CD. You can reach me at omlahorey@gmail.com or on [LinkedIn](https://linkedin.com/in/om-lahorey).
+Made by [Bapan Sardar](https://github.com/MotoBwi). You can reach me at sbapan41@gmail.com.
 
 ## License
 

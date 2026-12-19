@@ -6,7 +6,7 @@ import Foundation
 /// Intelligence, the download block for removed models, and the profile
 /// tweaks. Removing the profile undoes all of it.
 enum Profile {
-  static let identifier = "io.github.omlahore.removemacai"
+  static let identifier = "io.github.motobwi.removemacai"
   static let file = FileManager.default.homeDirectoryForCurrentUser
     .appendingPathComponent("Downloads/RemoveMacAI.mobileconfig")
 

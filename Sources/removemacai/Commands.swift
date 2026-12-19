@@ -299,7 +299,6 @@ enum Commands {
 
   static func proLine() {
     appLine()
-    print(Term.dim("I make RemoveMacAI by myself. If it was useful, you can sponsor it: https://github.com/sponsors/omlahore"))
   }
 
   static func warnOldProfile() {

@@ -444,14 +444,6 @@ struct FinishedView: View {
       if problems.contains(where: { $0.hasSuffix(KnowledgeGraph.needsAccess) }) {
         Button("Open Full Disk Access Settings") { Commands.openFullDiskAccessSettings() }
       }
-      if problems.isEmpty {
-        VStack(spacing: 6) {
-          Text("I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub.")
-            .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 420)
-            .fixedSize(horizontal: false, vertical: true)
-          Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-        }
-      }
       VStack(spacing: 2) {
         Toggle("Check for updates every week", isOn: Bindable(model).weeklyUpdates)
         Text("It asks GitHub for the latest version number and sends nothing about your Mac.")

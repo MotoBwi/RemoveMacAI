@@ -50,8 +50,6 @@
 "All done" = "Готово";
 "Finished, with a few problems" = "Завершено с некоторыми проблемами";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "Удалено моделей Apple Intelligence: %@. macOS очищает файлы по своему расписанию, поэтому в настройках хранилища ещё некоторое время может отображаться прежний объём.";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "Я разрабатываю RemoveMacAI один в свободное время. Если программа оказалась полезной, вы можете поддержать её на GitHub.";
-"Sponsor on GitHub" = "Поддержать на GitHub";
 "Changed your mind? Undo in the sidebar puts everything back." = "Передумали? Раздел «Отменить» в боковом меню вернёт всё как было.";
 "See What Changed" = "Посмотреть изменения";
 "Done" = "Готово";
@@ -455,7 +453,7 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS закрыла доступ к некоторым файлам. С полным доступом к диску RemoveMacAI сможет их переместить.";
 "Open Full Disk Access Settings" = "Открыть настройки полного доступа к диску";
 
-/* RemoveMacAI Pro and sponsoring */
+/* RemoveMacAI Pro */
 "Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro сохраняет ваш Mac таким, каким вы его настроили. После обновления macOS он возвращает настройки, которые обновление сбросило, а каждое воскресенье перемещает в Корзину файлы, которые создаются заново сами.";
 "License" = "Лицензия";
 "License key" = "Лицензионный ключ";
@@ -480,7 +478,6 @@
 "Some didn't change. Open RemoveMacAI to see them." = "Некоторые не изменились. Откройте RemoveMacAI, чтобы их увидеть.";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "В этой версии macOS есть функции Apple Intelligence, которые профиль еще не охватывает. Откройте RemoveMacAI, чтобы выключить их.";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "В Корзину перемещено %@ файлов, которые создаются заново сами. Очистите Корзину, чтобы освободить место.";
-"Sponsor RemoveMacAI" = "Поддержать RemoveMacAI";
 "RemoveMacAI Pro" = "RemoveMacAI Pro";
 "Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro возвращает эти настройки после каждого обновления macOS и наводит порядок каждое воскресенье.";
 "See RemoveMacAI Pro" = "Подробнее о RemoveMacAI Pro";

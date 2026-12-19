@@ -50,8 +50,6 @@
 "All done" = "Hepsi tamam";
 "Finished, with a few problems" = "Bitti, birkaç sorunla birlikte";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "%@ boyutunda Apple Intelligence modeli silindi. macOS dosyaları kendi zamanlamasıyla temizler, bu yüzden Depolama ayarları bir süre eski boyutu gösterebilir.";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "RemoveMacAI'ı boş zamanlarımda tek başıma geliştiriyorum. İşinize yaradıysa GitHub'da sponsor olabilirsiniz.";
-"Sponsor on GitHub" = "GitHub'da Sponsor Ol";
 "Changed your mind? Undo in the sidebar puts everything back." = "Fikrinizi mi değiştirdiniz? Kenar çubuğundaki Geri Al her şeyi eski haline getirir.";
 "See What Changed" = "Nelerin Değiştiğini Gör";
 "Done" = "Bitti";
@@ -454,7 +452,7 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS bazı dosyalara erişimi engelledi. Tam Disk Erişimi, RemoveMacAI'ın bunları taşımasını sağlayabilir.";
 "Open Full Disk Access Settings" = "Tam Disk Erişimi Ayarlarını Aç";
 
-/* RemoveMacAI Pro and sponsoring */
+/* RemoveMacAI Pro */
 "Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro, Mac'inizi kurduğunuz gibi tutar. Bir macOS güncellemesinden sonra güncellemenin sıfırladığı ayarları geri getirir ve her pazar kendiliğinden yeniden oluşan dosyaları Çöp Sepeti'ne taşır.";
 "License" = "Lisans";
 "License key" = "Lisans anahtarı";
@@ -479,7 +477,6 @@
 "Some didn't change. Open RemoveMacAI to see them." = "Bazıları değişmedi. Görmek için RemoveMacAI'ı açın.";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "Bu macOS'te profilin henüz kapsamadığı Apple Intelligence özellikleri var. Kapatmak için RemoveMacAI'ı açın.";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "Kendiliğinden yeniden oluşan %@ dosya Çöp Sepeti'ne taşındı. Alanı boşaltmak için Çöp Sepeti'ni boşaltın.";
-"Sponsor RemoveMacAI" = "RemoveMacAI'a Sponsor Ol";
 "RemoveMacAI Pro" = "RemoveMacAI Pro";
 "Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro, her macOS güncellemesinden sonra bu ayarları geri getirir ve her pazar temizlik yapar.";
 "See RemoveMacAI Pro" = "RemoveMacAI Pro'yu gör";

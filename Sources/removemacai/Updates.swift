@@ -3,8 +3,8 @@ import Foundation
 /// The newest release on GitHub. Only asked when someone chooses Check for
 /// Updates, or turned on the weekly check.
 enum Updates {
-  static let latestURL = URL(string: "https://api.github.com/repos/omlahore/RemoveMacAI/releases/latest")!
-  static let releasesPage = URL(string: "https://github.com/omlahore/RemoveMacAI/releases/latest")!
+  static let latestURL = URL(string: "https://api.github.com/repos/MotoBwi/RemoveMacAI/releases/latest")!
+  static let releasesPage = URL(string: "https://github.com/MotoBwi/RemoveMacAI/releases/latest")!
 
   struct Release {
     let version: String
@@ -48,7 +48,7 @@ enum Updates {
 
   // MARK: weekly check
 
-  static let label = "io.github.omlahore.removemacai.updates"
+  static let label = "io.github.motobwi.removemacai.updates"
   static var weekly: Bool { FileManager.default.fileExists(atPath: Pro.agentPath(label)) }
 
   static func setWeekly(_ on: Bool) {

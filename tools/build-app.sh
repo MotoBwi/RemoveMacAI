@@ -39,7 +39,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>CFBundleLocalizations</key><array>$languages</array>
   <key>CFBundleExecutable</key><string>RemoveMacAI</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
-  <key>CFBundleIdentifier</key><string>io.github.omlahore.removemacai.app</string>
+  <key>CFBundleIdentifier</key><string>io.github.motobwi.removemacai.app</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
   <key>CFBundleName</key><string>RemoveMacAI</string>
   <key>CFBundleDisplayName</key><string>RemoveMacAI</string>

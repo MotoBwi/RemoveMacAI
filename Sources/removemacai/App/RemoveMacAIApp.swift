@@ -29,10 +29,8 @@ struct RemoveMacAIApp: App {
       CommandGroup(replacing: .help) {
         Button("How RemoveMacAI Works") { model.openWelcome() }
         Divider()
-        Link("RemoveMacAI on GitHub", destination: URL(string: "https://github.com/omlahore/RemoveMacAI")!)
-        Link("Report a Problem", destination: URL(string: "https://github.com/omlahore/RemoveMacAI/issues/new/choose")!)
-        Divider()
-        Link("Sponsor RemoveMacAI", destination: URL(string: "https://github.com/sponsors/omlahore")!)
+        Link("RemoveMacAI on GitHub", destination: URL(string: "https://github.com/MotoBwi/RemoveMacAI")!)
+        Link("Report a Problem", destination: URL(string: "https://github.com/MotoBwi/RemoveMacAI/issues/new/choose")!)
       }
     }
   }

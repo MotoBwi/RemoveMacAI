@@ -50,8 +50,6 @@
 "All done" = "Terminé";
 "Finished, with a few problems" = "Terminé, avec quelques problèmes";
 "Deleted %@ of Apple Intelligence models. macOS clears the files on its own schedule, so Storage settings may show the old size for a while." = "%@ de modèles Apple Intelligence supprimés. macOS efface les fichiers selon son propre calendrier, donc le stockage dans Réglages peut encore afficher l'ancienne taille pendant un moment.";
-"I make RemoveMacAI by myself in my spare time. If it was useful to you, you can sponsor it on GitHub." = "Je développe RemoveMacAI seul, sur mon temps libre. S'il vous a été utile, vous pouvez le soutenir sur GitHub.";
-"Sponsor on GitHub" = "Soutenir sur GitHub";
 "Changed your mind? Undo in the sidebar puts everything back." = "Vous avez changé d'avis ? Annuler dans la barre latérale remet tout en place.";
 "See What Changed" = "Voir ce qui a changé";
 "Done" = "Terminé";
@@ -455,7 +453,7 @@
 "macOS kept some files out of reach. Full Disk Access can let RemoveMacAI move them." = "macOS a gardé certains fichiers hors de portée. L'accès complet au disque peut permettre à RemoveMacAI de les déplacer.";
 "Open Full Disk Access Settings" = "Ouvrir les réglages d'accès complet au disque";
 
-/* RemoveMacAI Pro and sponsoring */
+/* RemoveMacAI Pro */
 "Pro keeps your Mac the way you set it up. After a macOS update it puts back the settings the update reset, and every Sunday it moves files that rebuild themselves to the Trash." = "Pro garde votre Mac tel que vous l'avez configuré. Après une mise à jour de macOS, il rétablit les réglages que la mise à jour a réinitialisés, et chaque dimanche il place dans la corbeille les fichiers qui se reconstruisent d'eux-mêmes.";
 "License" = "Licence";
 "License key" = "Clé de licence";
@@ -480,7 +478,6 @@
 "Some didn't change. Open RemoveMacAI to see them." = "Certains n'ont pas changé. Ouvrez RemoveMacAI pour les voir.";
 "This macOS has Apple Intelligence features the profile doesn't cover yet. Open RemoveMacAI to turn them off." = "Cette version de macOS a des fonctionnalités Apple Intelligence que le profil ne couvre pas encore. Ouvrez RemoveMacAI pour les désactiver.";
 "Moved %@ of files that rebuild themselves to the Trash. Empty the Trash to free the space." = "%@ de fichiers qui se reconstruisent d'eux-mêmes ont été placés dans la corbeille. Videz la corbeille pour libérer l'espace.";
-"Sponsor RemoveMacAI" = "Soutenir RemoveMacAI";
 "RemoveMacAI Pro" = "RemoveMacAI Pro";
 "Pro puts these settings back after every macOS update and cleans up every Sunday." = "Pro remet ces réglages après chaque mise à jour de macOS et fait le ménage chaque dimanche.";
 "See RemoveMacAI Pro" = "Voir RemoveMacAI Pro";

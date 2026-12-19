@@ -164,7 +164,7 @@ struct OldProfileNotice: View {
       HStack(spacing: 14) {
         Button("Install the New Profile…") { model.installNewProfile() }
           .buttonStyle(.borderedProminent)
-        Link("Read more on GitHub", destination: URL(string: "https://github.com/omlahore/RemoveMacAI/issues/109")!)
+        Link("Read more on GitHub", destination: URL(string: "https://github.com/MotoBwi/RemoveMacAI#readme")!)
           .font(.callout)
       }
     }
@@ -672,9 +672,6 @@ struct StorageView: View {
             if let message = model.cleanMessage {
               VStack(alignment: .leading, spacing: 4) {
                 Text(message).foregroundStyle(.secondary)
-                if model.cleanThanks {
-                  Link("Sponsor on GitHub", destination: URL(string: "https://github.com/sponsors/omlahore")!)
-                }
               }
             } else {
               Text(model.storageChosen.isEmpty ? "Nothing selected" : "Selected: \(UISize.of(model.chosenBytes))").monospacedDigit()

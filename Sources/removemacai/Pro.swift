@@ -185,8 +185,8 @@ enum Pro {
 
   // MARK: background agents
 
-  static let watchLabel = "io.github.omlahore.removemacai.watch"
-  static let cleanLabel = "io.github.omlahore.removemacai.clean"
+  static let watchLabel = "io.github.motobwi.removemacai.watch"
+  static let cleanLabel = "io.github.motobwi.removemacai.clean"
   static var agentsFolder: String { NSHomeDirectory() + "/Library/LaunchAgents" }
   static func agentPath(_ label: String) -> String { agentsFolder + "/" + label + ".plist" }
 

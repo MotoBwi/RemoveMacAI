@@ -83,7 +83,7 @@ struct WelcomeSheet: View {
             .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
           Text("Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI.")
             .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-          Button("Watch the demo") { openURL(URL(string: "https://github.com/omlahore/RemoveMacAI#readme")!) }
+          Button("Watch the demo") { openURL(URL(string: "https://github.com/MotoBwi/RemoveMacAI#readme")!) }
             .buttonStyle(.link)
         }
         .font(.callout)
