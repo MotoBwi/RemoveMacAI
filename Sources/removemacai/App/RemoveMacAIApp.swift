@@ -68,10 +68,29 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       switch await Updates.latest() {
       case .success(let release) where Updates.isNewer(release.version, than: appVersion):
         alert.messageText = String(localized: "RemoveMacAI \(release.version) is available.")
-        alert.informativeText = String(localized: "You have \(appVersion). Download the new version from GitHub and replace this app with it.")
-        alert.addButton(withTitle: String(localized: "Download"))
+        let app = SelfUpdate.runningApp()
+        let canInstall = app != nil && release.dmg != nil && release.checksum != nil
+        if canInstall, let app, SelfUpdate.installedWithHomebrew(app) {
+          alert.informativeText = String(localized: "You have \(appVersion). You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai")
+          alert.addButton(withTitle: String(localized: "OK"))
+          alert.addButton(withTitle: String(localized: "Release Notes"))
+          if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(release.page) }
+          return
+        }
+        alert.informativeText = canInstall
+          ? String(localized: "You have \(appVersion). RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay.")
+          : String(localized: "You have \(appVersion). Download the new version from GitHub and replace this app with it.")
+        alert.addButton(withTitle: canInstall ? String(localized: "Install and Restart") : String(localized: "Download"))
         alert.addButton(withTitle: String(localized: "Not Now"))
-        if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(release.page) }
+        if canInstall { alert.addButton(withTitle: String(localized: "Release Notes")) }
+        switch alert.runModal() {
+        case .alertFirstButtonReturn:
+          if canInstall, let app { installUpdate(release, app: app) } else { NSWorkspace.shared.open(release.page) }
+        case .alertThirdButtonReturn:
+          NSWorkspace.shared.open(release.page)
+        default:
+          break
+        }
         return
       case .success:
         alert.messageText = String(localized: "RemoveMacAI is up to date.")
@@ -81,6 +100,41 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.informativeText = error.localizedDescription
       }
       alert.runModal()
+    }
+  }
+
+  /// Downloads and installs the release with a small progress window, then
+  /// restarts the app. A failure leaves the current app as it is.
+  static func installUpdate(_ release: Updates.Release, app: URL) {
+    let panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 360, height: 90), styleMask: [.titled], backing: .buffered, defer: false)
+    panel.title = String(localized: "Updating RemoveMacAI")
+    let spinner = NSProgressIndicator(frame: NSRect(x: 20, y: 36, width: 20, height: 20))
+    spinner.style = .spinning
+    spinner.controlSize = .small
+    spinner.startAnimation(nil)
+    let label = NSTextField(labelWithString: String(localized: "Downloading RemoveMacAI \(release.version)…"))
+    label.frame = NSRect(x: 50, y: 36, width: 290, height: 20)
+    panel.contentView?.addSubview(spinner)
+    panel.contentView?.addSubview(label)
+    panel.center()
+    panel.makeKeyAndOrderFront(nil)
+    Task.detached {
+      do {
+        try await SelfUpdate.update(to: release, app: app) { text in
+          DispatchQueue.main.async { label.stringValue = text }
+        }
+        await MainActor.run {
+          panel.close()
+          SelfUpdate.relaunch(app)
+          NSApp.terminate(nil)
+        }
+      } catch {
+        let reason = error.localizedDescription
+        await MainActor.run {
+          panel.close()
+          message(String(localized: "RemoveMacAI couldn't update."), reason)
+        }
+      }
     }
   }
 

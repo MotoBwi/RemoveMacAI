@@ -612,3 +612,26 @@
 "Calendars" = "Calendários";
 "Reminders" = "Lembretes";
 "Photos" = "Fotos";
+
+/* Self-update */
+"You have %@. You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai" = "Você tem a %@. Você instalou o RemoveMacAI com o Homebrew, então atualize no Terminal com: brew upgrade --cask removemacai";
+"Release Notes" = "Notas da versão";
+"You have %@. RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay." = "Você tem a %@. O RemoveMacAI baixa a nova versão, confere se ela é assinada pelo mesmo desenvolvedor e notarizada pela Apple e reinicia. Seus ajustes e alterações continuam.";
+"Install and Restart" = "Instalar e Reiniciar";
+"Updating RemoveMacAI" = "Atualizando o RemoveMacAI";
+"Downloading RemoveMacAI %@…" = "Baixando o RemoveMacAI %@…";
+"RemoveMacAI couldn't update." = "Não foi possível atualizar o RemoveMacAI.";
+"This copy of RemoveMacAI isn't inside an app, so it can't replace itself." = "Esta cópia do RemoveMacAI não está dentro de um app, então não pode se substituir.";
+"RemoveMacAI was installed with Homebrew. Update it with: brew upgrade --cask removemacai" = "O RemoveMacAI foi instalado com o Homebrew. Atualize com: brew upgrade --cask removemacai";
+"This copy of RemoveMacAI isn't signed with a Developer ID, so it can't check that an update is genuine." = "Esta cópia do RemoveMacAI não é assinada com um Developer ID, então não pode conferir se uma atualização é genuína.";
+"The release has no DMG to download." = "A versão não tem um DMG para baixar.";
+"The download doesn't match the release's checksum, so it wasn't installed." = "O download não confere com o checksum da versão, então não foi instalado.";
+"The DMG couldn't be opened: %@" = "Não foi possível abrir o DMG: %@";
+"The DMG doesn't contain RemoveMacAI.app." = "O DMG não contém o RemoveMacAI.app.";
+"The new app's signature didn't check out, so it wasn't installed: %@" = "A assinatura do novo app não confere, então ele não foi instalado: %@";
+"The new app isn't RemoveMacAI from the same developer (%@), so it wasn't installed." = "O novo app não é o RemoveMacAI do mesmo desenvolvedor (%@), então não foi instalado.";
+"The DMG holds version %@, not the release's version, so it wasn't installed." = "O DMG traz a versão %@, não a da versão publicada, então não foi instalado.";
+"The app couldn't be replaced: %@" = "Não foi possível substituir o app: %@";
+"Checking and installing…" = "Conferindo e instalando…";
+"The new app is at %@ and the old one is in the Trash." = "O novo app está em %@ e o antigo está no Lixo.";
+"RemoveMacAI needs your password to replace itself with the new version." = "O RemoveMacAI precisa da sua senha para se substituir pela nova versão.";

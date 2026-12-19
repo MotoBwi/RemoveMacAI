@@ -335,6 +335,30 @@ func selfTest() -> Bool {
 
   check(Commands.appInstall(undo: "curl x | bash -s revert") == "curl x | bash -s app", "the one-line installer offers the app with the same command")
   check(Commands.appInstall(undo: nil) == nil, "a brew or source install isn't told to install the app")
+  // Self-update: what a release must offer before anything is installed.
+  let assets: [[String: Any]] = [
+    ["name": "RemoveMacAI-1.5.0.dmg", "browser_download_url": "https://github.com/MotoBwi/RemoveMacAI/releases/download/v1.5.0/RemoveMacAI-1.5.0.dmg"],
+    ["name": "RemoveMacAI-1.5.0.dmg.sha256", "browser_download_url": "https://github.com/MotoBwi/RemoveMacAI/releases/download/v1.5.0/RemoveMacAI-1.5.0.dmg.sha256"],
+    ["name": "removemacai-darwin-arm64.tar.gz", "browser_download_url": "https://github.com/MotoBwi/RemoveMacAI/releases/download/v1.5.0/removemacai-darwin-arm64.tar.gz"],
+  ]
+  let files = Updates.downloads(from: assets)
+  check(files.dmg?.lastPathComponent == "RemoveMacAI-1.5.0.dmg" && files.checksum?.lastPathComponent == "RemoveMacAI-1.5.0.dmg.sha256",
+    "the DMG and its checksum are found among a release's files")
+  let elsewhere = Updates.downloads(from: [["name": "RemoveMacAI.dmg", "browser_download_url": "http://example.com/RemoveMacAI.dmg"]])
+  check(elsewhere.dmg == nil && elsewhere.checksum == nil, "downloads only come from github.com over https")
+  check(SelfUpdate.checksum(fromFile: String(repeating: "aB", count: 32) + "  RemoveMacAI-1.5.0.dmg\n") == String(repeating: "ab", count: 32)
+    && SelfUpdate.checksum(fromFile: "abc  file") == nil && SelfUpdate.checksum(fromFile: "") == nil,
+    "a checksum file must start with 64 hex characters")
+  check(SelfUpdate.teamID(fromCodesign: "Identifier=x\nTeamIdentifier=XKL8AFUP9Z\nSealed") == "XKL8AFUP9Z"
+    && SelfUpdate.teamID(fromCodesign: "TeamIdentifier=not set") == nil && SelfUpdate.teamID(fromCodesign: "Signature=adhoc") == nil,
+    "an ad hoc signed app has no team, so it never updates itself")
+  check(SelfUpdate.appBundle(containing: "/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI") == "/Applications/RemoveMacAI.app"
+    && SelfUpdate.appBundle(containing: "/usr/local/bin/removemacai") == nil, "the app is found from the program inside it")
+  let tmpBundle = NSTemporaryDirectory() + "removemacai-sha-\(UUID().uuidString)"
+  FileManager.default.createFile(atPath: tmpBundle, contents: Data("abc".utf8))
+  defer { try? FileManager.default.removeItem(atPath: tmpBundle) }
+  check((try? SelfUpdate.sha256(URL(fileURLWithPath: tmpBundle))) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+    "downloads are checked with SHA-256")
   // Permissions: reading macOS's permission database.
   check(PermissionKind.tccutilName("kTCCServiceScreenCapture") == "ScreenCapture", "tccutil gets the service name without its prefix")
   check(Set(Permissions.kinds.map(\.id)).count == Permissions.kinds.count

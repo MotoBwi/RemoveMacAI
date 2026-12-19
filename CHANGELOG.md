@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.5.0
 
+- Updates install themselves. Check for Updates offers Install and Restart, and `removemacai update` does the same in Terminal. The download must match the release's checksum, be notarized and be signed by the same developer, or nothing changes. Copies installed with Homebrew are pointed to `brew upgrade`.
 - New App Permissions page and `removemacai permissions` command. It lists which apps may use the camera, microphone, screen, files and more, marks permissions of apps that are gone, and can take one back.
 - New Uninstall Apps page and `removemacai uninstall <app>` command. It removes an app with the settings, caches, containers and background items it left in Library, and moves everything to the Trash.
 - Every Pro feature is free: putting settings back after macOS updates, the Sunday clean-up and stopping the knowledge graph. There is no license key, no payment and no key check with Polar.

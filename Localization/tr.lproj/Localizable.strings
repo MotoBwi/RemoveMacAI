@@ -611,3 +611,26 @@
 "Calendars" = "Takvimler";
 "Reminders" = "Anımsatıcılar";
 "Photos" = "Fotoğraflar";
+
+/* Self-update */
+"You have %@. You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai" = "Sizde %@ var. RemoveMacAI'ı Homebrew ile kurdunuz, Terminal'de şununla güncelleyin: brew upgrade --cask removemacai";
+"Release Notes" = "Sürüm Notları";
+"You have %@. RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay." = "Sizde %@ var. RemoveMacAI yeni sürümü indirir, aynı geliştirici tarafından imzalandığını ve Apple tarafından onaylandığını denetler, sonra yeniden başlar. Ayarlarınız ve değişiklikleriniz kalır.";
+"Install and Restart" = "Yükle ve Yeniden Başlat";
+"Updating RemoveMacAI" = "RemoveMacAI güncelleniyor";
+"Downloading RemoveMacAI %@…" = "RemoveMacAI %@ indiriliyor…";
+"RemoveMacAI couldn't update." = "RemoveMacAI güncellenemedi.";
+"This copy of RemoveMacAI isn't inside an app, so it can't replace itself." = "RemoveMacAI'ın bu kopyası bir uygulamanın içinde değil, bu yüzden kendini değiştiremez.";
+"RemoveMacAI was installed with Homebrew. Update it with: brew upgrade --cask removemacai" = "RemoveMacAI Homebrew ile kuruldu. Şununla güncelleyin: brew upgrade --cask removemacai";
+"This copy of RemoveMacAI isn't signed with a Developer ID, so it can't check that an update is genuine." = "RemoveMacAI'ın bu kopyası Developer ID ile imzalı değil, bu yüzden bir güncellemenin gerçek olduğunu denetleyemez.";
+"The release has no DMG to download." = "Sürümde indirilecek DMG yok.";
+"The download doesn't match the release's checksum, so it wasn't installed." = "İndirilen dosya sürümün sağlama toplamıyla eşleşmiyor, bu yüzden yüklenmedi.";
+"The DMG couldn't be opened: %@" = "DMG açılamadı: %@";
+"The DMG doesn't contain RemoveMacAI.app." = "DMG, RemoveMacAI.app içermiyor.";
+"The new app's signature didn't check out, so it wasn't installed: %@" = "Yeni uygulamanın imzası doğrulanamadı, bu yüzden yüklenmedi: %@";
+"The new app isn't RemoveMacAI from the same developer (%@), so it wasn't installed." = "Yeni uygulama aynı geliştiricinin RemoveMacAI'ı değil (%@), bu yüzden yüklenmedi.";
+"The DMG holds version %@, not the release's version, so it wasn't installed." = "DMG, sürümün değil %@ sürümünü içeriyor, bu yüzden yüklenmedi.";
+"The app couldn't be replaced: %@" = "Uygulama değiştirilemedi: %@";
+"Checking and installing…" = "Denetleniyor ve yükleniyor…";
+"The new app is at %@ and the old one is in the Trash." = "Yeni uygulama %@ konumunda, eskisi Çöp Sepeti'nde.";
+"RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI'ın kendini yeni sürümle değiştirmesi için parolanız gerekiyor.";

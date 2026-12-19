@@ -612,3 +612,26 @@
 "Calendars" = "Календари";
 "Reminders" = "Напоминания";
 "Photos" = "Фото";
+
+/* Self-update */
+"You have %@. You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai" = "У вас версия %@. RemoveMacAI установлен через Homebrew, поэтому обновите его в Терминале: brew upgrade --cask removemacai";
+"Release Notes" = "Примечания к выпуску";
+"You have %@. RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay." = "У вас версия %@. RemoveMacAI скачает новую версию, проверит подпись того же разработчика и нотаризацию Apple, затем перезапустится. Настройки и изменения сохранятся.";
+"Install and Restart" = "Установить и перезапустить";
+"Updating RemoveMacAI" = "Обновление RemoveMacAI";
+"Downloading RemoveMacAI %@…" = "Загрузка RemoveMacAI %@…";
+"RemoveMacAI couldn't update." = "Не удалось обновить RemoveMacAI.";
+"This copy of RemoveMacAI isn't inside an app, so it can't replace itself." = "Эта копия RemoveMacAI находится не внутри приложения, поэтому не может заменить себя.";
+"RemoveMacAI was installed with Homebrew. Update it with: brew upgrade --cask removemacai" = "RemoveMacAI установлен через Homebrew. Обновите его командой: brew upgrade --cask removemacai";
+"This copy of RemoveMacAI isn't signed with a Developer ID, so it can't check that an update is genuine." = "Эта копия RemoveMacAI не подписана Developer ID, поэтому не может проверить подлинность обновления.";
+"The release has no DMG to download." = "В выпуске нет DMG для загрузки.";
+"The download doesn't match the release's checksum, so it wasn't installed." = "Загрузка не совпадает с контрольной суммой выпуска, поэтому не установлена.";
+"The DMG couldn't be opened: %@" = "Не удалось открыть DMG: %@";
+"The DMG doesn't contain RemoveMacAI.app." = "В DMG нет RemoveMacAI.app.";
+"The new app's signature didn't check out, so it wasn't installed: %@" = "Подпись нового приложения не прошла проверку, поэтому оно не установлено: %@";
+"The new app isn't RemoveMacAI from the same developer (%@), so it wasn't installed." = "Новое приложение не RemoveMacAI от того же разработчика (%@), поэтому оно не установлено.";
+"The DMG holds version %@, not the release's version, so it wasn't installed." = "В DMG версия %@, а не версия выпуска, поэтому он не установлен.";
+"The app couldn't be replaced: %@" = "Не удалось заменить приложение: %@";
+"Checking and installing…" = "Проверка и установка…";
+"The new app is at %@ and the old one is in the Trash." = "Новое приложение находится в %@, старое — в Корзине.";
+"RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI нужен ваш пароль, чтобы заменить себя новой версией.";

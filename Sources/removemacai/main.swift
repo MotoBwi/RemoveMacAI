@@ -33,6 +33,7 @@ let usage = """
                                           It turns Apple Intelligence off. Models stay on the device.
 
     removemacai revert          undo everything RemoveMacAI changed
+    removemacai update [--yes]  download, check and install the latest release
     removemacai app             open the RemoveMacAI app
 
   Pro (free)
@@ -63,7 +64,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "uninstall", "permissions", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -174,6 +175,20 @@ case "clean":
   let yes = flag("--yes") || flag("-y")
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   exit(TweakCommands.clean(ids: args, dryRun: dryRun, yes: yes) ? 0 : 1)
+case "update":
+  args.removeFirst()
+  let yes = flag("--yes") || flag("-y")
+  let dmg = option("--dmg")
+  let appPath = option("--app")
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  let updateDone = DispatchSemaphore(value: 0)
+  var updated = false
+  Task.detached {
+    updated = await SelfUpdate.command(yes: yes, dmg: dmg, appPath: appPath)
+    updateDone.signal()
+  }
+  updateDone.wait()
+  exit(updated ? 0 : 1)
 case "permissions":
   args.removeFirst()
   let json = flag("--json")

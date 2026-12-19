@@ -611,3 +611,26 @@
 "Calendars" = "カレンダー";
 "Reminders" = "リマインダー";
 "Photos" = "写真";
+
+/* Self-update */
+"You have %@. You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai" = "現在のバージョンは %@ です。RemoveMacAI は Homebrew でインストールされているため、ターミナルで次を実行してアップデートしてください: brew upgrade --cask removemacai";
+"Release Notes" = "リリースノート";
+"You have %@. RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay." = "現在のバージョンは %@ です。RemoveMacAI は新しいバージョンをダウンロードし、同じ開発者の署名と Apple の公証を確認してから再起動します。設定と変更はそのまま残ります。";
+"Install and Restart" = "インストールして再起動";
+"Updating RemoveMacAI" = "RemoveMacAI をアップデート中";
+"Downloading RemoveMacAI %@…" = "RemoveMacAI %@ をダウンロード中…";
+"RemoveMacAI couldn't update." = "RemoveMacAI をアップデートできませんでした。";
+"This copy of RemoveMacAI isn't inside an app, so it can't replace itself." = "この RemoveMacAI はアプリの中にないため、自分自身を置き換えられません。";
+"RemoveMacAI was installed with Homebrew. Update it with: brew upgrade --cask removemacai" = "RemoveMacAI は Homebrew でインストールされています。次のコマンドでアップデートしてください: brew upgrade --cask removemacai";
+"This copy of RemoveMacAI isn't signed with a Developer ID, so it can't check that an update is genuine." = "この RemoveMacAI は Developer ID で署名されていないため、アップデートが本物か確認できません。";
+"The release has no DMG to download." = "このリリースにはダウンロードできる DMG がありません。";
+"The download doesn't match the release's checksum, so it wasn't installed." = "ダウンロードがリリースのチェックサムと一致しないため、インストールしませんでした。";
+"The DMG couldn't be opened: %@" = "DMG を開けませんでした: %@";
+"The DMG doesn't contain RemoveMacAI.app." = "DMG に RemoveMacAI.app が含まれていません。";
+"The new app's signature didn't check out, so it wasn't installed: %@" = "新しいアプリの署名を確認できなかったため、インストールしませんでした: %@";
+"The new app isn't RemoveMacAI from the same developer (%@), so it wasn't installed." = "新しいアプリは同じ開発者の RemoveMacAI ではない (%@) ため、インストールしませんでした。";
+"The DMG holds version %@, not the release's version, so it wasn't installed." = "DMG の中身はバージョン %@ で、リリースのバージョンと異なるため、インストールしませんでした。";
+"The app couldn't be replaced: %@" = "アプリを置き換えられませんでした: %@";
+"Checking and installing…" = "確認してインストールしています…";
+"The new app is at %@ and the old one is in the Trash." = "新しいアプリは %@ にあり、古いアプリはゴミ箱にあります。";
+"RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI を新しいバージョンに置き換えるにはパスワードが必要です。";

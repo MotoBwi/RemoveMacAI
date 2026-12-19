@@ -9,6 +9,19 @@ enum Updates {
   struct Release {
     let version: String
     let page: URL
+    var dmg: URL? = nil
+    var checksum: URL? = nil
+  }
+
+  /// The release's DMG and its .sha256 file, from the release's assets.
+  static func downloads(from assets: [[String: Any]]) -> (dmg: URL?, checksum: URL?) {
+    func url(_ suffix: String) -> URL? {
+      assets.first { ($0["name"] as? String)?.lowercased().hasSuffix(suffix) == true }
+        .flatMap { $0["browser_download_url"] as? String }
+        .flatMap(URL.init(string:))
+        .flatMap { $0.scheme == "https" && $0.host == "github.com" ? $0 : nil }
+    }
+    return (url(".dmg"), url(".dmg.sha256"))
   }
 
   /// The latest release that isn't a beta, or why it couldn't be read.
@@ -27,7 +40,8 @@ enum Updates {
       let version = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
       guard isVersion(version) else { throw UpdateError.notAVersion(tag) }
       let page = (json["html_url"] as? String).flatMap(URL.init(string:)) ?? releasesPage
-      return .success(Release(version: version, page: page))
+      let files = downloads(from: json["assets"] as? [[String: Any]] ?? [])
+      return .success(Release(version: version, page: page, dmg: files.dmg, checksum: files.checksum))
     } catch {
       return .failure(error)
     }
