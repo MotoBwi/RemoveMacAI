@@ -400,7 +400,6 @@
 "You see the full list and how much space comes back. Nothing has changed yet." = "Listenin tamamını ve ne kadar yer açılacağını görürsünüz. Henüz hiçbir şey değişmedi.";
 "Approve" = "Onaylayın";
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOS, Sistem Ayarları'nda bir profil yüklemenizi ister. O tıklamayı yalnızca siz yapabilirsiniz.";
-"Debloats macOS and can undo every change.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "macOS'u gereksiz yüklerden arındırır ve her değişikliği geri alabilir.\n\nApple Intelligence kısmı, Apple'ın varlık hizmetini ve model setlerini ilk kez haritalayan 4evy'nin pared projesi üzerine kuruludur.";
 "Could not write the profile: %@" = "Profil yazılamadı: %@";
 "The profile is still installed. Remove RemoveMacAI in System Settings > General > Device Management." = "Profil hâlâ yüklü. RemoveMacAI'ı Sistem Ayarları > Genel > Aygıt Yönetimi'nden kaldırın.";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "Profil onaylanmadı, bu yüzden kilitli ayarlar ve Apple Intelligence değişmedi.";
@@ -634,3 +633,5 @@
 "Checking and installing…" = "Denetleniyor ve yükleniyor…";
 "The new app is at %@ and the old one is in the Trash." = "Yeni uygulama %@ konumunda, eskisi Çöp Sepeti'nde.";
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI'ın kendini yeni sürümle değiştirmesi için parolanız gerekiyor.";
+"Debloats macOS and can undo every change." = "macOS'u sadeleştirir ve her değişikliği geri alabilir.";
+"Made by Bapan Sardar" = "Bapan Sardar tarafından yapıldı";

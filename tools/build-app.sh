@@ -49,7 +49,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
   <key>LSMinimumSystemVersion</key><string>15.1</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>MIT License. Apple Intelligence removal builds on pared by 4evy.</string>
+  <key>NSHumanReadableCopyright</key><string>© 2026 Bapan Sardar. MIT License.</string>
 </dict>
 </plist>
 PLIST

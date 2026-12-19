@@ -398,7 +398,6 @@
 "You see the full list and how much space comes back. Nothing has changed yet." = "全リストと解放される空き容量が見えます。まだ何も変わっていません。";
 "Approve" = "承認";
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOSがシステム設定でプロファイルのインストールを求めてきます。そのクリックはあなたにしかできません。";
-"Debloats macOS and can undo every change.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "macOSから余計なものを取り除き、すべての変更を取り消せます。\n\nApple Intelligenceの部分は、Appleのアセットサービスとモデルセットを最初に調べた4evyのparedを基にしています。";
 "Could not write the profile: %@" = "プロファイルを書き込めませんでした: %@";
 "The profile is still installed. Remove RemoveMacAI in System Settings > General > Device Management." = "プロファイルがまだインストールされています。システム設定 > 一般 > デバイス管理でRemoveMacAIを削除してください。";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "プロファイルが承認されなかったため、固定された設定とApple Intelligenceは変わりませんでした。";
@@ -634,3 +633,5 @@
 "Checking and installing…" = "確認してインストールしています…";
 "The new app is at %@ and the old one is in the Trash." = "新しいアプリは %@ にあり、古いアプリはゴミ箱にあります。";
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI を新しいバージョンに置き換えるにはパスワードが必要です。";
+"Debloats macOS and can undo every change." = "macOS の不要な機能を取り除き、すべての変更を元に戻せます。";
+"Made by Bapan Sardar" = "作成: Bapan Sardar";

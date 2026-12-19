@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- The About window and the app's copyright now name Bapan Sardar, with a link to github.com/MotoBwi.
+
 ## 1.5.0
 
 - Updates install themselves. Check for Updates offers Install and Restart, and `removemacai update` does the same in Terminal. The download must match the release's checksum, be notarized and be signed by the same developer, or nothing changes. Copies installed with Homebrew are pointed to `brew upgrade`.

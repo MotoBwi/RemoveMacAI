@@ -400,7 +400,6 @@
 "You see the full list and how much space comes back. Nothing has changed yet." = "Vous voyez la liste complète et l'espace récupéré. Rien n'a encore changé.";
 "Approve" = "Approuver";
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOS vous demande d'installer un profil dans Réglages Système. Vous seul pouvez faire ce clic.";
-"Debloats macOS and can undo every change.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "Allège macOS et peut annuler chaque modification.\n\nLa partie Apple Intelligence s'appuie sur pared de 4evy, qui a le premier cartographié le service de ressources d'Apple et les ensembles de modèles.";
 "Could not write the profile: %@" = "Impossible d'écrire le profil : %@";
 "The profile is still installed. Remove RemoveMacAI in System Settings > General > Device Management." = "Le profil est encore installé. Retirez RemoveMacAI dans Réglages Système > Général > Gestion des appareils.";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "Le profil n'a pas été approuvé, donc les réglages verrouillés et Apple Intelligence n'ont pas changé.";
@@ -635,3 +634,5 @@
 "Checking and installing…" = "Vérification et installation…";
 "The new app is at %@ and the old one is in the Trash." = "La nouvelle app se trouve dans %@ et l'ancienne est dans la Corbeille.";
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI a besoin de votre mot de passe pour se remplacer par la nouvelle version.";
+"Debloats macOS and can undo every change." = "Allège macOS et peut annuler chaque modification.";
+"Made by Bapan Sardar" = "Créé par Bapan Sardar";

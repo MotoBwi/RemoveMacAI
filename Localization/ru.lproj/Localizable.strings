@@ -400,7 +400,6 @@
 "You see the full list and how much space comes back. Nothing has changed yet." = "Вы видите полный список и сколько места освободится. Пока ничего не изменено.";
 "Approve" = "Подтверждение";
 "macOS asks you to install a profile in System Settings. Only you can make that click." = "macOS попросит установить профиль в Системных настройках. Сделать этот щелчок можете только вы.";
-"Debloats macOS and can undo every change.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets." = "Очищает macOS от лишнего и может отменить любое изменение.\n\nЧасть, связанная с Apple Intelligence, основана на pared от 4evy — проекте, который первым описал сервис ресурсов Apple и наборы моделей.";
 "Could not write the profile: %@" = "Не удалось записать профиль: %@";
 "The profile is still installed. Remove RemoveMacAI in System Settings > General > Device Management." = "Профиль всё ещё установлен. Удалите RemoveMacAI в Системных настройках > Основные > Управление устройством.";
 "The profile wasn't approved, so the locked settings and Apple Intelligence didn't change." = "Профиль не был подтверждён, поэтому закреплённые настройки и Apple Intelligence не изменились.";
@@ -635,3 +634,5 @@
 "Checking and installing…" = "Проверка и установка…";
 "The new app is at %@ and the old one is in the Trash." = "Новое приложение находится в %@, старое — в Корзине.";
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI нужен ваш пароль, чтобы заменить себя новой версией.";
+"Debloats macOS and can undo every change." = "Очищает macOS от лишнего и может отменить любое изменение.";
+"Made by Bapan Sardar" = "Автор: Bapan Sardar";

@@ -178,9 +178,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   }
 
   static func showAbout() {
+    let style = NSMutableParagraphStyle()
+    style.alignment = .center
+    let attributes: [NSAttributedString.Key: Any] = [
+      .font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor, .paragraphStyle: style,
+    ]
     let credits = NSMutableAttributedString(
-      string: String(localized: "Debloats macOS and can undo every change.\n\nThe Apple Intelligence part builds on pared by 4evy, which first mapped Apple's asset service and model sets."),
-      attributes: [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.secondaryLabelColor])
+      string: String(localized: "Debloats macOS and can undo every change.") + "\n\n" + String(localized: "Made by Bapan Sardar") + "\n",
+      attributes: attributes)
+    let profile = URL(string: "https://github.com/MotoBwi")!
+    var link = attributes
+    link[.link] = profile
+    credits.append(NSAttributedString(string: (profile.host ?? "") + profile.path, attributes: link))
     NSApp.orderFrontStandardAboutPanel(options: [
       .applicationName: "RemoveMacAI",
       .applicationVersion: appVersion,
