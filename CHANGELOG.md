@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0
+
+- New app icon across the macOS app bundle, website icon, and favicon (Obsidian Shield with cut sparkle).
+- Menu Bar Mini Guard (`Show in Menu Bar` in the RemoveMacAI menu). Shows Apple Intelligence status, update drift alerts, a quick health check, and shortcuts to open or update the app.
+- New Duplicates page and `removemacai duplicates [--min <MB>]` command. Uses a 3-stage check (exact size, first 64 KB SHA-256, full SHA-256) and keeps one copy in each group safe.
+- New `removemacai doctor [--json]` read-only health check command.
+- New `removemacai export-setup <file.json>` and `removemacai import-setup <file.json>` commands to back up and restore your choices across Macs.
+- Developer caches added to Storage: Xcode archives, Homebrew, SwiftPM, CocoaPods, npm, pnpm, pip, and Cargo caches.
+- New Finder tweak: stop `.DS_Store` files on USB drives (`usb-ds-store`).
+- Added CI status badge to the README.
+
 ## 1.7.0
 
 - New Ghost Files page and `removemacai ghosts` command. It scans `~/Library` for files left behind by uninstalled third-party apps, skips Apple files, RemoveMacAI, and shared folders, and moves selected items to the Trash (`--clean-up`, `--dry-run`, `--yes`).

@@ -458,6 +458,24 @@ func selfTest() -> Bool {
     && Set(ghostFound.map(\.bundleID)) == ["com.example.gone"]
     && ghostFound.allSatisfy { $0.bytes > 0 },
     "ghost scan finds only orphaned reverse-DNS app data and skips installed, Apple and plain folders")
+  // Duplicate Files: exact size + partial hash + full SHA-256 check.
+  let dupHome = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-dup-\(UUID().uuidString)").path
+  defer { try? fm.removeItem(atPath: dupHome) }
+  try? fm.createDirectory(atPath: dupHome + "/Downloads", withIntermediateDirectories: true)
+  try? fm.createDirectory(atPath: dupHome + "/Library", withIntermediateDirectories: true)
+  let prefix = Data(repeating: 0x41, count: 70_000)
+  var sameA = prefix; sameA.append(0x01)
+  var diffB = prefix; diffB.append(0x02) // Same size & first 64 KB, different tail!
+  fm.createFile(atPath: dupHome + "/a.bin", contents: sameA)
+  fm.createFile(atPath: dupHome + "/Downloads/a-copy.bin", contents: sameA)
+  fm.createFile(atPath: dupHome + "/b.bin", contents: diffB)
+  fm.createFile(atPath: dupHome + "/Library/ignored.bin", contents: sameA)
+  let dupGroups = DuplicateFiles.scan(in: dupHome, minimum: 1_000)
+  check(dupGroups.count == 1
+    && dupGroups[0].files.count == 2
+    && dupGroups[0].wastedBytes == Int64(sameA.count)
+    && dupGroups[0].files[0].name == "a.bin",
+    "duplicate scan matches exact content only, skips Library, and keeps shortest path first")
   // Uninstaller: what counts as an app's leftover.
   let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
   check(Uninstaller.matches("com.google.Chrome.plist", bundleID: chrome.bundleID, name: chrome.name), "a preferences file named after the bundle id is a leftover")
@@ -559,6 +577,53 @@ func selfTest() -> Bool {
   check(Storage.isAppleCache("/x/com.apple.Safari") && Storage.isAppleCache("/x/CloudKit")
     && Storage.isAppleCache("/x/GeoServices") && !Storage.isAppleCache("/x/Homebrew")
     && !Storage.isAppleCache("/x/com.google.Chrome"), "macOS caches without the com.apple. prefix are left alone")
+  check(Storage.isSeparateCache("/x/Homebrew") && Storage.isSeparateCache("/x/org.swift.swiftpm")
+    && Storage.isSeparateCache("/x/CocoaPods") && Storage.isSeparateCache("/x/pip")
+    && !Storage.isSeparateCache("/x/com.google.Chrome"), "developer caches are skipped by generic app caches")
+  check(Tweaks.tweak("usb-ds-store") != nil, "usb-ds-store tweak is registered")
+  // Doctor: read-only checks.
+  var oldProfile = Profile.Installed()
+  oldProfile.on = true
+  oldProfile.ai = true
+  oldProfile.retries = true
+  check(Doctor.checkAppleIntelligence(profile: oldProfile).status == .warn,
+    "doctor warns about an older profile that stalls macOS updates")
+  var offProfile = Profile.Installed()
+  offProfile.on = false
+  check(Doctor.checkAppleIntelligence(profile: offProfile).status == .info,
+    "doctor reports Apple Intelligence as info when it is currently on")
+  check(Doctor.checkUpdateDrift(journaled: ["file-extensions"], state: { $0.id == "file-extensions" ? .notApplied : .applied }).status == .warn
+    && Doctor.checkUpdateDrift(journaled: ["file-extensions"], state: { _ in .applied }).status == .ok,
+    "doctor reports drifted per-user settings as a warning")
+  let badJournalURL = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-bad-journal-\(UUID().uuidString).json")
+  defer { try? FileManager.default.removeItem(at: badJournalURL) }
+  try? Data("{not json".utf8).write(to: badJournalURL)
+  check(Doctor.checkJournal(url: badJournalURL).status == .warn,
+    "doctor detects a corrupted journal without modifying it")
+  // SetupBackup: JSON round-trip, schema check, and unknown ID handling.
+  let sampleConfig = SetupConfig(
+    removeMacAIVersion: version,
+    aiOff: true,
+    aiKept: ["writing-tools"],
+    tweaks: ["file-extensions", "usb-ds-store"],
+    disabledBackgroundItems: ["com.example.updater"])
+  let encodedConfig = try? SetupBackup.encode(sampleConfig)
+  let decodedConfig = encodedConfig.flatMap { try? SetupBackup.decode($0) }
+  check(decodedConfig == sampleConfig,
+    "setup backup round-trips cleanly through JSON")
+  let futureConfig = Data(#"{"schemaVersion":99,"removeMacAIVersion":"9.0","aiOff":false,"aiKept":[],"tweaks":[],"disabledBackgroundItems":[]}"#.utf8)
+  check(throwsFailure { _ = try SetupBackup.decode(futureConfig) },
+    "setup backup rejects unsupported schema versions")
+  let resolvedConfig = SetupBackup.resolve(SetupConfig(
+    removeMacAIVersion: version,
+    aiOff: true,
+    aiKept: ["writing-tools", "missing-feature"],
+    tweaks: ["file-extensions", "missing-tweak"],
+    disabledBackgroundItems: []))
+  check(resolvedConfig.tweaks == ["file-extensions"]
+    && resolvedConfig.ai == ["writing-tools"]
+    && resolvedConfig.warnings.count == 2,
+    "setup backup skips unknown tweaks and features with warnings")
   check(Storage.soundLibraryUsers(["com.apple.finder": "Finder", "com.example.missing": "Missing"]) == ["Finder"],
     "apps that share the sound library are found by bundle identifier")
   let updater = BackgroundItem(label: "com.google.GoogleUpdater.wake", plist: "",

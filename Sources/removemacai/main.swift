@@ -8,6 +8,7 @@ let usage = """
   Apple Intelligence
     removemacai                 show what is on, then turn it off (asks first)
     removemacai status          show what is on and how much space the models take
+    removemacai doctor [--json] run a read-only health check on this Mac
     removemacai off [options]   turn it off without the overview
         --keep a,b              leave these features on (names: removemacai features)
         --dry-run               show what would change, change nothing
@@ -27,6 +28,7 @@ let usage = """
     removemacai permissions [--json]      which apps may use the camera, microphone, screen, files and more
     removemacai permissions --clean-up [--yes]  remove permissions left by apps that are gone
     removemacai large-files [--min <MB>]  the biggest files in your home folder
+    removemacai duplicates [--min <MB>]   exact duplicate files in your home folder
     removemacai ghosts [--clean-up] [--dry-run] [--yes]
                                           data left in Library by uninstalled apps
     removemacai uninstall [<app>] [--dry-run] [--yes]
@@ -35,6 +37,9 @@ let usage = """
                                           write the profile for an MDM
         --for iphone|ipad                 write an iPhone (ios) or iPad (ipados) profile instead.
                                           It turns Apple Intelligence off. Models stay on the device.
+    removemacai export-setup <file.json>  save your current choices to a JSON file
+    removemacai import-setup <file.json> [--dry-run] [--yes]
+                                          restore choices from a JSON file
 
     removemacai revert          undo everything RemoveMacAI changed
     removemacai update [--yes]  download, check and install the latest release
@@ -67,8 +72,8 @@ func unknownOption(in args: [String]) -> String? {
   args.first(where: { $0.hasPrefix("-") })
 }
 let knownCommands = [
-  "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "large-files", "ghosts", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
+  "status", "doctor", "off", "on", "revert", "features", "tweaks", "apply", "undo",
+  "background", "clean", "large-files", "duplicates", "ghosts", "uninstall", "permissions", "update", "export", "export-setup", "import-setup", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -131,6 +136,11 @@ case "status":
   args.removeFirst()
   if let extra = args.first { Term.fail("unexpected argument \(extra)") }
   Commands.status()
+case "doctor":
+  args.removeFirst()
+  let json = flag("--json")
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  exit(Doctor.command(json: json) ? 0 : 1)
 case "off", nil:
   if !args.isEmpty { args.removeFirst() }
   let keep = Set((option("--keep") ?? "").split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
@@ -209,6 +219,15 @@ case "large-files":
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   if let extra = args.first { Term.fail("unexpected argument \(extra)") }
   exit(LargeFiles.command(minimumMB: minimum) ? 0 : 1)
+case "duplicates":
+  args.removeFirst()
+  let minimum = option("--min").map { value -> Int in
+    guard let n = Int(value), n > 0 else { Term.fail("--min takes a size in MB, for example --min 100") }
+    return n
+  }
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  exit(DuplicateFiles.command(minimumMB: minimum) ? 0 : 1)
 case "ghosts":
   args.removeFirst()
   let cleanUp = flag("--clean-up")
@@ -233,6 +252,20 @@ case "export":
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   guard let path = args.first else { Term.fail("name the file to write, for example: removemacai export RemoveMacAI.mobileconfig") }
   TweakCommands.export(path: path, ids: Array(args.dropFirst()), preset: preset, keepAI: keep, noAI: noAI, device: device)
+case "export-setup":
+  args.removeFirst()
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  guard let path = args.first else { Term.fail("name the file to write, for example: removemacai export-setup setup.json") }
+  if args.count > 1 { Term.fail("unexpected argument \(args[1])") }
+  exit(SetupBackup.exportCommand(path: path) ? 0 : 1)
+case "import-setup":
+  args.removeFirst()
+  let dryRun = flag("--dry-run")
+  let yes = flag("--yes") || flag("-y")
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  guard let path = args.first else { Term.fail("name the file to read, for example: removemacai import-setup setup.json") }
+  if args.count > 1 { Term.fail("unexpected argument \(args[1])") }
+  exit(SetupBackup.importCommand(path: path, dryRun: dryRun, yes: yes) ? 0 : 1)
 case "updates":
   Updates.weeklyCheck()
 

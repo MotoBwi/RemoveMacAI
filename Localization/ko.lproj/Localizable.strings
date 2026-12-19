@@ -684,3 +684,46 @@
 "No leftover files found." = "남아 있는 파일이 없습니다.";
 "%lld items, %@ in all" = "%lld개 항목, 총 %@";
 "Move %lld items to the Trash?" = "%lld개 항목을 휴지통으로 이동할까요?";
+
+/* Developer caches and USB .DS_Store */
+"Stop .DS_Store files on USB drives" = "USB 드라이브에 .DS_Store 파일 생성 중지";
+"Stops Finder leaving .DS_Store files on USB drives and SD cards." = "Finder가 USB 드라이브와 SD 카드에 .DS_Store 파일을 남기지 않도록 합니다.";
+"Xcode archives" = "Xcode 아카이브";
+"Old app builds Xcode saved for uploading or exporting." = "업로드 또는 내보내기를 위해 Xcode가 저장한 오래된 앱 빌드입니다.";
+"Keep any archive you still need to read crash reports." = "충돌 리포트를 읽는 데 아직 필요한 아카이브는 보관하세요.";
+"Homebrew cache" = "Homebrew 캐시";
+"Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed." = "Homebrew가 설치 또는 업그레이드 후 보관하는 다운로드된 패키지입니다. 필요하면 다시 다운로드합니다.";
+"SwiftPM cache" = "SwiftPM 캐시";
+"Packages Swift Package Manager downloaded for your builds." = "Swift Package Manager가 빌드를 위해 다운로드한 패키지입니다.";
+"CocoaPods cache" = "CocoaPods 캐시";
+"Downloaded pod archives CocoaPods keeps locally." = "CocoaPods가 로컬에 보관하는 다운로드된 pod 아카이브입니다.";
+"npm cache" = "npm 캐시";
+"Packages npm cached on disk. npm downloads them again when needed." = "npm이 디스크에 캐시한 패키지입니다. 필요하면 다시 다운로드합니다.";
+"pnpm store" = "pnpm 스토어";
+"Shared package store pnpm keeps on disk. It downloads packages again when needed." = "pnpm이 디스크에 보관하는 공유 패키지 스토어입니다. 필요하면 다시 다운로드합니다.";
+"pip cache" = "pip 캐시";
+"Python wheels and archives pip cached on disk." = "pip이 디스크에 캐시한 Python wheel과 아카이브입니다.";
+"Cargo cache" = "Cargo 캐시";
+"Downloaded Rust crates Cargo keeps in its registry cache." = "Cargo가 레지스트리 캐시에 보관하는 다운로드된 Rust crate입니다.";
+
+/* Duplicate Files */
+"Duplicates" = "중복 파일";
+"Exact duplicate files in your home folder" = "홈 폴더의 완전히 동일한 중복 파일";
+"Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays." = "파일 크기와 SHA-256 해시로 비교합니다. Library, 앱, 숨김 폴더, 사진 보관함은 제외됩니다. 각 그룹에 하나는 항상 유지됩니다.";
+"Checking for duplicate files…" = "중복 파일 확인 중…";
+"No duplicate files found." = "중복 파일이 없습니다.";
+"%lld copies, %@ each" = "%lld개 사본, 각 %@";
+"Extra: %@" = "여분: %@";
+"Move %lld copies to the Trash?" = "%lld개 사본을 휴지통으로 이동할까요?";
+"Keep" = "유지";
+
+/* Menu Bar Mini Guard */
+"%lld settings reset after update" = "업데이트 후 %lld개 설정이 초기화됨";
+"Health check passed" = "상태 점검 통과";
+"%lld issues found" = "%lld개 문제 발견";
+"Open RemoveMacAI" = "RemoveMacAI 열기";
+"Run Health Check" = "상태 점검 실행";
+"Hide Menu Bar Icon" = "메뉴 막대 아이콘 숨기기";
+"Quit RemoveMacAI" = "RemoveMacAI 종료";
+"Apple Intelligence is on (%@)" = "Apple Intelligence가 켜져 있음 (%@)";
+"Show in Menu Bar" = "메뉴 막대에 표시";

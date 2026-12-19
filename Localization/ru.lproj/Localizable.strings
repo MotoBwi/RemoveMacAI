@@ -684,3 +684,46 @@
 "No leftover files found." = "Оставшихся файлов не найдено.";
 "%lld items, %@ in all" = "%lld объектов, всего %@";
 "Move %lld items to the Trash?" = "Переместить %lld объектов в Корзину?";
+
+/* Developer caches and USB .DS_Store */
+"Stop .DS_Store files on USB drives" = "Не создавать .DS_Store на USB-дисках";
+"Stops Finder leaving .DS_Store files on USB drives and SD cards." = "Не даёт Finder оставлять файлы .DS_Store на USB-дисках и SD-картах.";
+"Xcode archives" = "Архивы Xcode";
+"Old app builds Xcode saved for uploading or exporting." = "Старые сборки приложений, сохранённые Xcode для загрузки или экспорта.";
+"Keep any archive you still need to read crash reports." = "Сохраните архивы, которые ещё нужны для разбора отчётов о сбоях.";
+"Homebrew cache" = "Кэш Homebrew";
+"Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed." = "Скачанные пакеты, которые Homebrew хранит после установки или обновления. При необходимости скачает снова.";
+"SwiftPM cache" = "Кэш SwiftPM";
+"Packages Swift Package Manager downloaded for your builds." = "Пакеты, скачанные Swift Package Manager для ваших сборок.";
+"CocoaPods cache" = "Кэш CocoaPods";
+"Downloaded pod archives CocoaPods keeps locally." = "Скачанные архивы pod, которые CocoaPods хранит локально.";
+"npm cache" = "Кэш npm";
+"Packages npm cached on disk. npm downloads them again when needed." = "Пакеты, кэшированные npm на диске. При необходимости npm скачает их снова.";
+"pnpm store" = "Хранилище pnpm";
+"Shared package store pnpm keeps on disk. It downloads packages again when needed." = "Общее хранилище пакетов pnpm на диске. При необходимости скачает пакеты снова.";
+"pip cache" = "Кэш pip";
+"Python wheels and archives pip cached on disk." = "Python wheel и архивы, кэшированные pip на диске.";
+"Cargo cache" = "Кэш Cargo";
+"Downloaded Rust crates Cargo keeps in its registry cache." = "Скачанные Rust crate, которые Cargo хранит в кэше реестра.";
+
+/* Duplicate Files */
+"Duplicates" = "Дубликаты";
+"Exact duplicate files in your home folder" = "Точные дубликаты файлов в домашней папке";
+"Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays." = "Сравнивает файлы по размеру и SHA-256. Библиотека, приложения, скрытые папки и медиатеки Фото пропускаются. Одна копия в каждой группе всегда остаётся.";
+"Checking for duplicate files…" = "Поиск дубликатов…";
+"No duplicate files found." = "Дубликаты не найдены.";
+"%lld copies, %@ each" = "%lld копий, по %@";
+"Extra: %@" = "Лишнее: %@";
+"Move %lld copies to the Trash?" = "Переместить %lld копий в Корзину?";
+"Keep" = "Оставить";
+
+/* Menu Bar Mini Guard */
+"%lld settings reset after update" = "После обновления сброшено настроек: %lld";
+"Health check passed" = "Проверка пройдена";
+"%lld issues found" = "Найдено проблем: %lld";
+"Open RemoveMacAI" = "Открыть RemoveMacAI";
+"Run Health Check" = "Запустить проверку";
+"Hide Menu Bar Icon" = "Скрыть значок в строке меню";
+"Quit RemoveMacAI" = "Завершить RemoveMacAI";
+"Apple Intelligence is on (%@)" = "Apple Intelligence включена (%@)";
+"Show in Menu Bar" = "Показывать в строке меню";

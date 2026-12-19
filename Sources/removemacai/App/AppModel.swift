@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, ghostFiles, uninstall, changes, pro
+  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, duplicates, ghostFiles, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -14,6 +14,7 @@ enum Page: Hashable {
     case .permissions: return "App Permissions"
     case .storage: return "Storage"
     case .largeFiles: return "Large Files"
+    case .duplicates: return "Duplicates"
     case .ghostFiles: return "Ghost Files"
     case .uninstall: return "Uninstall Apps"
     case .changes: return "Undo"
@@ -30,6 +31,7 @@ enum Page: Hashable {
     case .permissions: return "hand.raised"
     case .storage: return "internaldrive"
     case .largeFiles: return "doc.badge.ellipsis"
+    case .duplicates: return "doc.on.doc"
     case .ghostFiles: return "questionmark.folder"
     case .uninstall: return "trash"
     case .changes: return "arrow.uturn.backward"
@@ -535,6 +537,58 @@ final class AppModel {
         var message = String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
         if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
         self.largeFilesMessage = message
+      }
+    }
+  }
+
+  // MARK: duplicate files
+
+  var duplicateGroups: [DuplicateGroup] = []
+  var duplicatesChosen: Set<String> = []
+  var duplicatesMinimum: Int64 = DuplicateFiles.defaultMinimum
+  var scanningDuplicates = false
+  var duplicatesScanned = false
+  var trashingDuplicates = false
+  var duplicatesMessage: String?
+
+  func scanDuplicates() {
+    scanningDuplicates = true
+    duplicatesMessage = nil
+    let minimum = duplicatesMinimum
+    Task.detached(priority: .userInitiated) {
+      let groups = DuplicateFiles.scan(minimum: minimum)
+      await MainActor.run {
+        guard self.duplicatesMinimum == minimum else { return }
+        let removableIDs = Set(groups.flatMap { $0.files.dropFirst().map(\.id) })
+        self.duplicateGroups = groups
+        self.duplicatesChosen = self.duplicatesChosen.intersection(removableIDs)
+        self.scanningDuplicates = false
+        self.duplicatesScanned = true
+      }
+    }
+  }
+
+  var chosenDuplicates: [DuplicateFile] {
+    duplicateGroups.flatMap { $0.files.dropFirst() }.filter { duplicatesChosen.contains($0.id) }
+  }
+
+  func trashChosenDuplicates() {
+    let chosen = chosenDuplicates
+    guard !chosen.isEmpty else { return }
+    trashingDuplicates = true
+    Task.detached(priority: .userInitiated) {
+      let result = DuplicateFiles.trash(chosen)
+      await MainActor.run {
+        let moved = Set(chosen.map(\.id))
+        self.duplicateGroups = self.duplicateGroups.compactMap { group in
+          let remaining = group.files.filter { !(moved.contains($0.id) && !FileManager.default.fileExists(atPath: $0.path)) }
+          return remaining.count >= 2 ? DuplicateGroup(id: group.id, bytes: group.bytes, files: remaining) : nil
+        }
+        self.duplicatesChosen = []
+        self.trashingDuplicates = false
+        var message = String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
+        if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
+        self.duplicatesMessage = message
       }
     }
   }

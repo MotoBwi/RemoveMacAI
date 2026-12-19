@@ -957,6 +957,133 @@ struct LargeFilesView: View {
   }
 }
 
+struct DuplicatesView: View {
+  @Environment(AppModel.self) private var model
+  @State private var confirming = false
+
+  var totalWasted: Int64 {
+    model.duplicateGroups.reduce(0) { $0 + $1.wastedBytes }
+  }
+
+  var body: some View {
+    @Bindable var model = model
+    Form {
+      Section {
+        HStack(alignment: .top, spacing: 14) {
+          Image(systemName: "doc.on.doc").font(.title).foregroundStyle(.tint)
+          VStack(alignment: .leading, spacing: 3) {
+            Text("Exact duplicate files in your home folder").font(.headline)
+            Text("Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays.")
+              .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          }
+          Spacer()
+          if model.scanningDuplicates { ProgressView().controlSize(.small) } else { Button("Scan Again") { model.scanDuplicates() } }
+        }
+        .padding(.vertical, 4)
+        Picker("At least", selection: $model.duplicatesMinimum) {
+          ForEach(DuplicateFiles.sizes, id: \.self) { Text(UISize.of($0)).tag($0) }
+        }
+        .onChange(of: model.duplicatesMinimum) { model.scanDuplicates() }
+      }
+
+      if model.scanningDuplicates && model.duplicateGroups.isEmpty {
+        Section {
+          HStack {
+            ProgressView().controlSize(.small)
+            Text("Checking for duplicate files…").foregroundStyle(.secondary)
+          }
+        }
+      } else if model.duplicatesScanned && model.duplicateGroups.isEmpty {
+        Section {
+          Text("No duplicate files found.").foregroundStyle(.secondary)
+        }
+      }
+
+      ForEach(model.duplicateGroups) { group in
+        Section {
+          ForEach(Array(group.files.enumerated()), id: \.element.id) { index, file in
+            fileRow(file, keep: index == 0)
+          }
+        } header: {
+          HStack {
+            Text("\(group.files.count) copies, \(UISize.of(group.bytes)) each").textCase(nil)
+            Spacer()
+            Text("Extra: \(UISize.of(group.wastedBytes))").font(.caption).foregroundStyle(.secondary).textCase(nil)
+          }
+        }
+      }
+
+      if model.duplicatesScanned || !model.duplicateGroups.isEmpty {
+        Section {
+          HStack {
+            if let message = model.duplicatesMessage {
+              Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } else {
+              Text(model.duplicatesChosen.isEmpty
+                ? "Nothing selected"
+                : "Selected: \(UISize.of(model.chosenDuplicates.reduce(0) { $0 + $1.bytes }))").monospacedDigit()
+            }
+            Spacer()
+            if model.trashingDuplicates { ProgressView().controlSize(.small) }
+            Button("Move to Trash…") { confirming = true }
+              .buttonStyle(.borderedProminent)
+              .disabled(model.duplicatesChosen.isEmpty || model.trashingDuplicates)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("Duplicates")
+    .task { if !model.duplicatesScanned && !model.scanningDuplicates { model.scanDuplicates() } }
+    .confirmationDialog("Move \(model.chosenDuplicates.count) copies to the Trash?", isPresented: $confirming) {
+      Button("Move to Trash", role: .destructive) { model.trashChosenDuplicates() }
+    } message: {
+      Text("That is \(UISize.of(model.chosenDuplicates.reduce(0) { $0 + $1.bytes })). You can put them back from the Trash until you empty it.")
+    }
+  }
+
+  func fileRow(_ file: DuplicateFile, keep: Bool) -> some View {
+    HStack(spacing: 10) {
+      if keep {
+        Image(systemName: "checkmark.shield").foregroundStyle(.green).frame(width: 18)
+      } else {
+        Toggle("", isOn: Binding(
+          get: { model.duplicatesChosen.contains(file.id) },
+          set: { if $0 { model.duplicatesChosen.insert(file.id) } else { model.duplicatesChosen.remove(file.id) } }
+        ))
+        .toggleStyle(.checkbox)
+        .labelsHidden()
+      }
+      Image(nsImage: NSWorkspace.shared.icon(forFile: file.path)).resizable().frame(width: 22, height: 22)
+      VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: 6) {
+          Text(file.name).lineLimit(1).truncationMode(.middle)
+          if keep {
+            Text("Keep").font(.caption2.weight(.medium)).foregroundStyle(.green)
+              .padding(.horizontal, 5).padding(.vertical, 1)
+              .background(Capsule().fill(Color.green.opacity(0.14)))
+          }
+        }
+        Text(shortPath((file.path as NSString).deletingLastPathComponent))
+          .font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+      }
+      Spacer()
+      Button {
+        NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file.path)])
+      } label: {
+        Image(systemName: "magnifyingglass")
+      }
+      .buttonStyle(.borderless)
+      .help("Show in Finder")
+    }
+    .padding(.vertical, 2)
+  }
+
+  func shortPath(_ path: String) -> String {
+    path.hasPrefix(Storage.home + "/") ? "~" + path.dropFirst(Storage.home.count) : path
+  }
+}
+
 struct GhostFilesView: View {
   @Environment(AppModel.self) private var model
   @State private var folder: String?

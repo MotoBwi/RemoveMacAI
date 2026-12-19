@@ -683,3 +683,46 @@
 "No leftover files found." = "Kalıntı dosya bulunamadı.";
 "%lld items, %@ in all" = "%lld öğe, toplam %@";
 "Move %lld items to the Trash?" = "%lld öğe Çöp Sepeti’ne taşınsın mı?";
+
+/* Developer caches and USB .DS_Store */
+"Stop .DS_Store files on USB drives" = "USB sürücülerde .DS_Store dosyalarını durdur";
+"Stops Finder leaving .DS_Store files on USB drives and SD cards." = "Finder’ın USB sürücülerde ve SD kartlarda .DS_Store dosyası bırakmasını engeller.";
+"Xcode archives" = "Xcode arşivleri";
+"Old app builds Xcode saved for uploading or exporting." = "Xcode’un yükleme veya dışa aktarma için kaydettiği eski derlemeler.";
+"Keep any archive you still need to read crash reports." = "Çökme raporlarını okumak için hâlâ gereken arşivleri saklayın.";
+"Homebrew cache" = "Homebrew önbelleği";
+"Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed." = "Homebrew’un kurulum veya güncelleme sonrası tuttuğu indirilen paketler. Gerekirse yeniden indirir.";
+"SwiftPM cache" = "SwiftPM önbelleği";
+"Packages Swift Package Manager downloaded for your builds." = "Swift Package Manager’ın derlemeleriniz için indirdiği paketler.";
+"CocoaPods cache" = "CocoaPods önbelleği";
+"Downloaded pod archives CocoaPods keeps locally." = "CocoaPods’un yerel olarak tuttuğu indirilen pod arşivleri.";
+"npm cache" = "npm önbelleği";
+"Packages npm cached on disk. npm downloads them again when needed." = "npm’in diskte önbelleğe aldığı paketler. Gerekirse yeniden indirir.";
+"pnpm store" = "pnpm deposu";
+"Shared package store pnpm keeps on disk. It downloads packages again when needed." = "pnpm’in diskte tuttuğu paylaşılan paket deposu. Gerekirse yeniden indirir.";
+"pip cache" = "pip önbelleği";
+"Python wheels and archives pip cached on disk." = "pip’in diskte önbelleğe aldığı Python wheel ve arşivleri.";
+"Cargo cache" = "Cargo önbelleği";
+"Downloaded Rust crates Cargo keeps in its registry cache." = "Cargo’nun kayıt önbelleğinde tuttuğu indirilen Rust crate’leri.";
+
+/* Duplicate Files */
+"Duplicates" = "Kopyalar";
+"Exact duplicate files in your home folder" = "Ana klasörünüzdeki birebir kopya dosyalar";
+"Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays." = "Dosyaları boyut ve SHA-256 özetiyle eşleştirir. Library, uygulamalar, gizli klasörler ve fotoğraf arşivleri atlanır. Her grupta bir kopya her zaman kalır.";
+"Checking for duplicate files…" = "Kopya dosyalar aranıyor…";
+"No duplicate files found." = "Kopya dosya bulunamadı.";
+"%lld copies, %@ each" = "%lld kopya, her biri %@";
+"Extra: %@" = "Fazla: %@";
+"Move %lld copies to the Trash?" = "%lld kopya Çöp Sepeti’ne taşınsın mı?";
+"Keep" = "Koru";
+
+/* Menu Bar Mini Guard */
+"%lld settings reset after update" = "Güncelleme sonrası %lld ayar sıfırlandı";
+"Health check passed" = "Sağlık denetimi geçti";
+"%lld issues found" = "%lld sorun bulundu";
+"Open RemoveMacAI" = "RemoveMacAI’ı Aç";
+"Run Health Check" = "Sağlık Denetimini Çalıştır";
+"Hide Menu Bar Icon" = "Menü Çubuğu Simgesini Gizle";
+"Quit RemoveMacAI" = "RemoveMacAI’dan Çık";
+"Apple Intelligence is on (%@)" = "Apple Intelligence açık (%@)";
+"Show in Menu Bar" = "Menü Çubuğunda Göster";

@@ -683,3 +683,46 @@
 "No leftover files found." = "残存ファイルは見つかりませんでした。";
 "%lld items, %@ in all" = "%lld 項目、合計 %@";
 "Move %lld items to the Trash?" = "%lld 項目をゴミ箱に入れますか？";
+
+/* Developer caches and USB .DS_Store */
+"Stop .DS_Store files on USB drives" = "USB ドライブに .DS_Store を作成しない";
+"Stops Finder leaving .DS_Store files on USB drives and SD cards." = "Finder が USB ドライブや SD カードに .DS_Store ファイルを作成しないようにします。";
+"Xcode archives" = "Xcode アーカイブ";
+"Old app builds Xcode saved for uploading or exporting." = "アップロードや書き出し用に Xcode が保存した古いビルドです。";
+"Keep any archive you still need to read crash reports." = "クラッシュレポートの確認に必要なアーカイブは残してください。";
+"Homebrew cache" = "Homebrew キャッシュ";
+"Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed." = "Homebrew がインストールやアップグレード後に保持しているダウンロード済みパッケージです。必要時に再ダウンロードします。";
+"SwiftPM cache" = "SwiftPM キャッシュ";
+"Packages Swift Package Manager downloaded for your builds." = "Swift Package Manager がビルド用にダウンロードしたパッケージです。";
+"CocoaPods cache" = "CocoaPods キャッシュ";
+"Downloaded pod archives CocoaPods keeps locally." = "CocoaPods がローカルに保持している pod アーカイブです。";
+"npm cache" = "npm キャッシュ";
+"Packages npm cached on disk. npm downloads them again when needed." = "npm がディスクにキャッシュしたパッケージです。必要時に再ダウンロードします。";
+"pnpm store" = "pnpm ストア";
+"Shared package store pnpm keeps on disk. It downloads packages again when needed." = "pnpm が保持する共有パッケージストアです。必要時に再ダウンロードします。";
+"pip cache" = "pip キャッシュ";
+"Python wheels and archives pip cached on disk." = "pip がディスクにキャッシュした Python の wheel やアーカイブです。";
+"Cargo cache" = "Cargo キャッシュ";
+"Downloaded Rust crates Cargo keeps in its registry cache." = "Cargo がレジストリキャッシュに保持しているダウンロード済み Rust crate です。";
+
+/* Duplicate Files */
+"Duplicates" = "重複ファイル";
+"Exact duplicate files in your home folder" = "ホームフォルダ内の完全一致する重複ファイル";
+"Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays." = "サイズと SHA-256 ハッシュで比較します。Library、アプリ、隠しフォルダ、写真ライブラリは除外されます。各グループに1つは必ず残ります。";
+"Checking for duplicate files…" = "重複ファイルを検索中…";
+"No duplicate files found." = "重複ファイルは見つかりませんでした。";
+"%lld copies, %@ each" = "%lld 個のコピー、各 %@";
+"Extra: %@" = "余剰: %@";
+"Move %lld copies to the Trash?" = "%lld 個のコピーをゴミ箱に入れますか？";
+"Keep" = "残す";
+
+/* Menu Bar Mini Guard */
+"%lld settings reset after update" = "アップデート後に %lld 個の設定がリセットされました";
+"Health check passed" = "ヘルスチェック完了";
+"%lld issues found" = "%lld 件の問題が見つかりました";
+"Open RemoveMacAI" = "RemoveMacAI を開く";
+"Run Health Check" = "ヘルスチェックを実行";
+"Hide Menu Bar Icon" = "メニューバーアイコンを非表示";
+"Quit RemoveMacAI" = "RemoveMacAI を終了";
+"Apple Intelligence is on (%@)" = "Apple Intelligence はオン (%@)";
+"Show in Menu Bar" = "メニューバーに表示";

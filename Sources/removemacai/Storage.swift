@@ -50,6 +50,13 @@ enum Storage {
     "storeassetd", "storedownloadd",
   ]
 
+  /// Caches given their own rows in Storage, so the generic App caches row skips them.
+  static let separateCaches: Set<String> = ["homebrew", "org.swift.swiftpm", "cocoapods", "pip"]
+
+  static func isSeparateCache(_ path: String) -> Bool {
+    separateCaches.contains((path as NSString).lastPathComponent.lowercased())
+  }
+
   static func isAppleCache(_ path: String) -> Bool {
     let name = (path as NSString).lastPathComponent.lowercased()
     return name.hasPrefix("com.apple.") || appleCaches.contains(name)
@@ -116,7 +123,41 @@ enum Storage {
       id: "caches", title: "App caches",
       detail: "Files apps keep to load faster. Apps rebuild them, so the first launch afterwards can be slower.",
       caveat: "Quit your apps first. The macOS caches RemoveMacAI knows about are left alone.",
-      paths: children(home + "/Library/Caches").filter { !isAppleCache($0) }))
+      paths: children(home + "/Library/Caches").filter { !isAppleCache($0) && !isSeparateCache($0) }))
+
+    items.append(files(
+      id: "xcode-archives", title: "Xcode archives",
+      detail: "Old app builds Xcode saved for uploading or exporting.",
+      caveat: "Keep any archive you still need to read crash reports.",
+      paths: children(xcode + "/Archives")))
+    items.append(files(
+      id: "homebrew-cache", title: "Homebrew cache",
+      detail: "Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed.",
+      paths: children(home + "/Library/Caches/Homebrew")))
+    items.append(files(
+      id: "swiftpm-cache", title: "SwiftPM cache",
+      detail: "Packages Swift Package Manager downloaded for your builds.",
+      paths: children(home + "/Library/Caches/org.swift.swiftpm")))
+    items.append(files(
+      id: "cocoapods-cache", title: "CocoaPods cache",
+      detail: "Downloaded pod archives CocoaPods keeps locally.",
+      paths: children(home + "/Library/Caches/CocoaPods")))
+    items.append(files(
+      id: "npm-cache", title: "npm cache",
+      detail: "Packages npm cached on disk. npm downloads them again when needed.",
+      paths: children(home + "/.npm")))
+    items.append(files(
+      id: "pnpm-cache", title: "pnpm store",
+      detail: "Shared package store pnpm keeps on disk. It downloads packages again when needed.",
+      paths: children(home + "/Library/pnpm/store")))
+    items.append(files(
+      id: "pip-cache", title: "pip cache",
+      detail: "Python wheels and archives pip cached on disk.",
+      paths: children(home + "/Library/Caches/pip")))
+    items.append(files(
+      id: "cargo-cache", title: "Cargo cache",
+      detail: "Downloaded Rust crates Cargo keeps in its registry cache.",
+      paths: children(home + "/.cargo/registry/cache")))
 
     let sharing = soundLibraryUsers()
     for app in appleApps {

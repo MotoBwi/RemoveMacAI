@@ -8,6 +8,8 @@
 
 # RemoveMacAI
 
+[![CI](https://github.com/MotoBwi/RemoveMacAI/actions/workflows/ci.yml/badge.svg)](https://github.com/MotoBwi/RemoveMacAI/actions/workflows/ci.yml)
+
 Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens, and every change can be undone.
 
 <p align="center">
@@ -81,6 +83,7 @@ The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar br
 | Typing | Autocorrect, smart quotes and dashes, the double-space period, automatic capitals, the accent menu on held keys |
 | Background items | Updaters and helpers other apps install, such as Google's updater, shown with what they run and switched off one by one |
 | App Permissions | Which apps may use the camera, microphone, screen recording, Full Disk Access, Accessibility, Input Monitoring, Automation, your files, contacts, calendars, photos and more. Flags permissions left behind by apps that are gone, and takes one back so the app has to ask again. |
+| Duplicates | Finds exact duplicate files in your home folder by size and SHA-256 hash, keeps one copy in each group safe, and moves extra copies to the Trash. |
 | Ghost Files | Finds files in `~/Library` left behind by uninstalled third-party apps, skipping Apple files, RemoveMacAI and shared folders, and moves what you pick to the Trash. |
 | Uninstall Apps | Any app in Applications together with what it left in Library: settings, caches, containers, saved state, logs and its background items. Apple's apps are never listed. |
 | Storage | Old macOS installers, aerial wallpaper videos, iPhone and iPad update files, Xcode build data and device support, unavailable simulators, app caches, Time Machine local snapshots, and Apple's optional apps (GarageBand and its sound library, iMovie, Keynote, Numbers, Pages) |
@@ -100,6 +103,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 |---|---|
 | `removemacai` | Show the state of Apple Intelligence, then turn it off |
 | `removemacai status` | Show each Apple Intelligence feature and the size of its models |
+| `removemacai doctor [--json]` | Run a read-only health check on this Mac |
 | `removemacai off --keep <features>` | Turn Apple Intelligence off but leave the listed features on |
 | `removemacai on` | Turn Apple Intelligence back on and keep the other changes |
 | `removemacai tweaks` | List every tweak and whether it is applied (`--json` for scripts) |
@@ -110,12 +114,15 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
 | `removemacai update [--yes]` | Download the latest release, check its checksum, signature and notarization, and install it over this app |
 | `removemacai large-files [--min <MB>]` | List the biggest files in your home folder, biggest first |
+| `removemacai duplicates [--min <MB>]` | Find exact duplicate files in your home folder |
 | `removemacai ghosts [--clean-up] [--dry-run] [--yes]` | List or move to the Trash data left in `~/Library` by uninstalled apps |
 | `removemacai permissions --clean-up [--yes]` | Remove permissions that apps no longer on this Mac left behind |
 | `removemacai permissions [--json]` | List which apps were given each privacy permission |
 | `removemacai uninstall [<app>]` | List apps you can uninstall; name one to move it and its leftovers to the Trash (`--dry-run` shows them first) |
 | `removemacai export <file>` | Write the configuration profile for an MDM |
 | `removemacai export <file> --for iphone\|ipad` | Write an iPhone or iPad profile |
+| `removemacai export-setup <file.json>` | Save your current choices to a JSON file |
+| `removemacai import-setup <file.json>` | Restore choices from a JSON file (`--dry-run` or `--yes`) |
 | `removemacai revert` | Undo everything RemoveMacAI changed |
 | `removemacai app` | Open the app |
 

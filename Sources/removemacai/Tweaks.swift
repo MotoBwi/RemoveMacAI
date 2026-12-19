@@ -290,6 +290,10 @@ enum Tweaks {
       changes: [.pref("com.apple.desktopservices", "DSDontWriteNetworkStores", .bool(true))],
       presets: [.recommended]),
     Tweak(
+      id: "usb-ds-store", group: .finder, title: "Stop .DS_Store files on USB drives",
+      detail: "Stops Finder leaving .DS_Store files on USB drives and SD cards.",
+      changes: [.pref("com.apple.desktopservices", "DSDontWriteUSBStores", .bool(true))]),
+    Tweak(
       id: "trash-30-days", group: .finder, title: "Empty the Trash after 30 days",
       detail: "Deletes items that have been in the Trash for 30 days, so it stops filling the disk.",
       changes: [.pref("com.apple.finder", "FXRemoveOldTrashItems", .bool(true))], restart: ["Finder"]),

@@ -684,3 +684,46 @@
 "No leftover files found." = "कोई बची हुई फ़ाइल नहीं मिली।";
 "%lld items, %@ in all" = "%lld आइटम, कुल %@";
 "Move %lld items to the Trash?" = "%lld आइटम ट्रैश में भेजें?";
+
+/* Developer caches and USB .DS_Store */
+"Stop .DS_Store files on USB drives" = "USB ड्राइव पर .DS_Store फ़ाइलें रोकें";
+"Stops Finder leaving .DS_Store files on USB drives and SD cards." = "Finder को USB ड्राइव और SD कार्ड पर .DS_Store फ़ाइलें बनाने से रोकता है।";
+"Xcode archives" = "Xcode आर्काइव";
+"Old app builds Xcode saved for uploading or exporting." = "अपलोड या एक्सपोर्ट के लिए Xcode द्वारा सेव किए गए पुराने ऐप बिल्ड।";
+"Keep any archive you still need to read crash reports." = "वे आर्काइव रखें जिनकी क्रैश रिपोर्ट पढ़ने के लिए अभी ज़रूरत है।";
+"Homebrew cache" = "Homebrew कैश";
+"Downloaded packages Homebrew keeps after installing or upgrading. It downloads them again if needed." = "इंस्टॉल या अपग्रेड के बाद Homebrew द्वारा रखे गए डाउनलोड किए गए पैकेज। ज़रूरत पर यह दोबारा डाउनलोड कर लेता है।";
+"SwiftPM cache" = "SwiftPM कैश";
+"Packages Swift Package Manager downloaded for your builds." = "आपके बिल्ड के लिए Swift Package Manager द्वारा डाउनलोड किए गए पैकेज।";
+"CocoaPods cache" = "CocoaPods कैश";
+"Downloaded pod archives CocoaPods keeps locally." = "CocoaPods द्वारा लोकली रखे गए डाउनलोड किए गए pod आर्काइव।";
+"npm cache" = "npm कैश";
+"Packages npm cached on disk. npm downloads them again when needed." = "npm द्वारा डिस्क पर कैश किए गए पैकेज। ज़रूरत पर npm दोबारा डाउनलोड करता है।";
+"pnpm store" = "pnpm स्टोर";
+"Shared package store pnpm keeps on disk. It downloads packages again when needed." = "pnpm द्वारा डिस्क पर रखा गया शेयर किया गया पैकेज स्टोर। ज़रूरत पर दोबारा डाउनलोड करता है।";
+"pip cache" = "pip कैश";
+"Python wheels and archives pip cached on disk." = "pip द्वारा डिस्क पर कैश की गई Python wheels और आर्काइव।";
+"Cargo cache" = "Cargo कैश";
+"Downloaded Rust crates Cargo keeps in its registry cache." = "Cargo के रजिस्ट्री कैश में रखी डाउनलोड की गई Rust crates।";
+
+/* Duplicate Files */
+"Duplicates" = "डुप्लिकेट फ़ाइलें";
+"Exact duplicate files in your home folder" = "आपके होम फ़ोल्डर में एक जैसी डुप्लिकेट फ़ाइलें";
+"Matches files by size and SHA-256 content hash. Library, apps, hidden folders and photo libraries are left out. One copy in each group always stays." = "फ़ाइलों को साइज़ और SHA-256 हैश से मिलाता है। Library, ऐप्स, छुपे फ़ोल्डर और फ़ोटो लाइब्रेरी छोड़े जाते हैं। हर ग्रुप में एक कॉपी हमेशा बचती है।";
+"Checking for duplicate files…" = "डुप्लिकेट फ़ाइलें खोजी जा रही हैं…";
+"No duplicate files found." = "कोई डुप्लिकेट फ़ाइल नहीं मिली।";
+"%lld copies, %@ each" = "%lld कॉपी, हर एक %@";
+"Extra: %@" = "एक्स्ट्रा: %@";
+"Move %lld copies to the Trash?" = "%lld कॉपी ट्रैश में भेजें?";
+"Keep" = "रखें";
+
+/* Menu Bar Mini Guard */
+"%lld settings reset after update" = "अपडेट के बाद %lld सेटिंग्स रीसेट हुईं";
+"Health check passed" = "हेल्थ चेक पास हुआ";
+"%lld issues found" = "%lld समस्याएँ मिलीं";
+"Open RemoveMacAI" = "RemoveMacAI खोलें";
+"Run Health Check" = "हेल्थ चेक चलाएँ";
+"Hide Menu Bar Icon" = "मेनू बार आइकन छुपाएँ";
+"Quit RemoveMacAI" = "RemoveMacAI बंद करें";
+"Apple Intelligence is on (%@)" = "Apple Intelligence चालू है (%@)";
+"Show in Menu Bar" = "मेनू बार में दिखाएँ";

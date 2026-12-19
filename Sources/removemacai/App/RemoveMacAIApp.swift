@@ -4,6 +4,7 @@ import SwiftUI
 struct RemoveMacAIApp: App {
   @NSApplicationDelegateAdaptor private var delegate: AppDelegate
   @State private var model = AppModel()
+  @AppStorage(MenuBarGuardView.enabledKey) private var showMenuBarGuard = true
 
   var body: some Scene {
     Window("RemoveMacAI", id: "main") {
@@ -19,6 +20,7 @@ struct RemoveMacAIApp: App {
         Button("About RemoveMacAI") { AppDelegate.showAbout() }
         Button("Check for Updates…") { AppDelegate.checkForUpdates() }
         Toggle("Check for updates every week", isOn: $model.weeklyUpdates)
+        Toggle("Show in Menu Bar", isOn: $showMenuBarGuard)
       }
       CommandGroup(after: .appSettings) {
         Button("Install Command Line Tool…") { AppDelegate.installCommandLineTool() }
@@ -33,6 +35,16 @@ struct RemoveMacAIApp: App {
         Link("Report a Problem", destination: URL(string: "https://github.com/MotoBwi/RemoveMacAI/issues/new/choose")!)
       }
     }
+    MenuBarExtra(
+      "RemoveMacAI",
+      systemImage: MenuBarGuardView.statusSymbol(aiOff: model.currentAI != nil, hasDrift: !model.updateReset.isEmpty),
+      isInserted: $showMenuBarGuard
+    ) {
+      MenuBarGuardView()
+        .environment(model)
+        .tint(.indigo)
+    }
+    .menuBarExtraStyle(.window)
   }
 }
 
@@ -59,7 +71,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     #endif
   }
 
-  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+  func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+    !MenuBarGuardView.isEnabled()
+  }
 
   /// Asks GitHub for the latest release, only when chosen from the menu.
   static func checkForUpdates() {
