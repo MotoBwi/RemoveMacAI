@@ -23,10 +23,6 @@ struct OverviewView: View {
           .padding(16)
           .frame(maxWidth: .infinity, alignment: .leading)
           .card()
-        Text("Apple Intelligence removal builds on [pared](https://github.com/4evy/pared) by 4evy.")
-          .font(.caption)
-          .foregroundStyle(.tertiary)
-          .tint(.secondary)
       }
       .padding(24)
       .frame(maxWidth: 820)
