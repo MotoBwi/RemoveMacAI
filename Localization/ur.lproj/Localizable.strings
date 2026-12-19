@@ -579,3 +579,36 @@
 "Background item" = "بیک گراؤنڈ آئٹم";
 "Data" = "ڈیٹا";
 "%@ didn't quit, so nothing moved. Quit it and try again." = "%@ بند نہیں ہوا، اس لیے کچھ نہیں ہٹایا گیا۔ اسے بند کر کے دوبارہ کوشش کریں۔";
+
+/* App Permissions */
+"App Permissions" = "ایپ اجازتیں";
+"%@ has to ask again before it can use this." = "%@ کو اسے استعمال کرنے سے پہلے دوبارہ پوچھنا ہوگا۔";
+"Which apps may use what" = "کون سی ایپس کیا استعمال کر سکتی ہیں";
+"Apps you allowed to use the camera, microphone, screen, your files and more. Taking a permission back makes the app ask again next time." = "وہ ایپس جنہیں آپ نے کیمرا، مائیکروفون، اسکرین، اپنی فائلیں اور بہت کچھ استعمال کرنے دیا ہے۔ اجازت واپس لینے پر ایپ اگلی بار دوبارہ پوچھے گی۔";
+"Show Apple's apps" = "Apple کی ایپس دکھائیں";
+"macOS keeps some permissions out of reach. Full Disk Access lets RemoveMacAI read them all." = "macOS کچھ اجازتیں پہنچ سے باہر رکھتا ہے۔ فل ڈسک ایکسیس سے RemoveMacAI سب پڑھ سکتا ہے۔";
+"No app has been given one of these permissions." = "کسی ایپ کو ان میں سے کوئی اجازت نہیں دی گئی۔";
+"Open in Settings" = "سیٹنگز میں کھولیں";
+"Take back this permission from %@?" = "%@ سے یہ اجازت واپس لیں؟";
+"Take Back" = "واپس لیں";
+"The app has to ask again next time. This one is for the whole Mac, so macOS asks for your password." = "ایپ کو اگلی بار دوبارہ پوچھنا ہوگا۔ یہ پورے Mac کے لیے ہے، اس لیے macOS آپ کا پاس ورڈ پوچھے گا۔";
+"The app has to ask again next time." = "ایپ کو اگلی بار دوبارہ پوچھنا ہوگا۔";
+"Limited" = "محدود";
+"Controls %@" = "%@ کو کنٹرول کرتی ہے";
+"App not on this Mac" = "ایپ اس Mac پر نہیں ہے";
+"Take Back…" = "واپس لیں…";
+"This one can only be changed in System Settings." = "اسے صرف سسٹم سیٹنگز میں بدلا جا سکتا ہے۔";
+"RemoveMacAI needs your password to take back a permission for the whole Mac." = "پورے Mac کی اجازت واپس لینے کے لیے RemoveMacAI کو آپ کا پاس ورڈ چاہیے۔";
+"Camera" = "کیمرا";
+"Microphone" = "مائیکروفون";
+"Screen & System Audio Recording" = "اسکرین اور سسٹم آڈیو ریکارڈنگ";
+"Full Disk Access" = "فل ڈسک ایکسیس";
+"Accessibility" = "ایکسیسبیلٹی";
+"Input Monitoring" = "ان پٹ مانیٹرنگ";
+"Remote Desktop" = "ریموٹ ڈیسک ٹاپ";
+"Automation" = "آٹومیشن";
+"Files and Folders" = "فائلیں اور فولڈرز";
+"Contacts" = "رابطے";
+"Calendars" = "کیلنڈرز";
+"Reminders" = "یاد دہانیاں";
+"Photos" = "تصاویر";

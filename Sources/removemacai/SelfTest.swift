@@ -335,6 +335,37 @@ func selfTest() -> Bool {
 
   check(Commands.appInstall(undo: "curl x | bash -s revert") == "curl x | bash -s app", "the one-line installer offers the app with the same command")
   check(Commands.appInstall(undo: nil) == nil, "a brew or source install isn't told to install the app")
+  // Permissions: reading macOS's permission database.
+  check(PermissionKind.tccutilName("kTCCServiceScreenCapture") == "ScreenCapture", "tccutil gets the service name without its prefix")
+  check(Set(Permissions.kinds.map(\.id)).count == Permissions.kinds.count
+    && Set(Permissions.kinds.flatMap(\.services)).count == Permissions.kinds.flatMap(\.services).count,
+    "each permission kind and service is listed once")
+  check(Permissions.read("/nonexistent-folder/TCC.db", system: false) == nil, "a database that can't be opened is reported, not read as empty")
+  let tccFolder = NSTemporaryDirectory() + "removemacai-tcc-\(UUID().uuidString)"
+  try? FileManager.default.createDirectory(atPath: tccFolder, withIntermediateDirectories: true)
+  defer { try? FileManager.default.removeItem(atPath: tccFolder) }
+  let tccSQL = """
+    CREATE TABLE access (service TEXT, client TEXT, client_type INTEGER, auth_value INTEGER,
+      indirect_object_identifier TEXT DEFAULT 'UNUSED', last_modified INTEGER);
+    INSERT INTO access VALUES ('kTCCServiceCamera', 'com.example.cam', 0, 2, 'UNUSED', 1766000000);
+    INSERT INTO access VALUES ('kTCCServicePhotos', 'com.example.pics', 0, 3, 'UNUSED', 1766000000);
+    INSERT INTO access VALUES ('kTCCServiceMicrophone', 'com.example.denied', 0, 0, 'UNUSED', 1766000000);
+    INSERT INTO access VALUES ('kTCCServiceAppleEvents', '/usr/local/bin/tool', 1, 2, 'com.apple.finder', 1766000000);
+    """
+  let tccMade = Shell.run("/usr/bin/sqlite3", [tccFolder + "/TCC.db", tccSQL]).ok
+  let tccRows = Permissions.read(tccFolder + "/TCC.db", system: true) ?? []
+  check(tccMade && tccRows.count == 3 && !tccRows.contains { $0.client == "com.example.denied" },
+    "only allowed and limited permissions are read")
+  check(tccRows.first { $0.client == "com.example.pics" }?.limited == true
+    && tccRows.first { $0.client == "com.example.cam" }?.limited == false, "limited access is told apart from full access")
+  let tool = tccRows.first { $0.isPath }
+  check(tool?.target == "com.apple.finder" && tool?.canReset == false && tccRows.allSatisfy(\.system)
+    && tccRows.first { $0.client == "com.example.cam" }?.modified == Date(timeIntervalSince1970: 1_766_000_000),
+    "automation targets, paths and dates are read as recorded")
+  var gone = tccRows.first { $0.client == "com.example.cam" }!
+  gone.installed = false
+  check(!gone.canReset && !gone.isApple && tool?.isApple == false,
+    "permissions of apps that are gone can't be reset, and only Apple's programs count as Apple's")
   // Uninstaller: what counts as an app's leftover.
   let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
   check(Uninstaller.matches("com.google.Chrome.plist", bundleID: chrome.bundleID, name: chrome.name), "a preferences file named after the bundle id is a leftover")

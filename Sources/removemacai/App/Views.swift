@@ -40,6 +40,7 @@ struct DetailView: View {
     case .intelligence: IntelligenceView()
     case .group(let group): TweakGroupView(group: group)
     case .background: BackgroundView()
+    case .permissions: PermissionsView()
     case .storage: StorageView()
     case .uninstall: UninstallView()
     case .changes: ChangesView()
@@ -64,6 +65,7 @@ struct Sidebar: View {
             row(.group(group), badge: count(group))
           }
           row(.background)
+          row(.permissions)
         }
         Section("Customize") {
           ForEach([TweakGroup.finder, .windows, .typing], id: \.self) { group in

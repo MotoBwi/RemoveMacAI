@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, storage, uninstall, changes, pro
+  case overview, intelligence, group(TweakGroup), background, permissions, storage, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -11,6 +11,7 @@ enum Page: Hashable {
     case .intelligence: return "Apple Intelligence"
     case .group(let g): return g.title
     case .background: return "Background Items"
+    case .permissions: return "App Permissions"
     case .storage: return "Storage"
     case .uninstall: return "Uninstall Apps"
     case .changes: return "Undo"
@@ -24,6 +25,7 @@ enum Page: Hashable {
     case .intelligence: return "apple.intelligence"
     case .group(let g): return g.symbol
     case .background: return "gearshape.2"
+    case .permissions: return "hand.raised"
     case .storage: return "internaldrive"
     case .uninstall: return "trash"
     case .changes: return "arrow.uturn.backward"
@@ -538,6 +540,41 @@ final class AppModel {
         self.leftovers = left
         self.leftoversChosen = []
         self.uninstallMessage = finalMessage
+      }
+    }
+  }
+
+  // MARK: permissions
+
+  var permissions = PermissionsReport()
+  var loadingPermissions = false
+  var permissionsLoaded = false
+  var permissionMessage: String?
+  var showApplePermissions = false
+
+  func loadPermissions() {
+    loadingPermissions = true
+    Task.detached(priority: .userInitiated) {
+      let report = Permissions.report()
+      await MainActor.run {
+        self.permissions = report
+        self.loadingPermissions = false
+        self.permissionsLoaded = true
+      }
+    }
+  }
+
+  func takeBack(_ grant: PermissionGrant) {
+    permissionMessage = nil
+    loadingPermissions = true
+    Task.detached(priority: .userInitiated) {
+      let problem = Permissions.reset(grant)
+      let report = Permissions.report()
+      let name = Permissions.displayName(grant)
+      await MainActor.run {
+        self.permissions = report
+        self.loadingPermissions = false
+        self.permissionMessage = problem ?? String(localized: "\(name) has to ask again before it can use this.")
       }
     }
   }

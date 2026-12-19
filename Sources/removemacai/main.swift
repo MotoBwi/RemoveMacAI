@@ -24,6 +24,7 @@ let usage = """
     removemacai background [off|on <labels>]
                                           other apps' background items
     removemacai clean [<names>]           show space to get back, move some to the Trash
+    removemacai permissions [--json]      which apps may use the camera, microphone, screen, files and more
     removemacai uninstall [<app>] [--dry-run] [--yes]
                                           remove an app and what it left in Library
     removemacai export <file.mobileconfig> [--preset p] [<names>] [--keep a,b] [--no-ai]
@@ -62,7 +63,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "uninstall", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "uninstall", "permissions", "export", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -173,6 +174,11 @@ case "clean":
   let yes = flag("--yes") || flag("-y")
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   exit(TweakCommands.clean(ids: args, dryRun: dryRun, yes: yes) ? 0 : 1)
+case "permissions":
+  args.removeFirst()
+  let json = flag("--json")
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  exit(Permissions.command(json: json) ? 0 : 1)
 case "uninstall":
   args.removeFirst()
   let dryRun = flag("--dry-run")

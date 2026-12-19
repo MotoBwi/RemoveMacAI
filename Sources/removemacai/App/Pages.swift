@@ -704,6 +704,112 @@ struct StorageView: View {
   }
 }
 
+// MARK: - App permissions
+
+struct PermissionsView: View {
+  @Environment(AppModel.self) private var model
+  @State private var confirming: PermissionGrant?
+
+  func shown(_ kind: PermissionKind) -> [PermissionGrant] {
+    model.permissions.grants(for: kind).filter { model.showApplePermissions || !$0.isApple }
+  }
+
+  var body: some View {
+    @Bindable var model = model
+    Form {
+      Section {
+        HStack(alignment: .top, spacing: 14) {
+          Image(systemName: "hand.raised").font(.title).foregroundStyle(.tint)
+          VStack(alignment: .leading, spacing: 3) {
+            Text("Which apps may use what").font(.headline)
+            Text("Apps you allowed to use the camera, microphone, screen, your files and more. Taking a permission back makes the app ask again next time.")
+              .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          }
+          Spacer()
+          if model.loadingPermissions { ProgressView().controlSize(.small) } else { Button("Refresh") { model.loadPermissions() } }
+        }
+        .padding(.vertical, 4)
+        Toggle("Show Apple's apps", isOn: $model.showApplePermissions)
+        if let message = model.permissionMessage {
+          Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+      }
+
+      if model.permissionsLoaded && !model.permissions.complete {
+        Section {
+          HStack {
+            Label("macOS keeps some permissions out of reach. Full Disk Access lets RemoveMacAI read them all.", systemImage: "exclamationmark.triangle")
+              .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            Button("Open Full Disk Access Settings") { Commands.openFullDiskAccessSettings() }
+          }
+        }
+      }
+
+      let kinds = Permissions.kinds.filter { !shown($0).isEmpty }
+      if model.permissionsLoaded && kinds.isEmpty {
+        Section { Text("No app has been given one of these permissions.").foregroundStyle(.secondary) }
+      }
+      ForEach(kinds) { kind in
+        Section {
+          ForEach(shown(kind)) { grant in row(grant) }
+        } header: {
+          HStack {
+            Label(L(kind.title), systemImage: kind.symbol).textCase(nil)
+            Spacer()
+            Button("Open in Settings") { Permissions.openSettings(kind) }.buttonStyle(.link).textCase(nil)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("App Permissions")
+    .task { if !model.permissionsLoaded { model.loadPermissions() } }
+    .confirmationDialog(
+      "Take back this permission from \(confirming.map(Permissions.displayName) ?? "")?",
+      isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
+      presenting: confirming
+    ) { grant in
+      Button("Take Back") { model.takeBack(grant) }
+    } message: { grant in
+      Text(grant.system
+        ? "The app has to ask again next time. This one is for the whole Mac, so macOS asks for your password."
+        : "The app has to ask again next time.")
+    }
+  }
+
+  func row(_ grant: PermissionGrant) -> some View {
+    HStack(spacing: 10) {
+      Group {
+        if let path = Permissions.appPath(grant), FileManager.default.fileExists(atPath: path) {
+          Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable()
+        } else {
+          Image(systemName: "questionmark.app.dashed").resizable().foregroundStyle(.tertiary)
+        }
+      }
+      .frame(width: 22, height: 22)
+      VStack(alignment: .leading, spacing: 1) {
+        Text(Permissions.displayName(grant))
+        HStack(spacing: 6) {
+          if Permissions.displayName(grant) != grant.client {
+            Text(grant.client).lineLimit(1).truncationMode(.middle)
+          }
+          if grant.limited { Text("Limited") }
+          if let target = grant.target { Text("Controls \(Permissions.name(of: target, isPath: target.hasPrefix("/")))") }
+          if !grant.installed { Text("App not on this Mac").foregroundStyle(.orange) }
+        }
+        .font(.caption).foregroundStyle(.secondary)
+      }
+      Spacer()
+      if grant.canReset {
+        Button("Take Back…") { confirming = grant }
+          .disabled(model.loadingPermissions)
+      }
+    }
+    .padding(.vertical, 2)
+  }
+}
+
 // MARK: - Uninstall apps
 
 struct UninstallView: View {
