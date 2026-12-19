@@ -47,6 +47,14 @@ removemacai pro clean on
 
 The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning.
 
+### Homebrew
+
+```sh
+brew install --cask motobwi/tap/removemacai
+```
+
+This installs the app in Applications and the `removemacai` command. If Homebrew says the tap isn't trusted, run `brew trust motobwi/tap` and try again. Before `brew uninstall --cask removemacai`, run `removemacai revert` to undo the changes RemoveMacAI made.
+
 ### The command line
 
 Open the app and choose RemoveMacAI > Install Command Line Tool… to get the `removemacai` command. The app and the command line are the same program and share the same undo history.
