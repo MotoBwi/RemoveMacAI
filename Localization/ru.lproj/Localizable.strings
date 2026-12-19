@@ -636,3 +636,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI нужен ваш пароль, чтобы заменить себя новой версией.";
 "Debloats macOS and can undo every change." = "Очищает macOS от лишнего и может отменить любое изменение.";
 "Made by Bapan Sardar" = "Автор: Bapan Sardar";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "Удалено %lld из %lld. %@";
+"Removed %@ of %lld. %@" = "Удалено %@ из %lld. %@";
+"Removed %lld permissions left by apps that are gone." = "Удалено разрешений удалённых приложений: %lld.";
+"Removed %@ permissions left by apps that are gone." = "Удалено разрешений удалённых приложений: %@.";
+"%lld permissions left by apps that are gone" = "Разрешения удалённых приложений: %lld";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "Этих приложений больше нет на Mac, но macOS всё ещё хранит их разрешения.";
+"Remove All…" = "Удалить все…";
+"Remove %lld permissions left by apps that are gone?" = "Удалить разрешения удалённых приложений (%lld)?";
+"Remove All" = "Удалить все";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "Если приложение вернётся, ему придётся спросить снова. Некоторые разрешения действуют для всего Mac, поэтому macOS запросит пароль.";
+"If one of these apps comes back, it has to ask again." = "Если приложение вернётся, ему придётся спросить снова.";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "RemoveMacAI нужен ваш пароль, чтобы удалить разрешения удалённых приложений.";
+"macOS kept some of them. They can be removed in System Settings." = "macOS сохранила некоторые из них. Их можно удалить в Системных настройках.";
+
+/* Large files */
+"Large Files" = "Большие файлы";
+"The biggest files in your home folder" = "Самые большие файлы в вашей папке пользователя";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "Больше всего места обычно занимают старые видео, установщики, архивы и образы дисков. Library, приложения, скрытые папки и медиатеки фото не проверяются, а файлы попадают в Корзину только после вашего выбора.";
+"At least" = "Не меньше";
+"Kind" = "Тип";
+"All Kinds" = "Все типы";
+"Only files not used for over a year" = "Только файлы, не используемые больше года";
+"Looking through your home folder…" = "Проверка папки пользователя…";
+"No file matches." = "Нет подходящих файлов.";
+"%lld files, %@ in all" = "Файлов: %lld, всего %@";
+"Move %lld files to the Trash?" = "Переместить файлы в Корзину (%lld)?";
+"That is %@. You can put them back from the Trash until you empty it." = "Это %@. Их можно вернуть из Корзины, пока она не очищена.";
+"Not used for over a year" = "Не используется больше года";
+"Used %@" = "Использован %@";
+"Show in Finder" = "Показать в Finder";
+"Videos" = "Видео";
+"Installers" = "Установщики";
+"Archives" = "Архивы";
+"Disk Images" = "Образы дисков";
+"Other Files" = "Другие файлы";

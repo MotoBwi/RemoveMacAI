@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+
+- New Large Files page and `removemacai large-files` command. It lists the biggest files in your home folder by kind, marks the ones not used for over a year, and moves the ones you pick to the Trash. Library, apps, hidden folders and photo libraries are left out.
+- App Permissions can remove the permissions that apps no longer on this Mac left behind, with Remove All or `removemacai permissions --clean-up`. Apple's own programs are never touched.
+
 ## 1.5.1
 
 - The About window and the app's copyright now name Bapan Sardar, with a link to github.com/MotoBwi.

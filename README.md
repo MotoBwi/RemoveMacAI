@@ -108,6 +108,8 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `removemacai background` | List other apps' background items; `off` or `on` with their labels |
 | `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
 | `removemacai update [--yes]` | Download the latest release, check its checksum, signature and notarization, and install it over this app |
+| `removemacai large-files [--min <MB>]` | List the biggest files in your home folder, biggest first |
+| `removemacai permissions --clean-up [--yes]` | Remove permissions that apps no longer on this Mac left behind |
 | `removemacai permissions [--json]` | List which apps were given each privacy permission |
 | `removemacai uninstall [<app>]` | List apps you can uninstall; name one to move it and its leftovers to the Trash (`--dry-run` shows them first) |
 | `removemacai export <file>` | Write the configuration profile for an MDM |

@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, permissions, storage, uninstall, changes, pro
+  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -13,6 +13,7 @@ enum Page: Hashable {
     case .background: return "Background Items"
     case .permissions: return "App Permissions"
     case .storage: return "Storage"
+    case .largeFiles: return "Large Files"
     case .uninstall: return "Uninstall Apps"
     case .changes: return "Undo"
     case .pro: return "RemoveMacAI Pro"
@@ -27,6 +28,7 @@ enum Page: Hashable {
     case .background: return "gearshape.2"
     case .permissions: return "hand.raised"
     case .storage: return "internaldrive"
+    case .largeFiles: return "doc.badge.ellipsis"
     case .uninstall: return "trash"
     case .changes: return "arrow.uturn.backward"
     case .pro: return "star.circle"
@@ -474,6 +476,52 @@ final class AppModel {
     }
   }
 
+  // MARK: large files
+
+  var largeFiles: [LargeFile] = []
+  var largeFilesChosen: Set<String> = []
+  var largeFilesMinimum: Int64 = LargeFiles.defaultMinimum
+  var scanningLargeFiles = false
+  var largeFilesScanned = false
+  var trashingLargeFiles = false
+  var largeFilesMessage: String?
+
+  func scanLargeFiles() {
+    scanningLargeFiles = true
+    largeFilesMessage = nil
+    let minimum = largeFilesMinimum
+    Task.detached(priority: .userInitiated) {
+      let files = LargeFiles.scan(minimum: minimum)
+      await MainActor.run {
+        guard self.largeFilesMinimum == minimum else { return }
+        self.largeFiles = files
+        self.largeFilesChosen = self.largeFilesChosen.intersection(Set(files.map(\.id)))
+        self.scanningLargeFiles = false
+        self.largeFilesScanned = true
+      }
+    }
+  }
+
+  var chosenLargeFiles: [LargeFile] { largeFiles.filter { largeFilesChosen.contains($0.id) } }
+
+  func trashChosenLargeFiles() {
+    let chosen = chosenLargeFiles
+    guard !chosen.isEmpty else { return }
+    trashingLargeFiles = true
+    Task.detached(priority: .userInitiated) {
+      let result = LargeFiles.trash(chosen)
+      await MainActor.run {
+        let moved = Set(chosen.map(\.id))
+        self.largeFiles.removeAll { moved.contains($0.id) && !FileManager.default.fileExists(atPath: $0.path) }
+        self.largeFilesChosen = []
+        self.trashingLargeFiles = false
+        var message = String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
+        if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
+        self.largeFilesMessage = message
+      }
+    }
+  }
+
   // MARK: uninstall
 
   var installedApps: [InstalledApp] = []
@@ -575,6 +623,29 @@ final class AppModel {
         self.permissions = report
         self.loadingPermissions = false
         self.permissionMessage = problem ?? String(localized: "\(name) has to ask again before it can use this.")
+      }
+    }
+  }
+
+  /// Permissions that apps no longer on this Mac left behind.
+  var permissionLeftovers: [PermissionGrant] { Permissions.leftovers(in: permissions) }
+
+  func removePermissionLeftovers() {
+    let gone = permissionLeftovers
+    guard !gone.isEmpty else { return }
+    permissionMessage = nil
+    loadingPermissions = true
+    Task.detached(priority: .userInitiated) {
+      let result = Permissions.removeLeftovers(gone)
+      let report = Permissions.report()
+      await MainActor.run {
+        self.permissions = report
+        self.loadingPermissions = false
+        if let problem = result.problem {
+          self.permissionMessage = String(localized: "Removed \(result.removed) of \(gone.count). \(problem)")
+        } else {
+          self.permissionMessage = String(localized: "Removed \(result.removed) permissions left by apps that are gone.")
+        }
       }
     }
   }

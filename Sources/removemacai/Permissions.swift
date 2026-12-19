@@ -166,6 +166,88 @@ enum Permissions {
     return run.ok ? nil : run.output.trimmed
   }
 
+  /// Permissions of apps that are gone from this Mac. Only ones named by
+  /// bundle identifier can be removed, and Apple's own programs are left alone.
+  static func leftovers(in report: PermissionsReport) -> [PermissionGrant] {
+    report.grants.filter { !$0.installed && !$0.isPath && !$0.isApple }
+  }
+
+  /// Where the stand-in apps go while their permissions are removed. tccutil
+  /// only resets an app that Launch Services can find, and it ignores apps in
+  /// temporary folders, so they go in ~/Applications for a moment.
+  static var standInFolder: String { Storage.home + "/Applications" }
+
+  static func standInPath(for client: String) -> String {
+    let safe = client.map { $0.isLetter || $0.isNumber || $0 == "." || $0 == "-" ? $0 : "_" }
+    return standInFolder + "/RemoveMacAI Cleanup " + String(safe) + ".app"
+  }
+
+  static let lsregister = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+
+  /// An empty app that carries a gone app's bundle identifier.
+  static func makeStandIn(for client: String, at path: String) -> Bool {
+    let fm = FileManager.default
+    let macOS = path + "/Contents/MacOS"
+    guard (try? fm.createDirectory(atPath: macOS, withIntermediateDirectories: true)) != nil else { return false }
+    let info: [String: Any] = [
+      "CFBundleIdentifier": client, "CFBundleExecutable": "stand-in", "CFBundlePackageType": "APPL",
+      "CFBundleName": "RemoveMacAI Cleanup", "LSUIElement": true,
+    ]
+    guard let plist = try? PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0),
+      fm.createFile(atPath: path + "/Contents/Info.plist", contents: plist),
+      fm.createFile(atPath: macOS + "/stand-in", contents: Data("#!/bin/sh\nexit 0\n".utf8), attributes: [.posixPermissions: 0o755])
+    else { return false }
+    _ = Shell.run("/usr/bin/codesign", ["--force", "-s", "-", path])
+    return Shell.run(lsregister, ["-f", path]).ok
+  }
+
+  /// The commands that remove these permissions, in order.
+  static func resetCommands(_ grants: [PermissionGrant]) -> [String] {
+    grants.map { ["/usr/bin/tccutil", "reset", PermissionKind.tccutilName($0.service), $0.client].map(Shell.quote).joined(separator: " ") }
+  }
+
+  /// Removes the permissions that apps no longer on this Mac left behind.
+  /// Returns how many are gone and, if any stayed, why.
+  static func removeLeftovers(_ grants: [PermissionGrant]) -> (removed: Int, problem: String?) {
+    let targets = grants.filter { !$0.installed && !$0.isPath && !$0.isApple }
+    guard !targets.isEmpty else { return (0, nil) }
+    let fm = FileManager.default
+    try? fm.createDirectory(atPath: standInFolder, withIntermediateDirectories: true)
+    var standIns: [String] = []
+    var problem: String?
+    for client in Set(targets.map(\.client)).sorted() {
+      let path = standInPath(for: client)
+      guard !fm.fileExists(atPath: path) else { continue }
+      if makeStandIn(for: client, at: path) { standIns.append(path) } else { try? fm.removeItem(atPath: path) }
+    }
+    defer {
+      for path in standIns {
+        _ = Shell.run(lsregister, ["-u", path])
+        try? fm.removeItem(atPath: path)
+      }
+    }
+    Thread.sleep(forTimeInterval: 1)
+
+    for grant in targets where !grant.system {
+      let run = Shell.run("/usr/bin/tccutil", ["reset", PermissionKind.tccutilName(grant.service), grant.client])
+      if !run.ok { problem = run.output.trimmed }
+    }
+    let system = targets.filter(\.system)
+    if !system.isEmpty {
+      // The administrator's Launch Services has to find the stand-ins too.
+      let register = standIns.map { [lsregister, "-f", $0].map(Shell.quote).joined(separator: " ") }
+      let unregister = standIns.map { [lsregister, "-u", $0].map(Shell.quote).joined(separator: " ") }
+      let run = Shell.admin(register + resetCommands(system) + unregister,
+        prompt: String(localized: "RemoveMacAI needs your password to remove permissions left by apps that are gone."))
+      if !run.ok { problem = Shell.adminError(run) }
+    }
+
+    let after = Set(leftovers(in: report()).map(\.id))
+    let removed = targets.filter { !after.contains($0.id) }.count
+    if removed == targets.count { return (removed, nil) }
+    return (removed, problem ?? String(localized: "macOS kept some of them. They can be removed in System Settings."))
+  }
+
   static func openSettings(_ kind: PermissionKind) {
     if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(kind.anchor)") {
       NSWorkspace.shared.open(url)
@@ -175,7 +257,8 @@ enum Permissions {
 
 extension Permissions {
   /// removemacai permissions [--json]
-  static func command(json: Bool) -> Bool {
+  static func command(json: Bool, cleanUp: Bool = false, yes: Bool = false) -> Bool {
+    if cleanUp { return cleanUpCommand(yes: yes) }
     let report = report()
     if json {
       let rows = report.grants.map { g -> [String: Any] in
@@ -209,7 +292,39 @@ extension Permissions {
       }
       print()
     }
+    let gone = leftovers(in: report).count
+    if gone > 0 {
+      print(Term.yellow("!") + " \(gone) permissions belong to apps that are gone. Remove them with: removemacai permissions --clean-up")
+    }
     print(Term.dim("Take one back with: tccutil reset <Service> <bundle id>, or in System Settings > Privacy & Security."))
+    return true
+  }
+
+  /// removemacai permissions --clean-up [--yes]
+  static func cleanUpCommand(yes: Bool) -> Bool {
+    Commands.header()
+    let report = report()
+    let gone = leftovers(in: report)
+    if !report.complete {
+      print(Term.yellow("!") + " macOS keeps some permissions out of reach. Give your terminal Full Disk Access to see them all.")
+    }
+    guard !gone.isEmpty else {
+      print(Term.green("✓") + " No permissions are left by apps that are gone.")
+      return true
+    }
+    print("Permissions left by apps that are gone:")
+    for g in gone {
+      let kind = kinds.first { $0.services.contains(g.service) }?.title ?? g.service
+      print("  " + Term.pad(g.client, 40) + Term.dim(kind + (g.system ? "  whole Mac" : "")))
+    }
+    print()
+    if !yes && !Term.ask("Remove these \(gone.count) permissions?") { print("Nothing changed."); return true }
+    let result = removeLeftovers(gone)
+    if let problem = result.problem {
+      print(Term.yellow("!") + " Removed \(result.removed) of \(gone.count). \(problem)")
+      return false
+    }
+    print(Term.green("✓") + " Removed \(result.removed) permissions left by apps that are gone.")
     return true
   }
 }

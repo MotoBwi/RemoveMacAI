@@ -635,3 +635,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI'ın kendini yeni sürümle değiştirmesi için parolanız gerekiyor.";
 "Debloats macOS and can undo every change." = "macOS'u sadeleştirir ve her değişikliği geri alabilir.";
 "Made by Bapan Sardar" = "Bapan Sardar tarafından yapıldı";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "%lld izinden %lld tanesi kaldırıldı. %@";
+"Removed %@ of %lld. %@" = "%lld izinden %@ tanesi kaldırıldı. %@";
+"Removed %lld permissions left by apps that are gone." = "Artık olmayan uygulamaların %lld izni kaldırıldı.";
+"Removed %@ permissions left by apps that are gone." = "Artık olmayan uygulamaların %@ izni kaldırıldı.";
+"%lld permissions left by apps that are gone" = "Artık olmayan uygulamaların %lld izni";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "Bu uygulamalar artık bu Mac'te değil, ama macOS neye izin verildiğini hâlâ saklıyor.";
+"Remove All…" = "Tümünü Kaldır…";
+"Remove %lld permissions left by apps that are gone?" = "Artık olmayan uygulamaların %lld izni kaldırılsın mı?";
+"Remove All" = "Tümünü Kaldır";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "Bu uygulamalardan biri geri gelirse yeniden izin istemesi gerekir. Bazıları tüm Mac için, bu yüzden macOS parolanızı sorar.";
+"If one of these apps comes back, it has to ask again." = "Bu uygulamalardan biri geri gelirse yeniden izin istemesi gerekir.";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "RemoveMacAI'ın artık olmayan uygulamaların izinlerini kaldırması için parolanız gerekiyor.";
+"macOS kept some of them. They can be removed in System Settings." = "macOS bazılarını tuttu. Bunlar Sistem Ayarları'ndan kaldırılabilir.";
+
+/* Large files */
+"Large Files" = "Büyük Dosyalar";
+"The biggest files in your home folder" = "Ana klasörünüzdeki en büyük dosyalar";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "Eski videolar, yükleyiciler, arşivler ve disk görüntüleri genellikle en çok yeri kaplar. Library, uygulamalar, gizli klasörler ve fotoğraf arşivleri dışarıda bırakılır; dosyalar yalnızca siz seçince Çöp Sepeti'ne gider.";
+"At least" = "En az";
+"Kind" = "Tür";
+"All Kinds" = "Tüm Türler";
+"Only files not used for over a year" = "Yalnızca bir yıldan uzun süredir kullanılmayan dosyalar";
+"Looking through your home folder…" = "Ana klasörünüz taranıyor…";
+"No file matches." = "Eşleşen dosya yok.";
+"%lld files, %@ in all" = "%lld dosya, toplam %@";
+"Move %lld files to the Trash?" = "%lld dosya Çöp Sepeti'ne taşınsın mı?";
+"That is %@. You can put them back from the Trash until you empty it." = "Toplam %@. Çöp Sepeti'ni boşaltana kadar geri alabilirsiniz.";
+"Not used for over a year" = "Bir yıldan uzun süredir kullanılmıyor";
+"Used %@" = "Kullanıldı: %@";
+"Show in Finder" = "Finder'da Göster";
+"Videos" = "Videolar";
+"Installers" = "Yükleyiciler";
+"Archives" = "Arşivler";
+"Disk Images" = "Disk Görüntüleri";
+"Other Files" = "Diğer Dosyalar";

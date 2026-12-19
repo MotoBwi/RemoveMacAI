@@ -709,6 +709,7 @@ struct StorageView: View {
 struct PermissionsView: View {
   @Environment(AppModel.self) private var model
   @State private var confirming: PermissionGrant?
+  @State private var confirmingLeftovers = false
 
   func shown(_ kind: PermissionKind) -> [PermissionGrant] {
     model.permissions.grants(for: kind).filter { model.showApplePermissions || !$0.isApple }
@@ -732,6 +733,22 @@ struct PermissionsView: View {
         Toggle("Show Apple's apps", isOn: $model.showApplePermissions)
         if let message = model.permissionMessage {
           Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        }
+      }
+
+      if model.permissionsLoaded && !model.permissionLeftovers.isEmpty {
+        Section {
+          HStack(spacing: 12) {
+            Image(systemName: "questionmark.app.dashed").font(.title2).foregroundStyle(.orange)
+            VStack(alignment: .leading, spacing: 2) {
+              Text("\(model.permissionLeftovers.count) permissions left by apps that are gone").font(.headline)
+              Text("These apps are no longer on this Mac, but macOS still keeps what they were allowed to do.")
+                .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            Button("Remove All…") { confirmingLeftovers = true }.disabled(model.loadingPermissions)
+          }
+          .padding(.vertical, 4)
         }
       }
 
@@ -765,6 +782,16 @@ struct PermissionsView: View {
     .formStyle(.grouped)
     .navigationTitle("App Permissions")
     .task { if !model.permissionsLoaded { model.loadPermissions() } }
+    .confirmationDialog(
+      "Remove \(model.permissionLeftovers.count) permissions left by apps that are gone?",
+      isPresented: $confirmingLeftovers
+    ) {
+      Button("Remove All", role: .destructive) { model.removePermissionLeftovers() }
+    } message: {
+      Text(model.permissionLeftovers.contains(where: \.system)
+        ? "If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password."
+        : "If one of these apps comes back, it has to ask again.")
+    }
     .confirmationDialog(
       "Take back this permission from \(confirming.map(Permissions.displayName) ?? "")?",
       isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }),
@@ -811,6 +838,124 @@ struct PermissionsView: View {
 }
 
 // MARK: - Uninstall apps
+
+struct LargeFilesView: View {
+  @Environment(AppModel.self) private var model
+  @State private var kind: LargeFileKind?
+  @State private var onlyStale = false
+  @State private var confirming = false
+
+  var shown: [LargeFile] {
+    model.largeFiles.filter { (kind == nil || $0.kind == kind) && (!onlyStale || $0.isStale()) }
+  }
+
+  var body: some View {
+    @Bindable var model = model
+    Form {
+      Section {
+        HStack(alignment: .top, spacing: 14) {
+          Image(systemName: "doc.badge.ellipsis").font(.title).foregroundStyle(.tint)
+          VStack(alignment: .leading, spacing: 3) {
+            Text("The biggest files in your home folder").font(.headline)
+            Text("Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them.")
+              .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          }
+          Spacer()
+          if model.scanningLargeFiles { ProgressView().controlSize(.small) } else { Button("Scan Again") { model.scanLargeFiles() } }
+        }
+        .padding(.vertical, 4)
+        Picker("At least", selection: $model.largeFilesMinimum) {
+          ForEach(LargeFiles.sizes, id: \.self) { Text(UISize.of($0)).tag($0) }
+        }
+        .onChange(of: model.largeFilesMinimum) { model.scanLargeFiles() }
+        Picker("Kind", selection: $kind) {
+          Text("All Kinds").tag(LargeFileKind?.none)
+          ForEach(LargeFileKind.allCases) { Label(L($0.title), systemImage: $0.symbol).tag(LargeFileKind?.some($0)) }
+        }
+        Toggle("Only files not used for over a year", isOn: $onlyStale)
+      }
+
+      Section {
+        if model.scanningLargeFiles && model.largeFiles.isEmpty {
+          HStack {
+            ProgressView().controlSize(.small)
+            Text("Looking through your home folder…").foregroundStyle(.secondary)
+          }
+        } else if model.largeFilesScanned && shown.isEmpty {
+          Text("No file matches.").foregroundStyle(.secondary)
+        }
+        ForEach(shown) { file in row(file) }
+      } header: {
+        if !shown.isEmpty {
+          Text("\(shown.count) files, \(UISize.of(shown.reduce(0) { $0 + $1.bytes })) in all").textCase(nil)
+        }
+      }
+
+      Section {
+        HStack {
+          if let message = model.largeFilesMessage {
+            Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+          } else {
+            Text(model.largeFilesChosen.isEmpty
+              ? "Nothing selected"
+              : "Selected: \(UISize.of(model.chosenLargeFiles.reduce(0) { $0 + $1.bytes }))").monospacedDigit()
+          }
+          Spacer()
+          if model.trashingLargeFiles { ProgressView().controlSize(.small) }
+          Button("Move to Trash…") { confirming = true }
+            .buttonStyle(.borderedProminent)
+            .disabled(model.largeFilesChosen.isEmpty || model.trashingLargeFiles)
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("Large Files")
+    .task { if !model.largeFilesScanned && !model.scanningLargeFiles { model.scanLargeFiles() } }
+    .confirmationDialog("Move \(model.chosenLargeFiles.count) files to the Trash?", isPresented: $confirming) {
+      Button("Move to Trash", role: .destructive) { model.trashChosenLargeFiles() }
+    } message: {
+      Text("That is \(UISize.of(model.chosenLargeFiles.reduce(0) { $0 + $1.bytes })). You can put them back from the Trash until you empty it.")
+    }
+  }
+
+  func row(_ file: LargeFile) -> some View {
+    HStack(spacing: 10) {
+      Toggle("", isOn: Binding(
+        get: { model.largeFilesChosen.contains(file.id) },
+        set: { if $0 { model.largeFilesChosen.insert(file.id) } else { model.largeFilesChosen.remove(file.id) } }
+      ))
+      .toggleStyle(.checkbox)
+      .labelsHidden()
+      Image(nsImage: NSWorkspace.shared.icon(forFile: file.path)).resizable().frame(width: 24, height: 24)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(file.name).lineLimit(1).truncationMode(.middle)
+        HStack(spacing: 6) {
+          Text(shortPath((file.path as NSString).deletingLastPathComponent))
+            .font(.caption.monospaced()).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+          if file.isStale() {
+            Text("Not used for over a year").font(.caption).foregroundStyle(.orange)
+          } else if let used = file.lastUsed {
+            Text("Used \(used.formatted(.relative(presentation: .named)))").font(.caption).foregroundStyle(.secondary)
+          }
+        }
+      }
+      Spacer()
+      Text(UISize.of(file.bytes)).monospacedDigit().foregroundStyle(.secondary)
+      Button {
+        NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file.path)])
+      } label: {
+        Image(systemName: "magnifyingglass")
+      }
+      .buttonStyle(.borderless)
+      .help("Show in Finder")
+    }
+    .padding(.vertical, 2)
+  }
+
+  func shortPath(_ path: String) -> String {
+    path.hasPrefix(Storage.home + "/") ? "~" + path.dropFirst(Storage.home.count) : path
+  }
+}
 
 struct UninstallView: View {
   @Environment(AppModel.self) private var model

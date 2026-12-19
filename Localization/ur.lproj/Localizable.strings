@@ -636,3 +636,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "نئے ورژن سے خود کو بدلنے کے لیے RemoveMacAI کو آپ کا پاس ورڈ چاہیے۔";
 "Debloats macOS and can undo every change." = "macOS سے فالتو چیزیں ہٹاتا ہے اور ہر تبدیلی واپس کر سکتا ہے۔";
 "Made by Bapan Sardar" = "Bapan Sardar نے بنایا";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "%lld میں سے %lld ہٹا دی گئیں۔ %@";
+"Removed %@ of %lld. %@" = "%lld میں سے %@ ہٹا دی گئیں۔ %@";
+"Removed %lld permissions left by apps that are gone." = "ہٹ چکی ایپس کی %lld اجازتیں ہٹا دی گئیں۔";
+"Removed %@ permissions left by apps that are gone." = "ہٹ چکی ایپس کی %@ اجازتیں ہٹا دی گئیں۔";
+"%lld permissions left by apps that are gone" = "ہٹ چکی ایپس کی %lld اجازتیں";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "یہ ایپس اب اس Mac پر نہیں ہیں، لیکن macOS اب بھی یاد رکھتا ہے کہ انہیں کیا کرنے کی اجازت تھی۔";
+"Remove All…" = "سب ہٹائیں…";
+"Remove %lld permissions left by apps that are gone?" = "ہٹ چکی ایپس کی %lld اجازتیں ہٹائیں؟";
+"Remove All" = "سب ہٹائیں";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "ان میں سے کوئی ایپ واپس آئی تو اسے دوبارہ پوچھنا ہوگا۔ کچھ پورے Mac کے لیے ہیں، اس لیے macOS آپ کا پاس ورڈ مانگے گا۔";
+"If one of these apps comes back, it has to ask again." = "ان میں سے کوئی ایپ واپس آئی تو اسے دوبارہ پوچھنا ہوگا۔";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "ہٹ چکی ایپس کی اجازتیں ہٹانے کے لیے RemoveMacAI کو آپ کا پاس ورڈ چاہیے۔";
+"macOS kept some of them. They can be removed in System Settings." = "macOS نے کچھ رکھ لیں۔ انہیں System Settings میں ہٹایا جا سکتا ہے۔";
+
+/* Large files */
+"Large Files" = "بڑی فائلیں";
+"The biggest files in your home folder" = "آپ کے ہوم فولڈر کی سب سے بڑی فائلیں";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "پرانی ویڈیوز، انسٹالر، آرکائیو اور ڈسک امیج اکثر سب سے زیادہ جگہ لیتی ہیں۔ Library، ایپس، چھپے فولڈر اور فوٹو لائبریریاں چھوڑ دی جاتی ہیں، اور فائلیں صرف آپ کے چننے پر Trash میں جاتی ہیں۔";
+"At least" = "کم از کم";
+"Kind" = "قسم";
+"All Kinds" = "تمام اقسام";
+"Only files not used for over a year" = "صرف وہ فائلیں جو ایک سال سے زیادہ سے استعمال نہیں ہوئیں";
+"Looking through your home folder…" = "آپ کا ہوم فولڈر دیکھا جا رہا ہے…";
+"No file matches." = "کوئی فائل میل نہیں کھاتی۔";
+"%lld files, %@ in all" = "%lld فائلیں، کل %@";
+"Move %lld files to the Trash?" = "%lld فائلیں Trash میں ڈالیں؟";
+"That is %@. You can put them back from the Trash until you empty it." = "یہ %@ ہے۔ Trash خالی کرنے تک آپ انہیں واپس لا سکتے ہیں۔";
+"Not used for over a year" = "ایک سال سے زیادہ سے استعمال نہیں ہوئی";
+"Used %@" = "استعمال: %@";
+"Show in Finder" = "Finder میں دکھائیں";
+"Videos" = "ویڈیوز";
+"Installers" = "انسٹالر";
+"Archives" = "آرکائیو";
+"Disk Images" = "ڈسک امیج";
+"Other Files" = "دوسری فائلیں";

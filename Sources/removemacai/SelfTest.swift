@@ -390,6 +390,48 @@ func selfTest() -> Bool {
   gone.installed = false
   check(!gone.canReset && !gone.isApple && tool?.isApple == false,
     "permissions of apps that are gone can't be reset, and only Apple's programs count as Apple's")
+  var appleGone = PermissionGrant(service: gone.service, client: "com.apple.gone", isPath: false, limited: false,
+    target: nil, modified: gone.modified, system: true)
+  appleGone.installed = false
+  let report = PermissionsReport(grants: [gone, appleGone, tool!, tccRows.first { $0.client == "com.example.pics" }!],
+    userReadable: true, systemReadable: true)
+  check(Permissions.leftovers(in: report).map(\.client) == ["com.example.cam"],
+    "only apps that are gone, named by bundle id and not Apple's, count as leftover permissions")
+  check(Permissions.resetCommands([gone]) == ["'/usr/bin/tccutil' 'reset' 'Camera' 'com.example.cam'"],
+    "a leftover permission is removed with tccutil for its own service and app")
+  check(Permissions.standInPath(for: "com.bad/../x y").hasPrefix(Storage.home + "/Applications/RemoveMacAI Cleanup ")
+    && !Permissions.standInPath(for: "com.bad/../x y").dropFirst((Storage.home + "/Applications/").count).contains("/"),
+    "a stand-in app stays inside ~/Applications whatever the bundle id holds")
+  // Large files: what the scan looks at and how files are sorted into kinds.
+  check(LargeFileKind(path: "/x/Movie.MOV") == .video && LargeFileKind(path: "/x/Setup.dmg") == .installer
+    && LargeFileKind(path: "/x/a.tar.gz") == .archive && LargeFileKind(path: "/x/win.iso") == .diskImage
+    && LargeFileKind(path: "/x/notes") == .other, "large files are sorted by kind from their extension")
+  check(LargeFiles.skipped("/Users/a/Library", home: "/Users/a", isPackage: false)
+    && LargeFiles.skipped("/Users/a/.docker", home: "/Users/a", isPackage: false)
+    && LargeFiles.skipped("/Users/a/Pictures/Photos Library.photoslibrary", home: "/Users/a", isPackage: true)
+    && !LargeFiles.skipped("/Users/a/Documents/Library", home: "/Users/a", isPackage: false)
+    && !LargeFiles.skipped("/Users/a/Downloads", home: "/Users/a", isPackage: false),
+    "the large file scan leaves out Library, hidden folders and packages, but not a folder named Library elsewhere")
+  check(LargeFile(path: "/x", bytes: 1, lastUsed: Date(timeIntervalSinceNow: -400 * 86400)).isStale()
+    && !LargeFile(path: "/x", bytes: 1, lastUsed: Date(timeIntervalSinceNow: -30 * 86400)).isStale()
+    && !LargeFile(path: "/x", bytes: 1, lastUsed: nil).isStale(), "a file counts as unused after a year")
+  let largeHome = NSTemporaryDirectory() + "removemacai-large-\(UUID().uuidString)"
+  let fm = FileManager.default
+  for folder in ["Downloads", "Library", ".hidden", "Big.app/Contents"] {
+    try? fm.createDirectory(atPath: largeHome + "/" + folder, withIntermediateDirectories: true)
+  }
+  let blob = Data(count: 3_000_000)
+  for file in ["Downloads/big.zip", "Downloads/small.txt", "Library/big.bin", ".hidden/big.mov", "Big.app/Contents/big.bin", "top.mp4"] {
+    fm.createFile(atPath: largeHome + "/" + file, contents: file.contains("small") ? Data(count: 10) : blob)
+  }
+  try? fm.createDirectory(atPath: largeHome + "/Downloads/more", withIntermediateDirectories: true)
+  fm.createFile(atPath: largeHome + "/Downloads/more/bigger.iso", contents: Data(count: 4_000_000))
+  defer { try? fm.removeItem(atPath: largeHome) }
+  let largeFound = LargeFiles.scan(in: largeHome, minimum: 2_000_000).map { $0.path.components(separatedBy: "/removemacai-large-").last?
+    .split(separator: "/", maxSplits: 1).last.map(String.init) ?? $0.path }
+  check(largeFound == ["Downloads/more/bigger.iso", "Downloads/big.zip", "top.mp4"]
+    || largeFound == ["Downloads/more/bigger.iso", "top.mp4", "Downloads/big.zip"],
+    "the scan finds big files biggest first and skips Library, hidden folders, apps and small files")
   // Uninstaller: what counts as an app's leftover.
   let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
   check(Uninstaller.matches("com.google.Chrome.plist", bundleID: chrome.bundleID, name: chrome.name), "a preferences file named after the bundle id is a leftover")

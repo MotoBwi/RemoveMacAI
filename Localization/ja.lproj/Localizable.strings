@@ -635,3 +635,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI を新しいバージョンに置き換えるにはパスワードが必要です。";
 "Debloats macOS and can undo every change." = "macOS の不要な機能を取り除き、すべての変更を元に戻せます。";
 "Made by Bapan Sardar" = "作成: Bapan Sardar";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "%lld 件中 %lld 件を削除しました。%@";
+"Removed %@ of %lld. %@" = "%lld 件中 %@ 件を削除しました。%@";
+"Removed %lld permissions left by apps that are gone." = "なくなったアプリのアクセス権を %lld 件削除しました。";
+"Removed %@ permissions left by apps that are gone." = "なくなったアプリのアクセス権を %@ 件削除しました。";
+"%lld permissions left by apps that are gone" = "なくなったアプリのアクセス権 %lld 件";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "これらのアプリはこの Mac にもうありませんが、macOS は許可していた内容をまだ保持しています。";
+"Remove All…" = "すべて削除…";
+"Remove %lld permissions left by apps that are gone?" = "なくなったアプリのアクセス権 %lld 件を削除しますか?";
+"Remove All" = "すべて削除";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "これらのアプリが戻ってきた場合は、もう一度許可を求めます。一部は Mac 全体に対するものなので、macOS がパスワードを求めます。";
+"If one of these apps comes back, it has to ask again." = "これらのアプリが戻ってきた場合は、もう一度許可を求めます。";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "なくなったアプリのアクセス権を削除するには、RemoveMacAI にパスワードが必要です。";
+"macOS kept some of them. They can be removed in System Settings." = "macOS が一部を残しました。システム設定で削除できます。";
+
+/* Large files */
+"Large Files" = "大きなファイル";
+"The biggest files in your home folder" = "ホームフォルダ内の最も大きなファイル";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "古いビデオ、インストーラ、アーカイブ、ディスクイメージは多くの容量を使いがちです。Library、アプリ、隠しフォルダ、写真ライブラリは対象外で、ファイルは選んだものだけがゴミ箱に移動します。";
+"At least" = "最小サイズ";
+"Kind" = "種類";
+"All Kinds" = "すべての種類";
+"Only files not used for over a year" = "1年以上使っていないファイルのみ";
+"Looking through your home folder…" = "ホームフォルダを調べています…";
+"No file matches." = "一致するファイルはありません。";
+"%lld files, %@ in all" = "%lld 個のファイル、合計 %@";
+"Move %lld files to the Trash?" = "%lld 個のファイルをゴミ箱に入れますか?";
+"That is %@. You can put them back from the Trash until you empty it." = "合計 %@ です。ゴミ箱を空にするまでは元に戻せます。";
+"Not used for over a year" = "1年以上使用されていません";
+"Used %@" = "使用: %@";
+"Show in Finder" = "Finder で表示";
+"Videos" = "ビデオ";
+"Installers" = "インストーラ";
+"Archives" = "アーカイブ";
+"Disk Images" = "ディスクイメージ";
+"Other Files" = "その他のファイル";

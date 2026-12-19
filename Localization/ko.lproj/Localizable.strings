@@ -636,3 +636,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI를 새 버전으로 교체하려면 암호가 필요합니다.";
 "Debloats macOS and can undo every change." = "macOS를 가볍게 하고 모든 변경을 되돌릴 수 있습니다.";
 "Made by Bapan Sardar" = "제작: Bapan Sardar";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "%lld개 중 %lld개를 제거했습니다. %@";
+"Removed %@ of %lld. %@" = "%lld개 중 %@개를 제거했습니다. %@";
+"Removed %lld permissions left by apps that are gone." = "사라진 앱의 권한 %lld개를 제거했습니다.";
+"Removed %@ permissions left by apps that are gone." = "사라진 앱의 권한 %@개를 제거했습니다.";
+"%lld permissions left by apps that are gone" = "사라진 앱의 권한 %lld개";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "이 앱들은 더 이상 이 Mac에 없지만 macOS는 허용했던 내용을 아직 보관하고 있습니다.";
+"Remove All…" = "모두 제거…";
+"Remove %lld permissions left by apps that are gone?" = "사라진 앱의 권한 %lld개를 제거할까요?";
+"Remove All" = "모두 제거";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "이 앱 중 하나가 다시 설치되면 다시 권한을 요청합니다. 일부는 Mac 전체에 대한 것이므로 macOS가 암호를 묻습니다.";
+"If one of these apps comes back, it has to ask again." = "이 앱 중 하나가 다시 설치되면 다시 권한을 요청합니다.";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "사라진 앱의 권한을 제거하려면 RemoveMacAI에 암호가 필요합니다.";
+"macOS kept some of them. They can be removed in System Settings." = "macOS가 일부를 남겼습니다. 시스템 설정에서 제거할 수 있습니다.";
+
+/* Large files */
+"Large Files" = "대용량 파일";
+"The biggest files in your home folder" = "홈 폴더에서 가장 큰 파일";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "오래된 비디오, 설치 프로그램, 압축 파일, 디스크 이미지가 대개 가장 많은 공간을 차지합니다. Library, 앱, 숨겨진 폴더, 사진 보관함은 제외되며 파일은 선택한 것만 휴지통으로 이동합니다.";
+"At least" = "최소 크기";
+"Kind" = "종류";
+"All Kinds" = "모든 종류";
+"Only files not used for over a year" = "1년 넘게 사용하지 않은 파일만";
+"Looking through your home folder…" = "홈 폴더를 살펴보는 중…";
+"No file matches." = "일치하는 파일이 없습니다.";
+"%lld files, %@ in all" = "파일 %lld개, 총 %@";
+"Move %lld files to the Trash?" = "파일 %lld개를 휴지통으로 옮길까요?";
+"That is %@. You can put them back from the Trash until you empty it." = "총 %@입니다. 휴지통을 비우기 전까지 되돌릴 수 있습니다.";
+"Not used for over a year" = "1년 넘게 사용하지 않음";
+"Used %@" = "사용: %@";
+"Show in Finder" = "Finder에서 보기";
+"Videos" = "비디오";
+"Installers" = "설치 프로그램";
+"Archives" = "압축 파일";
+"Disk Images" = "디스크 이미지";
+"Other Files" = "기타 파일";

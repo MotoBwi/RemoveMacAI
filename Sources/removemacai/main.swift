@@ -25,6 +25,8 @@ let usage = """
                                           other apps' background items
     removemacai clean [<names>]           show space to get back, move some to the Trash
     removemacai permissions [--json]      which apps may use the camera, microphone, screen, files and more
+    removemacai permissions --clean-up [--yes]  remove permissions left by apps that are gone
+    removemacai large-files [--min <MB>]  the biggest files in your home folder
     removemacai uninstall [<app>] [--dry-run] [--yes]
                                           remove an app and what it left in Library
     removemacai export <file.mobileconfig> [--preset p] [<names>] [--keep a,b] [--no-ai]
@@ -64,7 +66,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "large-files", "uninstall", "permissions", "update", "export", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -192,8 +194,19 @@ case "update":
 case "permissions":
   args.removeFirst()
   let json = flag("--json")
+  let cleanUp = flag("--clean-up")
+  let yes = flag("--yes") || flag("-y")
   if let extra = args.first { Term.fail("unexpected argument \(extra)") }
-  exit(Permissions.command(json: json) ? 0 : 1)
+  exit(Permissions.command(json: json, cleanUp: cleanUp, yes: yes) ? 0 : 1)
+case "large-files":
+  args.removeFirst()
+  let minimum = option("--min").map { value -> Int in
+    guard let n = Int(value), n > 0 else { Term.fail("--min takes a size in MB, for example --min 1000") }
+    return n
+  }
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  if let extra = args.first { Term.fail("unexpected argument \(extra)") }
+  exit(LargeFiles.command(minimumMB: minimum) ? 0 : 1)
 case "uninstall":
   args.removeFirst()
   let dryRun = flag("--dry-run")

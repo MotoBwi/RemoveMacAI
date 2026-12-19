@@ -9,7 +9,7 @@
       let pages: [(String, Page)] =
         [("overview", .overview), ("intelligence", .intelligence)]
         + TweakGroup.allCases.map { ($0.rawValue, Page.group($0)) }
-        + [("background", .background), ("permissions", .permissions), ("storage", .storage), ("uninstall", .uninstall), ("changes", .changes), ("pro", .pro)]
+        + [("background", .background), ("permissions", .permissions), ("storage", .storage), ("largefiles", .largeFiles), ("uninstall", .uninstall), ("changes", .changes), ("pro", .pro)]
       if let look = ProcessInfo.processInfo.environment["REMOVEMACAI_APPEARANCE"] {
         NSApp.appearance = NSAppearance(named: look == "light" ? .aqua : .darkAqua)
       }
@@ -25,6 +25,10 @@
         while model.scanning || !model.scanned { try? await Task.sleep(nanoseconds: 300_000_000) }
         for (name, page) in pages {
           model.page = page
+          if page == .largeFiles {
+            model.scanLargeFiles()
+            while model.scanningLargeFiles { try? await Task.sleep(nanoseconds: 300_000_000) }
+          }
           if page == .uninstall {
             // Shows one app's leftovers: REMOVEMACAI_SNAPSHOTS_APP=<name>, or the first app.
             while model.installedApps.isEmpty || model.loadingApps { try? await Task.sleep(nanoseconds: 300_000_000) }

@@ -636,3 +636,40 @@
 "RemoveMacAI needs your password to replace itself with the new version." = "RemoveMacAI necesita tu contraseña para reemplazarse con la nueva versión.";
 "Debloats macOS and can undo every change." = "Aligera macOS y puede deshacer cada cambio.";
 "Made by Bapan Sardar" = "Hecho por Bapan Sardar";
+
+/* Leftover permissions */
+"Removed %lld of %lld. %@" = "Se quitaron %lld de %lld. %@";
+"Removed %@ of %lld. %@" = "Se quitaron %@ de %lld. %@";
+"Removed %lld permissions left by apps that are gone." = "Se quitaron %lld permisos de apps que ya no están.";
+"Removed %@ permissions left by apps that are gone." = "Se quitaron %@ permisos de apps que ya no están.";
+"%lld permissions left by apps that are gone" = "%lld permisos de apps que ya no están";
+"These apps are no longer on this Mac, but macOS still keeps what they were allowed to do." = "Estas apps ya no están en este Mac, pero macOS aún guarda lo que podían hacer.";
+"Remove All…" = "Quitar todos…";
+"Remove %lld permissions left by apps that are gone?" = "¿Quitar %lld permisos de apps que ya no están?";
+"Remove All" = "Quitar todos";
+"If one of these apps comes back, it has to ask again. Some are for the whole Mac, so macOS asks for your password." = "Si una de estas apps vuelve, tendrá que pedir permiso otra vez. Algunos son para todo el Mac, así que macOS pide tu contraseña.";
+"If one of these apps comes back, it has to ask again." = "Si una de estas apps vuelve, tendrá que pedir permiso otra vez.";
+"RemoveMacAI needs your password to remove permissions left by apps that are gone." = "RemoveMacAI necesita tu contraseña para quitar permisos de apps que ya no están.";
+"macOS kept some of them. They can be removed in System Settings." = "macOS conservó algunos. Se pueden quitar en Ajustes del Sistema.";
+
+/* Large files */
+"Large Files" = "Archivos grandes";
+"The biggest files in your home folder" = "Los archivos más grandes de tu carpeta de inicio";
+"Old videos, installers, archives and disk images often take the most space. Library, apps, hidden folders and photo libraries are left out, and files go to the Trash only after you pick them." = "Los vídeos antiguos, instaladores, archivos comprimidos e imágenes de disco suelen ocupar más espacio. Se omiten Library, las apps, las carpetas ocultas y las fototecas, y los archivos solo van a la Papelera cuando los eliges.";
+"At least" = "Al menos";
+"Kind" = "Tipo";
+"All Kinds" = "Todos los tipos";
+"Only files not used for over a year" = "Solo archivos sin usar desde hace más de un año";
+"Looking through your home folder…" = "Revisando tu carpeta de inicio…";
+"No file matches." = "Ningún archivo coincide.";
+"%lld files, %@ in all" = "%lld archivos, %@ en total";
+"Move %lld files to the Trash?" = "¿Mover %lld archivos a la Papelera?";
+"That is %@. You can put them back from the Trash until you empty it." = "Son %@. Puedes recuperarlos de la Papelera hasta que la vacíes.";
+"Not used for over a year" = "Sin usar desde hace más de un año";
+"Used %@" = "Usado %@";
+"Show in Finder" = "Mostrar en el Finder";
+"Videos" = "Vídeos";
+"Installers" = "Instaladores";
+"Archives" = "Archivos comprimidos";
+"Disk Images" = "Imágenes de disco";
+"Other Files" = "Otros archivos";
