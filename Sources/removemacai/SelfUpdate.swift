@@ -7,7 +7,6 @@ import Foundation
 enum SelfUpdate {
   enum Failure: LocalizedError {
     case notAnApp
-    case homebrew
     case unsigned
     case noDownload
     case checksum
@@ -21,7 +20,6 @@ enum SelfUpdate {
     var errorDescription: String? {
       switch self {
       case .notAnApp: return String(localized: "This copy of RemoveMacAI isn't inside an app, so it can't replace itself.")
-      case .homebrew: return String(localized: "RemoveMacAI was installed with Homebrew. Update it with: brew upgrade --cask removemacai")
       case .unsigned: return String(localized: "This copy of RemoveMacAI isn't signed with a Developer ID, so it can't check that an update is genuine.")
       case .noDownload: return String(localized: "The release has no DMG to download.")
       case .checksum: return String(localized: "The download doesn't match the release's checksum, so it wasn't installed.")
@@ -51,13 +49,6 @@ enum SelfUpdate {
       url.deleteLastPathComponent()
     }
     return nil
-  }
-
-  static let caskrooms = ["/opt/homebrew/Caskroom/removemacai", "/usr/local/Caskroom/removemacai"]
-
-  /// Homebrew keeps its own record of the version, so it should do the update.
-  static func installedWithHomebrew(_ app: URL) -> Bool {
-    app.path.hasPrefix("/Applications/") && caskrooms.contains { FileManager.default.fileExists(atPath: $0) }
   }
 
   /// The first word of a .sha256 file, as shasum writes it.
@@ -90,7 +81,6 @@ enum SelfUpdate {
 
   /// Downloads the release's DMG and checksum, then installs it.
   static func update(to release: Updates.Release, app: URL, status: (String) -> Void) async throws {
-    if installedWithHomebrew(app) { throw Failure.homebrew }
     guard teamID(of: app) != nil else { throw Failure.unsigned }
     guard let dmgURL = release.dmg, let sumURL = release.checksum else { throw Failure.noDownload }
     let work = FileManager.default.temporaryDirectory.appendingPathComponent("removemacai-update-\(UUID().uuidString)")

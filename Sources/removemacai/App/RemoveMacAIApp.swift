@@ -70,13 +70,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         alert.messageText = String(localized: "RemoveMacAI \(release.version) is available.")
         let app = SelfUpdate.runningApp()
         let canInstall = app != nil && release.dmg != nil && release.checksum != nil
-        if canInstall, let app, SelfUpdate.installedWithHomebrew(app) {
-          alert.informativeText = String(localized: "You have \(appVersion). You installed RemoveMacAI with Homebrew, so update it in Terminal with: brew upgrade --cask removemacai")
-          alert.addButton(withTitle: String(localized: "OK"))
-          alert.addButton(withTitle: String(localized: "Release Notes"))
-          if alert.runModal() == .alertSecondButtonReturn { NSWorkspace.shared.open(release.page) }
-          return
-        }
         alert.informativeText = canInstall
           ? String(localized: "You have \(appVersion). RemoveMacAI downloads the new version, checks it is signed by the same developer and notarized by Apple, then restarts. Your settings and changes stay.")
           : String(localized: "You have \(appVersion). Download the new version from GitHub and replace this app with it.")

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+- Copies installed with Homebrew now update themselves too, with Install and Restart. The Homebrew cask says so with `auto_updates true`, so `brew upgrade` leaves the app to update itself.
+
 ## 1.6.0
 
 - New Large Files page and `removemacai large-files` command. It lists the biggest files in your home folder by kind, marks the ones not used for over a year, and moves the ones you pick to the Trash. Library, apps, hidden folders and photo libraries are left out.
