@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, storage, changes, pro
+  case overview, intelligence, group(TweakGroup), background, storage, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -12,6 +12,7 @@ enum Page: Hashable {
     case .group(let g): return g.title
     case .background: return "Background Items"
     case .storage: return "Storage"
+    case .uninstall: return "Uninstall Apps"
     case .changes: return "Undo"
     case .pro: return "RemoveMacAI Pro"
     }
@@ -24,6 +25,7 @@ enum Page: Hashable {
     case .group(let g): return g.symbol
     case .background: return "gearshape.2"
     case .storage: return "internaldrive"
+    case .uninstall: return "trash"
     case .changes: return "arrow.uturn.backward"
     case .pro: return "star.circle"
     }
@@ -466,6 +468,76 @@ final class AppModel {
         self.cleanMessage = finalMessage
         self.cleanProtected = result.protected > 0
         self.cleanThanks = thanks
+      }
+    }
+  }
+
+  // MARK: uninstall
+
+  var installedApps: [InstalledApp] = []
+  var loadingApps = false
+  var uninstallTarget: InstalledApp?
+  var leftovers: [AppLeftover] = []
+  var leftoversChosen: Set<String> = []
+  var findingLeftovers = false
+  var uninstalling = false
+  var uninstallMessage: String?
+
+  func loadApps() {
+    loadingApps = true
+    Task.detached(priority: .userInitiated) {
+      let apps = Uninstaller.apps()
+      await MainActor.run {
+        self.installedApps = apps
+        self.loadingApps = false
+        if let target = self.uninstallTarget, !apps.contains(target) { self.uninstallTarget = nil }
+      }
+    }
+  }
+
+  func chooseApp(_ app: InstalledApp) {
+    uninstallTarget = app
+    leftovers = []
+    leftoversChosen = []
+    uninstallMessage = nil
+    findingLeftovers = true
+    Task.detached(priority: .userInitiated) {
+      let items = Uninstaller.leftovers(for: app)
+      await MainActor.run {
+        guard self.uninstallTarget == app else { return }
+        self.leftovers = items
+        self.leftoversChosen = Set(items.map(\.id))
+        self.findingLeftovers = false
+      }
+    }
+  }
+
+  var chosenLeftoverBytes: Int64 { leftovers.filter { leftoversChosen.contains($0.id) }.reduce(0) { $0 + $1.bytes } }
+
+  func uninstallChosen() {
+    guard let app = uninstallTarget else { return }
+    let chosen = leftovers.filter { leftoversChosen.contains($0.id) }
+    uninstalling = true
+    Task.detached(priority: .userInitiated) {
+      let result = Uninstaller.uninstall(app, chosen)
+      let apps = Uninstaller.apps()
+      var message = result.movedBytes > 0
+        ? String(localized: "Moved \(UISize.of(result.movedBytes)) to the Trash. Empty the Trash to free the space.")
+        : ""
+      if result.protected > 0 {
+        message += " " + (result.protected == 1
+          ? String(localized: "1 item macOS protects stayed where it was.")
+          : String(localized: "\(result.protected) items macOS protects stayed where they were."))
+      }
+      if !result.problems.isEmpty { message += "\n" + result.problems.joined(separator: "\n") }
+      let finalMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
+      let left = apps.contains(app) ? Uninstaller.leftovers(for: app) : []
+      await MainActor.run {
+        self.uninstalling = false
+        self.installedApps = apps
+        self.leftovers = left
+        self.leftoversChosen = []
+        self.uninstallMessage = finalMessage
       }
     }
   }

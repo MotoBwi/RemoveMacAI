@@ -562,3 +562,20 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS предупредит, что приложение может читать все ваши файлы. Оно читает только файлы графа знаний.";
 "Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at %@" = "Остановка личного графа знаний входит в Pro, потому что macOS включает его снова при каждой перезагрузке, а Pro останавливает его снова. Купить Pro: %@";
 "%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "Здесь включено %1$lld из %2$lld функций, поэтому они остаются вместе со своими моделями. Выключите те, которыми не пользуетесь.";
+
+/* Uninstall Apps */
+"Uninstall Apps" = "Удаление приложений";
+"Search apps" = "Поиск приложений";
+"No apps to uninstall." = "Нет приложений для удаления.";
+"Removes an app together with the settings, caches and background items it left in Library. Everything goes to the Trash." = "Удаляет приложение вместе с настройками, кэшами и фоновыми объектами, которые оно оставило в папке «Библиотеки». Всё попадает в Корзину.";
+"Refresh" = "Обновить";
+"Looking for what %@ left…" = "Ищем, что оставило %@…";
+"Nothing of %@ is left on this Mac." = "От %@ на этом Mac ничего не осталось.";
+"%@ and what it left" = "%@ и что оно оставило";
+"Uninstall…" = "Удалить…";
+"Uninstall %@?" = "Удалить %@?";
+"RemoveMacAI quits the app first, then moves about %@ to the Trash. Items only an administrator can move ask for your password." = "RemoveMacAI сначала закроет приложение, затем переместит около %@ в Корзину. Для объектов, которые может переместить только администратор, понадобится пароль.";
+"The app" = "Приложение";
+"Background item" = "Фоновый объект";
+"Data" = "Данные";
+"%@ didn't quit, so nothing moved. Quit it and try again." = "%@ не закрылось, поэтому ничего не перемещено. Закройте его и попробуйте снова.";

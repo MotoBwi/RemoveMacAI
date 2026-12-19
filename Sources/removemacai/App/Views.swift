@@ -41,6 +41,7 @@ struct DetailView: View {
     case .group(let group): TweakGroupView(group: group)
     case .background: BackgroundView()
     case .storage: StorageView()
+    case .uninstall: UninstallView()
     case .changes: ChangesView()
     case .pro: ProView()
     }
@@ -71,6 +72,7 @@ struct Sidebar: View {
         }
         Section("Clean Up") {
           row(.storage)
+          row(.uninstall)
           row(.changes)
         }
         row(.pro)

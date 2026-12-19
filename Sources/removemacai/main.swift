@@ -24,6 +24,8 @@ let usage = """
     removemacai background [off|on <labels>]
                                           other apps' background items
     removemacai clean [<names>]           show space to get back, move some to the Trash
+    removemacai uninstall [<app>] [--dry-run] [--yes]
+                                          remove an app and what it left in Library
     removemacai export <file.mobileconfig> [--preset p] [<names>] [--keep a,b] [--no-ai]
                                           write the profile for an MDM
         --for iphone|ipad                 write an iPhone (ios) or iPad (ipados) profile instead.
@@ -60,7 +62,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "export", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "uninstall", "export", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -171,6 +173,13 @@ case "clean":
   let yes = flag("--yes") || flag("-y")
   if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
   exit(TweakCommands.clean(ids: args, dryRun: dryRun, yes: yes) ? 0 : 1)
+case "uninstall":
+  args.removeFirst()
+  let dryRun = flag("--dry-run")
+  let yes = flag("--yes") || flag("-y")
+  if let bad = unknownOption(in: args) { Term.fail("unknown option \(bad)") }
+  if args.count > 1 { Term.fail("name one app. Put a name with spaces in quotes") }
+  exit(Uninstaller.command(query: args.first, dryRun: dryRun, yes: yes) ? 0 : 1)
 case "export":
   args.removeFirst()
   let preset = presetOption()

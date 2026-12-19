@@ -562,3 +562,20 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS خبردار کرے گا کہ ایپ آپ کی تمام فائلیں پڑھ سکتی ہے۔ یہ صرف نالج گراف کی اپنی فائلیں پڑھتی ہے۔";
 "Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at %@" = "ذاتی نالج گراف کو روکنا Pro کا حصہ ہے، کیونکہ macOS ہر ری اسٹارٹ پر اسے دوبارہ آن کرتا ہے اور Pro اسے پھر روکتا ہے۔ Pro یہاں سے لیں: %@";
 "%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "یہاں %2$lld میں سے %1$lld فیچرز آن ہیں، اس لیے وہ اپنے ماڈلز کے ساتھ آن رہیں گے۔ جو آپ استعمال نہیں کرتے انہیں بند کریں۔";
+
+/* Uninstall Apps */
+"Uninstall Apps" = "ایپس ان انسٹال کریں";
+"Search apps" = "ایپس تلاش کریں";
+"No apps to uninstall." = "ان انسٹال کرنے کے لیے کوئی ایپ نہیں۔";
+"Removes an app together with the settings, caches and background items it left in Library. Everything goes to the Trash." = "ایپ کو اس کی ان سیٹنگز، کیشے اور بیک گراؤنڈ آئٹمز کے ساتھ ہٹاتا ہے جو اس نے Library میں چھوڑے ہیں۔ سب کچھ Trash میں جاتا ہے۔";
+"Refresh" = "ریفریش کریں";
+"Looking for what %@ left…" = "%@ نے جو چھوڑا ہے اسے تلاش کیا جا رہا ہے…";
+"Nothing of %@ is left on this Mac." = "اس Mac پر %@ کا کچھ بھی باقی نہیں۔";
+"%@ and what it left" = "%@ اور جو اس نے چھوڑا";
+"Uninstall…" = "ان انسٹال کریں…";
+"Uninstall %@?" = "%@ ان انسٹال کریں؟";
+"RemoveMacAI quits the app first, then moves about %@ to the Trash. Items only an administrator can move ask for your password." = "RemoveMacAI پہلے ایپ بند کرتا ہے، پھر تقریباً %@ Trash میں ڈالتا ہے۔ جن آئٹمز کو صرف ایڈمنسٹریٹر ہٹا سکتا ہے ان کے لیے آپ کا پاس ورڈ پوچھا جاتا ہے۔";
+"The app" = "ایپ";
+"Background item" = "بیک گراؤنڈ آئٹم";
+"Data" = "ڈیٹا";
+"%@ didn't quit, so nothing moved. Quit it and try again." = "%@ بند نہیں ہوا، اس لیے کچھ نہیں ہٹایا گیا۔ اسے بند کر کے دوبارہ کوشش کریں۔";

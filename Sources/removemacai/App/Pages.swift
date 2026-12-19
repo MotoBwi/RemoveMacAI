@@ -704,6 +704,137 @@ struct StorageView: View {
   }
 }
 
+// MARK: - Uninstall apps
+
+struct UninstallView: View {
+  @Environment(AppModel.self) private var model
+  @State private var search = ""
+  @State private var confirming = false
+
+  var shown: [InstalledApp] {
+    let q = search.trimmingCharacters(in: .whitespaces)
+    guard !q.isEmpty else { return model.installedApps }
+    return model.installedApps.filter { $0.name.localizedCaseInsensitiveContains(q) || $0.bundleID.localizedCaseInsensitiveContains(q) }
+  }
+
+  var body: some View {
+    Form {
+      Section {
+        TextField("Search apps", text: $search)
+          .textFieldStyle(.roundedBorder)
+        if model.loadingApps && model.installedApps.isEmpty {
+          ProgressView().controlSize(.small).frame(maxWidth: .infinity)
+        } else if shown.isEmpty {
+          Text("No apps to uninstall.").foregroundStyle(.secondary)
+        } else {
+          ScrollView {
+            LazyVStack(spacing: 2) {
+              ForEach(shown) { app in
+                Button { model.chooseApp(app) } label: {
+                  HStack(spacing: 10) {
+                    Image(nsImage: NSWorkspace.shared.icon(forFile: app.path))
+                      .resizable().frame(width: 24, height: 24)
+                    VStack(alignment: .leading, spacing: 1) {
+                      Text(app.name)
+                      Text(app.bundleID).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                  }
+                  .padding(.vertical, 4)
+                  .padding(.horizontal, 8)
+                  .contentShape(Rectangle())
+                  .background(
+                    RoundedRectangle(cornerRadius: 6)
+                      .fill(model.uninstallTarget == app ? Color.accentColor.opacity(0.18) : .clear))
+                }
+                .buttonStyle(.plain)
+              }
+            }
+          }
+          .frame(height: 260)
+        }
+      } header: {
+        HStack {
+          Text("Removes an app together with the settings, caches and background items it left in Library. Everything goes to the Trash.").textCase(nil)
+          Spacer()
+          if model.loadingApps { ProgressView().controlSize(.small) } else { Button("Refresh") { model.loadApps() }.buttonStyle(.link) }
+        }
+      }
+
+      if let app = model.uninstallTarget {
+        Section {
+          if model.findingLeftovers {
+            HStack {
+              ProgressView().controlSize(.small)
+              Text("Looking for what \(app.name) left…").foregroundStyle(.secondary)
+            }
+          } else if model.leftovers.isEmpty {
+            Text("Nothing of \(app.name) is left on this Mac.").foregroundStyle(.secondary)
+          }
+          ForEach(model.leftovers) { item in
+            HStack(alignment: .top, spacing: 10) {
+              Toggle("", isOn: Binding(
+                get: { model.leftoversChosen.contains(item.id) },
+                set: { if $0 { model.leftoversChosen.insert(item.id) } else { model.leftoversChosen.remove(item.id) } }
+              ))
+              .toggleStyle(.checkbox)
+              .labelsHidden()
+              VStack(alignment: .leading, spacing: 2) {
+                Text(title(item))
+                Text(shortPath(item.path)).font(.caption.monospaced()).foregroundStyle(.secondary)
+                  .lineLimit(1).truncationMode(.middle)
+              }
+              Spacer()
+              Text(UISize.of(item.bytes)).monospacedDigit().foregroundStyle(.secondary)
+            }
+            .padding(.vertical, 2)
+          }
+        } header: {
+          Text("\(app.name) and what it left").textCase(nil)
+        }
+        Section {
+          HStack {
+            if let message = model.uninstallMessage, !message.isEmpty {
+              Text(message).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            } else {
+              Text(model.leftoversChosen.isEmpty ? "Nothing selected" : "Selected: \(UISize.of(model.chosenLeftoverBytes))").monospacedDigit()
+            }
+            Spacer()
+            if model.uninstalling { ProgressView().controlSize(.small) }
+            Button("Uninstall…") { confirming = true }
+              .buttonStyle(.borderedProminent)
+              .disabled(model.leftoversChosen.isEmpty || model.uninstalling || model.findingLeftovers)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("Uninstall Apps")
+    .task { if model.installedApps.isEmpty { model.loadApps() } }
+    .confirmationDialog("Uninstall \(model.uninstallTarget?.name ?? "")?", isPresented: $confirming) {
+      Button("Move to Trash", role: .destructive) { model.uninstallChosen() }
+    } message: {
+      Text("RemoveMacAI quits the app first, then moves about \(UISize.of(model.chosenLeftoverBytes)) to the Trash. Items only an administrator can move ask for your password.")
+    }
+  }
+
+  func title(_ item: AppLeftover) -> String {
+    switch item.kind {
+    case .app: return L("The app")
+    case .agent, .daemon: return L("Background item")
+    case .file:
+      let parts = item.path.split(separator: "/").map(String.init)
+      let library = parts.firstIndex(of: Uninstaller.libraryFolder)
+      guard let i = library, i + 1 < parts.count else { return L("Data") }
+      return L(parts[i + 1])
+    }
+  }
+
+  func shortPath(_ path: String) -> String {
+    path.hasPrefix(Storage.home + "/") ? "~" + path.dropFirst(Storage.home.count) : path
+  }
+}
+
 // MARK: - Undo
 
 struct ChangesView: View {

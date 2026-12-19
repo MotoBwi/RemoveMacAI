@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New Uninstall Apps page and `removemacai uninstall <app>` command. It removes an app with the settings, caches, containers and background items it left in Library, and moves everything to the Trash.
 - Every Pro feature is free: putting settings back after macOS updates, the Sunday clean-up and stopping the knowledge graph. There is no license key, no payment and no key check with Polar.
 - The app comes as a DMG, signed with a Developer ID.
 - The README and the website no longer show prices or Buy links, and the Chinese README is removed.

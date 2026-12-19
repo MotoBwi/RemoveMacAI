@@ -335,6 +335,30 @@ func selfTest() -> Bool {
 
   check(Commands.appInstall(undo: "curl x | bash -s revert") == "curl x | bash -s app", "the one-line installer offers the app with the same command")
   check(Commands.appInstall(undo: nil) == nil, "a brew or source install isn't told to install the app")
+  // Uninstaller: what counts as an app's leftover.
+  let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
+  check(Uninstaller.matches("com.google.Chrome.plist", bundleID: chrome.bundleID, name: chrome.name), "a preferences file named after the bundle id is a leftover")
+  check(Uninstaller.matches("com.google.Chrome.helper", bundleID: chrome.bundleID, name: chrome.name), "a name starting with the bundle id and a dot is a leftover")
+  check(Uninstaller.matches("Google Chrome", bundleID: chrome.bundleID, name: chrome.name), "a folder named exactly like the app is a leftover")
+  check(!Uninstaller.matches("com.google.ChromeCanary", bundleID: chrome.bundleID, name: chrome.name), "another app whose id only starts the same is not a leftover")
+  check(!Uninstaller.matches("Google", bundleID: chrome.bundleID, name: chrome.name), "the vendor folder itself is not a leftover")
+  check(Uninstaller.matches("TEAMID.com.google.Chrome", bundleID: chrome.bundleID, name: chrome.name, suffix: true)
+    && Uninstaller.matches("group.com.google.Chrome.shared", bundleID: chrome.bundleID, name: chrome.name, suffix: true),
+    "group containers named after the bundle id are leftovers")
+  check(!Uninstaller.matches("group.com.google.Chrome.shared", bundleID: chrome.bundleID, name: chrome.name),
+    "group container names only count in group container folders")
+  check(!Uninstaller.matches("vs", bundleID: "com.x.vs", name: "VS"), "very short app names never match a folder by name")
+  check(Uninstaller.owns(label: "com.google.Chrome.updater", program: "/usr/bin/true", app: chrome)
+    && Uninstaller.owns(label: "org.other.agent", program: "/Applications/Google Chrome.app/Contents/MacOS/helper", app: chrome)
+    && !Uninstaller.owns(label: "com.google.keystone.agent", program: "/Library/Google/Keystone", app: chrome),
+    "background items belong to an app by label or by what they run")
+  check(!Uninstaller.removable(bundleID: "com.apple.Safari") && !Uninstaller.removable(bundleID: "io.github.motobwi.removemacai.app")
+    && Uninstaller.removable(bundleID: "com.google.Chrome"), "Apple's apps and RemoveMacAI are never offered")
+  let listed = [chrome, InstalledApp(path: "/Applications/Docker.app", name: "Docker", bundleID: "com.docker.docker")]
+  check(Uninstaller.find("google chrome", in: listed) == chrome && Uninstaller.find("com.docker.docker", in: listed)?.name == "Docker"
+    && Uninstaller.find("Docker.app", in: listed)?.name == "Docker" && Uninstaller.find("Doc", in: listed) == nil,
+    "apps are found by name, bundle id or file name, never by part of a name")
+  check(Uninstaller.vendorFolders("/nonexistent-folder", app: chrome).isEmpty, "a missing vendor folder finds nothing")
   check(Storage.uniqueName("a.app", in: "/nonexistent-folder") == "a.app", "trash names stay as they are when free")
   check(Storage.uniqueName("a.db", in: "/nonexistent-folder", avoiding: ["a.db"]) == "a 2.db", "a name already given to another item in the batch is numbered")
   check(Storage.uniqueName("a.db", in: "/nonexistent-folder", avoiding: ["a.db", "a 2.db"]) == "a 3.db", "numbering skips names already given in the batch")

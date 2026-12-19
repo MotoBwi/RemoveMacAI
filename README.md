@@ -80,6 +80,7 @@ The app opens on Apple Intelligence alone. **Show More Tools** in the sidebar br
 | Dock and windows | Recent apps, the auto-hide delay, bouncing icons, minimizing into the app icon, window animations, gaps between tiled windows, screenshot shadows |
 | Typing | Autocorrect, smart quotes and dashes, the double-space period, automatic capitals, the accent menu on held keys |
 | Background items | Updaters and helpers other apps install, such as Google's updater, shown with what they run and switched off one by one |
+| Uninstall Apps | Any app in Applications together with what it left in Library: settings, caches, containers, saved state, logs and its background items. Apple's apps are never listed. |
 | Storage | Old macOS installers, aerial wallpaper videos, iPhone and iPad update files, Xcode build data and device support, unavailable simulators, app caches, Time Machine local snapshots, and Apple's optional apps (GarageBand and its sound library, iMovie, Keynote, Numbers, Pages) |
 
 Two presets get you started. **Recommended** turns Apple Intelligence, analytics and ads off and removes the pop-ups, and leaves alone anything you rely on. **Maximum privacy** adds Game Center and Safari's search suggestions. Both add to what is already applied, and nothing changes until you review it.
@@ -105,6 +106,7 @@ Two presets get you started. **Recommended** turns Apple Intelligence, analytics
 | `removemacai undo <tweaks>` | Undo tweaks by name |
 | `removemacai background` | List other apps' background items; `off` or `on` with their labels |
 | `removemacai clean` | Show the space you can get back; name items to move them to the Trash |
+| `removemacai uninstall [<app>]` | List apps you can uninstall; name one to move it and its leftovers to the Trash (`--dry-run` shows them first) |
 | `removemacai export <file>` | Write the configuration profile for an MDM |
 | `removemacai export <file> --for iphone\|ipad` | Write an iPhone or iPad profile |
 | `removemacai revert` | Undo everything RemoveMacAI changed |
@@ -142,6 +144,7 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 - **Locked settings** (Apple Intelligence and the tweaks marked with a lock) go in one configuration profile that you approve in System Settings, because macOS requires that. Removing the profile undoes all of them.
 - **Other settings** are written the way `defaults write` writes them. RemoveMacAI first records each setting's previous value in `~/Library/Application Support/RemoveMacAI/journal.json`, and undo puts back exactly that value.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
+- **Uninstall Apps** quits the app first, stops its background items, then moves the app and its leftovers to the Trash. You see every item and can untick any before anything moves.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
 System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app.

@@ -562,3 +562,20 @@
 "macOS will warn that the app could read all your files. It only reads the knowledge graph's own files." = "macOS avisará de que la app podría leer todos tus archivos. Solo lee los archivos del grafo de conocimiento.";
 "Stopping the personal knowledge graph is part of Pro, because macOS turns it back on at every restart and Pro puts it back. Get Pro at %@" = "Detener el grafo de conocimiento personal es parte de Pro, porque macOS lo vuelve a activar en cada reinicio y Pro lo detiene de nuevo. Consigue Pro en %@";
 "%lld of %lld features are switched on here, so they stay on with their models. Switch off the ones you don't use." = "%1$lld de %2$lld funciones están activadas aquí, así que siguen activas con sus modelos. Desactiva las que no uses.";
+
+/* Uninstall Apps */
+"Uninstall Apps" = "Desinstalar apps";
+"Search apps" = "Buscar apps";
+"No apps to uninstall." = "No hay apps para desinstalar.";
+"Removes an app together with the settings, caches and background items it left in Library. Everything goes to the Trash." = "Elimina una app junto con los ajustes, cachés y elementos en segundo plano que dejó en la Biblioteca. Todo va a la Papelera.";
+"Refresh" = "Actualizar";
+"Looking for what %@ left…" = "Buscando lo que dejó %@…";
+"Nothing of %@ is left on this Mac." = "No queda nada de %@ en este Mac.";
+"%@ and what it left" = "%@ y lo que dejó";
+"Uninstall…" = "Desinstalar…";
+"Uninstall %@?" = "¿Desinstalar %@?";
+"RemoveMacAI quits the app first, then moves about %@ to the Trash. Items only an administrator can move ask for your password." = "RemoveMacAI cierra primero la app y luego mueve unos %@ a la Papelera. Los elementos que solo un administrador puede mover piden tu contraseña.";
+"The app" = "La app";
+"Background item" = "Elemento en segundo plano";
+"Data" = "Datos";
+"%@ didn't quit, so nothing moved. Quit it and try again." = "%@ no se cerró, así que no se movió nada. Ciérrala e inténtalo de nuevo.";
