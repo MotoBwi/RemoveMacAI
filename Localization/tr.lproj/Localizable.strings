@@ -726,3 +726,37 @@
 "Quit RemoveMacAI" = "RemoveMacAI’dan Çık";
 "Apple Intelligence is on (%@)" = "Apple Intelligence açık (%@)";
 "Show in Menu Bar" = "Menü Çubuğunda Göster";
+
+/* Appearance */
+"System" = "Sistem";
+"Light" = "Açık";
+"Dark" = "Koyu";
+
+/* Overview Control Center */
+"Excellent protection" = "Mükemmel koruma";
+"Good protection" = "İyi koruma";
+"Needs attention" = "İlgi gerekiyor";
+"Protected" = "Korunuyor";
+"Privacy Score" = "Gizlilik Puanı";
+"Quick Actions" = "Hızlı İşlemler";
+"Manage AI" = "AI Yönet";
+"Turn Off AI" = "AI Kapat";
+"Run Doctor" = "Denetim Çalıştır";
+"Find Duplicates" = "Kopyaları Bul";
+"Clean Caches" = "Önbellek Temizle";
+"System Health" = "Sistem Sağlığı";
+"AI: Off" = "AI: Kapalı";
+"AI: Partial" = "AI: Kısmi";
+"AI: On" = "AI: Açık";
+"Profile: Old" = "Profil: Eski";
+"Profile: Current" = "Profil: Güncel";
+"Profile: None" = "Profil: Yok";
+"Drift: None" = "Sapma: Yok";
+"Drift: %lld" = "Sapma: %lld";
+"Leftovers: None" = "Kalıntı: Yok";
+"Leftovers: %lld" = "Kalıntı: %lld";
+"Storage & Cleanup" = "Depolama ve Temizlik";
+"%@ available to reclaim" = "%@ geri kazanılabilir";
+"Scan caches, large files, duplicates, and ghost files." = "Önbellekleri, büyük dosyaları, kopyaları ve kalıntı dosyaları tara.";
+"Caches" = "Önbellekler";
+"%lld/%lld" = "%lld/%lld";

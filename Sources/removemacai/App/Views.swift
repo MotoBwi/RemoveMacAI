@@ -59,40 +59,51 @@ struct Sidebar: View {
 
   var body: some View {
     @Bindable var model = model
-    List(selection: $model.page) {
-      row(.overview)
-      if model.showMoreTools {
-        Section("Turn Off") {
+    VStack(spacing: 0) {
+      List(selection: $model.page) {
+        row(.overview)
+        if model.showMoreTools {
+          Section("Turn Off") {
+            row(.intelligence, badge: model.aiPending ? Text("1") : nil)
+            ForEach([TweakGroup.privacy, .annoyances, .apps], id: \.self) { group in
+              row(.group(group), badge: count(group))
+            }
+            row(.background)
+            row(.permissions)
+          }
+          Section("Customize") {
+            ForEach([TweakGroup.finder, .windows, .typing], id: \.self) { group in
+              row(.group(group), badge: count(group))
+            }
+          }
+          Section("Clean Up") {
+            row(.storage)
+            row(.largeFiles)
+            row(.duplicates)
+            row(.ghostFiles)
+            row(.uninstall)
+            row(.changes)
+          }
+          row(.pro)
+        } else {
           row(.intelligence, badge: model.aiPending ? Text("1") : nil)
-          ForEach([TweakGroup.privacy, .annoyances, .apps], id: \.self) { group in
-            row(.group(group), badge: count(group))
-          }
-          row(.background)
-          row(.permissions)
-        }
-        Section("Customize") {
-          ForEach([TweakGroup.finder, .windows, .typing], id: \.self) { group in
-            row(.group(group), badge: count(group))
-          }
-        }
-        Section("Clean Up") {
-          row(.storage)
-          row(.largeFiles)
-          row(.duplicates)
-          row(.ghostFiles)
-          row(.uninstall)
           row(.changes)
+          row(.pro)
         }
-        row(.pro)
-      } else {
-        row(.intelligence, badge: model.aiPending ? Text("1") : nil)
-        row(.changes)
-        row(.pro)
       }
-    }
-    .listStyle(.sidebar)
-    .safeAreaInset(edge: .bottom, spacing: 0) {
+      .listStyle(.sidebar)
+      Divider()
       VStack(alignment: .leading, spacing: 10) {
+        Picker("Appearance", selection: $model.appearance) {
+          ForEach(AppAppearance.allCases) { mode in
+            Image(systemName: mode.symbol)
+              .help(L(mode.title))
+              .accessibilityLabel(L(mode.title))
+              .tag(mode)
+          }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
         Button { model.setMoreTools(!model.showMoreTools) } label: {
           Label(model.showMoreTools ? "Hide More Tools" : "Show More Tools", systemImage: "square.grid.2x2")
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -117,7 +128,7 @@ struct Sidebar: View {
 
   func count(_ group: TweakGroup) -> Text? {
     let c = model.switchedOn(in: group)
-    return c.on > 0 ? Text("\(c.on) of \(c.total)") : nil
+    return c.on > 0 ? Text("\(c.on)/\(c.total)").monospacedDigit() : nil
   }
 }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.0
+
+- Redesigned Overview with a live Privacy Score ring, 2x2 Quick Actions (`Turn Off AI` / `Manage AI`, `Run Doctor`, `Find Duplicates`, `Clean Caches`), System Health strip, and a Storage & Cleanup segmented bar.
+- Added a Light / Dark / System appearance toggle in the sidebar footer and the RemoveMacAI menu, saved across launches.
+- Fixed sidebar scrolling overlap by pinning footer controls below a divider with compact `9/9` pill badges.
+- Fixed a launch crash when applying appearance before `NSApp` is initialized.
+
 ## 1.8.0
 
 - New app icon across the macOS app bundle, website icon, and favicon (Obsidian Shield with cut sparkle).

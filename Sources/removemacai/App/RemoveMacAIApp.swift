@@ -21,6 +21,19 @@ struct RemoveMacAIApp: App {
         Button("Check for Updates…") { AppDelegate.checkForUpdates() }
         Toggle("Check for updates every week", isOn: $model.weeklyUpdates)
         Toggle("Show in Menu Bar", isOn: $showMenuBarGuard)
+        Menu("Appearance") {
+          ForEach(AppAppearance.allCases) { mode in
+            Button {
+              model.appearance = mode
+            } label: {
+              if model.appearance == mode {
+                Label(L(mode.title), systemImage: "checkmark")
+              } else {
+                Text(L(mode.title))
+              }
+            }
+          }
+        }
       }
       CommandGroup(after: .appSettings) {
         Button("Install Command Line Tool…") { AppDelegate.installCommandLineTool() }
@@ -55,6 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   func applicationDidFinishLaunching(_ notification: Notification) {
     // A bare binary run from Terminal has no bundle, so it must ask to be a real app.
     NSApp.setActivationPolicy(.regular)
+    AppModel.shared?.appearance.apply()
     NSApp.activate(ignoringOtherApps: true)
     // Started outside Launch Services (Homebrew, Terminal), SwiftUI never opens the window on its own.
     DispatchQueue.main.async {

@@ -727,3 +727,37 @@
 "Quit RemoveMacAI" = "Quitter RemoveMacAI";
 "Apple Intelligence is on (%@)" = "Apple Intelligence est activée (%@)";
 "Show in Menu Bar" = "Afficher dans la barre des menus";
+
+/* Appearance */
+"System" = "Système";
+"Light" = "Clair";
+"Dark" = "Sombre";
+
+/* Overview Control Center */
+"Excellent protection" = "Excellente protection";
+"Good protection" = "Bonne protection";
+"Needs attention" = "À vérifier";
+"Protected" = "Protégé";
+"Privacy Score" = "Score de confidentialité";
+"Quick Actions" = "Actions rapides";
+"Manage AI" = "Gérer l’IA";
+"Turn Off AI" = "Désactiver l’IA";
+"Run Doctor" = "Lancer la vérification";
+"Find Duplicates" = "Trouver les doublons";
+"Clean Caches" = "Vider les caches";
+"System Health" = "État du système";
+"AI: Off" = "IA : Désactivée";
+"AI: Partial" = "IA : Partielle";
+"AI: On" = "IA : Activée";
+"Profile: Old" = "Profil : Ancien";
+"Profile: Current" = "Profil : À jour";
+"Profile: None" = "Profil : Aucun";
+"Drift: None" = "Écart : Aucun";
+"Drift: %lld" = "Écart : %lld";
+"Leftovers: None" = "Restes : Aucun";
+"Leftovers: %lld" = "Restes : %lld";
+"Storage & Cleanup" = "Stockage et nettoyage";
+"%@ available to reclaim" = "%@ à récupérer";
+"Scan caches, large files, duplicates, and ghost files." = "Analysez caches, gros fichiers, doublons et fichiers fantômes.";
+"Caches" = "Caches";
+"%lld/%lld" = "%lld/%lld";

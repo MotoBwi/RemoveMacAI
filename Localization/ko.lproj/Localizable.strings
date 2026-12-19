@@ -727,3 +727,37 @@
 "Quit RemoveMacAI" = "RemoveMacAI 종료";
 "Apple Intelligence is on (%@)" = "Apple Intelligence가 켜져 있음 (%@)";
 "Show in Menu Bar" = "메뉴 막대에 표시";
+
+/* Appearance */
+"System" = "시스템";
+"Light" = "라이트";
+"Dark" = "다크";
+
+/* Overview Control Center */
+"Excellent protection" = "우수한 보호";
+"Good protection" = "양호한 보호";
+"Needs attention" = "확인 필요";
+"Protected" = "보호됨";
+"Privacy Score" = "개인정보 점수";
+"Quick Actions" = "빠른 작업";
+"Manage AI" = "AI 관리";
+"Turn Off AI" = "AI 끄기";
+"Run Doctor" = "상태 점검";
+"Find Duplicates" = "중복 찾기";
+"Clean Caches" = "캐시 정리";
+"System Health" = "시스템 상태";
+"AI: Off" = "AI: 꺼짐";
+"AI: Partial" = "AI: 일부";
+"AI: On" = "AI: 켜짐";
+"Profile: Old" = "프로파일: 구버전";
+"Profile: Current" = "프로파일: 최신";
+"Profile: None" = "프로파일: 없음";
+"Drift: None" = "변경: 없음";
+"Drift: %lld" = "변경: %lld";
+"Leftovers: None" = "잔여: 없음";
+"Leftovers: %lld" = "잔여: %lld";
+"Storage & Cleanup" = "저장 공간 및 정리";
+"%@ available to reclaim" = "%@ 확보 가능";
+"Scan caches, large files, duplicates, and ghost files." = "캐시, 대용량 파일, 중복 및 잔여 파일을 스캔합니다.";
+"Caches" = "캐시";
+"%lld/%lld" = "%lld/%lld";

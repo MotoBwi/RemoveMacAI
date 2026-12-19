@@ -7,31 +7,339 @@ struct OverviewView: View {
   @Environment(AppModel.self) private var model
   @State private var graph: GraphInfo?
   @State private var graphLoads = 0
+  @State private var doctorReport: Doctor.Report?
+  @State private var runningDoctor = false
 
-  /// Apple Intelligence is off and nothing is left to do, so it gets one line, not the big card.
-  var quietStatus: Bool { model.currentAI?.isEmpty == true && model.leftoverBytes == 0 && !model.loadingModels }
+  var aiOff: Bool { model.currentAI != nil }
+  var profileOld: Bool { model.snapshot.profile.retries || model.snapshot.profile.stale }
+  var leftoverCount: Int {
+    model.background.filter(\.isLeftover).count + model.permissionLeftovers.count
+  }
+
+  var privacyScore: Int {
+    var score = 20
+    if aiOff {
+      score += model.currentAI?.isEmpty == true ? 35 : 22
+    }
+    let privacyTweaks = Tweaks.all.filter { $0.group == .privacy && model.state($0) != .unsupported && model.state($0) != .managed }
+    if !privacyTweaks.isEmpty {
+      let applied = privacyTweaks.filter { model.state($0) == .applied }.count
+      score += Int(round(Double(applied) / Double(privacyTweaks.count) * 25.0))
+    }
+    if !profileOld { score += 5 }
+    if model.updateReset.isEmpty { score += 5 }
+    if leftoverCount == 0 { score += 5 }
+    if graph?.stopped == true { score += 5 }
+    return min(100, max(0, score))
+  }
+
+  var scoreLabel: LocalizedStringKey {
+    if privacyScore >= 85 { return "Excellent protection" }
+    if privacyScore >= 60 { return "Good protection" }
+    return "Needs attention"
+  }
 
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 18) {
-        if quietStatus { QuietStatus() } else { StatusHero() }
+        headerRow
         if model.snapshot.profile.retries { OldProfileNotice() }
+        heroGrid
+        systemHealthStrip
+        storageSummaryCard
         if let graph { KnowledgeGraphHero(info: graph) }
         UpdatesQuestion()
-        if model.showMoreTools { tools } else { moreTools }
+        if !model.showMoreTools { moreTools }
         SafetyCard { model.openWelcome() }
           .padding(16)
           .frame(maxWidth: .infinity, alignment: .leading)
           .card()
       }
       .padding(24)
-      .frame(maxWidth: 820)
+      .frame(maxWidth: 860)
       .frame(maxWidth: .infinity)
     }
     .navigationTitle("Overview")
     .task(id: model.graphRefresh) { await loadGraph() }
     .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
       Task { await loadGraph() }
+    }
+  }
+
+  var headerRow: some View {
+    HStack(spacing: 12) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text("Overview").font(.title2.weight(.bold))
+        Text(aiOff ? "Apple Intelligence is off" : "Apple Intelligence is on")
+          .font(.callout)
+          .foregroundStyle(.secondary)
+      }
+      Spacer()
+      HStack(spacing: 6) {
+        Image(systemName: privacyScore >= 80 && !profileOld ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
+        Text(privacyScore >= 80 && !profileOld ? "Protected" : "Review")
+          .font(.callout.weight(.semibold))
+      }
+      .foregroundStyle(privacyScore >= 80 && !profileOld ? Color.green : Color.orange)
+      .padding(.horizontal, 12)
+      .padding(.vertical, 6)
+      .background(Capsule().fill((privacyScore >= 80 && !profileOld ? Color.green : Color.orange).opacity(0.14)))
+    }
+  }
+
+  var heroGrid: some View {
+    HStack(spacing: 16) {
+      privacyScoreCard
+        .frame(maxWidth: .infinity)
+      quickActionsCard
+        .frame(maxWidth: .infinity)
+    }
+    .fixedSize(horizontal: false, vertical: true)
+  }
+
+  var privacyScoreCard: some View {
+    VStack(spacing: 12) {
+      ZStack {
+        Circle()
+          .stroke(Color.secondary.opacity(0.16), lineWidth: 12)
+        Circle()
+          .trim(from: 0, to: CGFloat(privacyScore) / 100.0)
+          .stroke(
+            AngularGradient(
+              colors: [.green, .teal, .indigo, .green],
+              center: .center
+            ),
+            style: StrokeStyle(lineWidth: 12, lineCap: .round)
+          )
+          .rotationEffect(.degrees(-90))
+          .animation(.easeOut(duration: 0.5), value: privacyScore)
+        VStack(spacing: 2) {
+          Text("\(privacyScore)")
+            .font(.system(size: 42, weight: .bold, design: .rounded))
+            .monospacedDigit()
+          Text("Privacy Score")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+      }
+      .frame(width: 132, height: 132)
+      .padding(.top, 4)
+
+      HStack(spacing: 6) {
+        Image(systemName: privacyScore >= 80 ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+          .foregroundStyle(privacyScore >= 80 ? .green : .orange)
+        Text(scoreLabel)
+          .font(.callout.weight(.medium))
+          .foregroundStyle(privacyScore >= 80 ? Color.green : Color.orange)
+      }
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .card()
+  }
+
+  var quickActionsCard: some View {
+    VStack(alignment: .leading, spacing: 12) {
+      Label("Quick Actions", systemImage: "sparkles")
+        .font(.headline)
+      Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+        GridRow {
+          quickTile(
+            title: aiOff ? "Manage AI" : "Turn Off AI",
+            symbol: "power"
+          ) {
+            if aiOff {
+              model.page = .intelligence
+            } else {
+              model.chooseAppleIntelligence()
+              model.reviewing = true
+            }
+          }
+          quickTile(
+            title: "Run Doctor",
+            symbol: "stethoscope",
+            busy: runningDoctor
+          ) {
+            runDoctorCheck()
+          }
+        }
+        GridRow {
+          quickTile(
+            title: "Find Duplicates",
+            symbol: "doc.on.doc"
+          ) {
+            model.setMoreTools(true)
+            model.page = .duplicates
+            if !model.duplicatesScanned && !model.scanningDuplicates { model.scanDuplicates() }
+          }
+          quickTile(
+            title: "Clean Caches",
+            symbol: "trash"
+          ) {
+            model.setMoreTools(true)
+            model.page = .storage
+            if !model.scanned && !model.scanning { model.scan() }
+          }
+        }
+      }
+    }
+    .padding(20)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .card()
+  }
+
+  func quickTile(
+    title: LocalizedStringKey,
+    symbol: String,
+    busy: Bool = false,
+    action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      VStack(spacing: 7) {
+        if busy {
+          ProgressView().controlSize(.small).frame(height: 20)
+        } else {
+          Image(systemName: symbol)
+            .font(.title3)
+            .foregroundStyle(.secondary)
+            .frame(height: 20)
+        }
+        Text(title)
+          .font(.callout.weight(.medium))
+          .lineLimit(1)
+      }
+      .frame(maxWidth: .infinity, minHeight: 68)
+      .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.09)))
+      .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .separatorColor).opacity(0.5), lineWidth: 0.5))
+      .contentShape(Rectangle())
+    }
+    .buttonStyle(.plain)
+  }
+
+  var systemHealthStrip: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      Text("System Health").font(.headline)
+      HStack(spacing: 0) {
+        healthItem(
+          color: aiOff ? .green : .orange,
+          text: aiOff ? (model.currentAI?.isEmpty == true ? "AI: Off" : "AI: Partial") : "AI: On"
+        )
+        Spacer()
+        healthItem(
+          color: profileOld ? .orange : (model.snapshot.profile.on ? .green : .secondary),
+          text: profileOld ? "Profile: Old" : (model.snapshot.profile.on ? "Profile: Current" : "Profile: None")
+        )
+        Spacer()
+        healthItem(
+          color: model.updateReset.isEmpty ? .green : .orange,
+          text: model.updateReset.isEmpty ? "Drift: None" : "Drift: \(model.updateReset.count)"
+        )
+        Spacer()
+        let warningCount = doctorReport?.warnings ?? leftoverCount
+        healthItem(
+          color: warningCount == 0 ? .green : .orange,
+          text: warningCount == 0 ? "Leftovers: None" : "Leftovers: \(warningCount)"
+        )
+      }
+      .padding(.horizontal, 16)
+      .padding(.vertical, 12)
+      .card()
+    }
+  }
+
+  func healthItem(color: Color, text: LocalizedStringKey) -> some View {
+    HStack(spacing: 7) {
+      Circle().fill(color).frame(width: 8, height: 8)
+      Text(text).font(.callout.weight(.medium))
+    }
+  }
+
+  var storageSummaryCard: some View {
+    let storageBytes = model.storage.reduce(Int64(0)) { $0 + $1.bytes }
+    let largeBytes = model.largeFiles.reduce(Int64(0)) { $0 + $1.bytes }
+    let dupBytes = model.duplicateGroups.reduce(Int64(0)) { $0 + $1.wastedBytes }
+    let ghostBytes = model.ghostFiles.reduce(Int64(0)) { $0 + $1.bytes }
+    let totalBytes = storageBytes + largeBytes + dupBytes + ghostBytes
+    let hasAnyScan = model.scanned || model.largeFilesScanned || model.duplicatesScanned || model.ghostFilesScanned
+
+    return VStack(alignment: .leading, spacing: 12) {
+      HStack {
+        VStack(alignment: .leading, spacing: 2) {
+          Text("Storage & Cleanup").font(.headline)
+          if hasAnyScan {
+            Text("\(UISize.of(totalBytes)) available to reclaim")
+              .font(.title3.weight(.bold))
+              .monospacedDigit()
+          } else {
+            Text("Scan caches, large files, duplicates, and ghost files.")
+              .font(.callout)
+              .foregroundStyle(.secondary)
+          }
+        }
+        Spacer()
+        Button(hasAnyScan ? "Review…" : "Scan") {
+          model.setMoreTools(true)
+          model.page = .storage
+          if !model.scanned && !model.scanning { model.scan() }
+        }
+        .buttonStyle(.borderedProminent)
+      }
+
+      GeometryReader { geo in
+        let denom = max(Double(totalBytes), 1)
+        HStack(spacing: 2) {
+          if totalBytes > 0 {
+            if storageBytes > 0 {
+              RoundedRectangle(cornerRadius: 4).fill(Color.indigo)
+                .frame(width: max(6, geo.size.width * CGFloat(Double(storageBytes) / denom)))
+            }
+            if largeBytes > 0 {
+              RoundedRectangle(cornerRadius: 4).fill(Color.teal)
+                .frame(width: max(6, geo.size.width * CGFloat(Double(largeBytes) / denom)))
+            }
+            if dupBytes > 0 {
+              RoundedRectangle(cornerRadius: 4).fill(Color.orange)
+                .frame(width: max(6, geo.size.width * CGFloat(Double(dupBytes) / denom)))
+            }
+            if ghostBytes > 0 {
+              RoundedRectangle(cornerRadius: 4).fill(Color.purple)
+                .frame(width: max(6, geo.size.width * CGFloat(Double(ghostBytes) / denom)))
+            }
+          } else {
+            RoundedRectangle(cornerRadius: 4).fill(Color.secondary.opacity(0.18))
+          }
+        }
+      }
+      .frame(height: 12)
+      .clipShape(RoundedRectangle(cornerRadius: 6))
+
+      HStack(spacing: 16) {
+        legendDot(color: .indigo, label: "Caches")
+        legendDot(color: .teal, label: "Large Files")
+        legendDot(color: .orange, label: "Duplicates")
+        legendDot(color: .purple, label: "Ghost Files")
+      }
+    }
+    .padding(20)
+    .card()
+  }
+
+  func legendDot(color: Color, label: LocalizedStringKey) -> some View {
+    HStack(spacing: 6) {
+      Circle().fill(color).frame(width: 8, height: 8)
+      Text(label).font(.caption).foregroundStyle(.secondary)
+    }
+  }
+
+  func runDoctorCheck() {
+    guard !runningDoctor else { return }
+    runningDoctor = true
+    Task.detached(priority: .userInitiated) {
+      let report = Doctor.run()
+      await MainActor.run {
+        self.doctorReport = report
+        self.runningDoctor = false
+      }
     }
   }
 
@@ -58,56 +366,6 @@ struct OverviewView: View {
     }
     .padding(16)
     .card()
-  }
-
-  @ViewBuilder
-  var tools: some View {
-    HStack(spacing: 0) {
-      StatTile(title: "Settings changed", value: String(localized: "\(model.appliedCount) of \(model.availableCount)"), link: model.appliedCount > 0 ? "See which ones" : "Browse settings") {
-        model.page = .group(TweakGroup.allCases.first { model.switchedOn(in: $0).on > 0 } ?? .privacy)
-      }
-      Divider()
-      StatTile(title: "Apps running in the background", value: model.background.isEmpty ? L("None") : "\(model.background.count)", link: "See what they are") {
-        model.page = .background
-      }
-      Divider()
-      StatTile(
-        title: "Space you can get back",
-        value: model.scanned ? UISize.of(model.storage.reduce(0) { $0 + $1.bytes }) : L("Not checked"),
-        link: model.scanned ? "Old installers and caches" : "Check now"
-      ) {
-        model.page = .storage
-        if !model.scanned && !model.scanning { model.scan() }
-      }
-    }
-    .fixedSize(horizontal: false, vertical: true)
-    .card()
-    VStack(alignment: .leading, spacing: 10) {
-      Text("Or start with a preset").font(.headline)
-      VStack(spacing: 0) {
-        ForEach(Array(Preset.allCases.enumerated()), id: \.element) { i, preset in
-          if i > 0 { Divider().padding(.leading, 56) }
-          HStack(alignment: .top, spacing: 14) {
-            Image(systemName: preset == .recommended ? "checkmark.seal" : "hand.raised")
-              .font(.title2).foregroundStyle(.tint).frame(width: 28)
-            VStack(alignment: .leading, spacing: 3) {
-              Text(L(preset.title)).font(.headline)
-              Text(L(preset.summary)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-              Text("\(Tweaks.preset(preset).count) settings and Apple Intelligence off")
-                .font(.caption).foregroundStyle(.tertiary)
-            }
-            Spacer()
-            Button("Review…") {
-              model.choose(preset)
-              model.reviewing = true
-            }
-          }
-          .padding(14)
-        }
-      }
-      .card()
-      Footer("A preset adds to what's already applied and changes nothing until you review it.")
-    }
   }
 }
 

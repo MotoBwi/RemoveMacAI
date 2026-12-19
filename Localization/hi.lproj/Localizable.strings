@@ -727,3 +727,37 @@
 "Quit RemoveMacAI" = "RemoveMacAI बंद करें";
 "Apple Intelligence is on (%@)" = "Apple Intelligence चालू है (%@)";
 "Show in Menu Bar" = "मेनू बार में दिखाएँ";
+
+/* Appearance */
+"System" = "सिस्टम";
+"Light" = "लाइट";
+"Dark" = "डार्क";
+
+/* Overview Control Center */
+"Excellent protection" = "बेहतरीन सुरक्षा";
+"Good protection" = "अच्छी सुरक्षा";
+"Needs attention" = "ध्यान दें";
+"Protected" = "सुरक्षित";
+"Privacy Score" = "प्राइवेसी स्कोर";
+"Quick Actions" = "क्विक एक्शन";
+"Manage AI" = "AI मैनेज करें";
+"Turn Off AI" = "AI बंद करें";
+"Run Doctor" = "हेल्थ चेक चलाएँ";
+"Find Duplicates" = "डुप्लिकेट खोजें";
+"Clean Caches" = "कैश साफ़ करें";
+"System Health" = "सिस्टम हेल्थ";
+"AI: Off" = "AI: बंद";
+"AI: Partial" = "AI: आंशिक";
+"AI: On" = "AI: चालू";
+"Profile: Old" = "प्रोफ़ाइल: पुरानी";
+"Profile: Current" = "प्रोफ़ाइल: नई";
+"Profile: None" = "प्रोफ़ाइल: नहीं";
+"Drift: None" = "बदलाव: नहीं";
+"Drift: %lld" = "बदलाव: %lld";
+"Leftovers: None" = "बचे आइटम: नहीं";
+"Leftovers: %lld" = "बचे आइटम: %lld";
+"Storage & Cleanup" = "स्टोरेज और क्लीनअप";
+"%@ available to reclaim" = "%@ खाली किया जा सकता है";
+"Scan caches, large files, duplicates, and ghost files." = "कैश, बड़ी फ़ाइलें, डुप्लिकेट और घोस्ट फ़ाइलें स्कैन करें।";
+"Caches" = "कैश";
+"%lld/%lld" = "%lld/%lld";

@@ -726,3 +726,37 @@
 "Quit RemoveMacAI" = "RemoveMacAI を終了";
 "Apple Intelligence is on (%@)" = "Apple Intelligence はオン (%@)";
 "Show in Menu Bar" = "メニューバーに表示";
+
+/* Appearance */
+"System" = "システム";
+"Light" = "ライト";
+"Dark" = "ダーク";
+
+/* Overview Control Center */
+"Excellent protection" = "優れた保護状態";
+"Good protection" = "良好な保護状態";
+"Needs attention" = "確認が必要";
+"Protected" = "保護済み";
+"Privacy Score" = "プライバシースコア";
+"Quick Actions" = "クイックアクション";
+"Manage AI" = "AI を管理";
+"Turn Off AI" = "AI をオフ";
+"Run Doctor" = "診断を実行";
+"Find Duplicates" = "重複を検索";
+"Clean Caches" = "キャッシュ削除";
+"System Health" = "システム状態";
+"AI: Off" = "AI: オフ";
+"AI: Partial" = "AI: 一部";
+"AI: On" = "AI: オン";
+"Profile: Old" = "プロファイル: 旧版";
+"Profile: Current" = "プロファイル: 最新";
+"Profile: None" = "プロファイル: なし";
+"Drift: None" = "変更: なし";
+"Drift: %lld" = "変更: %lld";
+"Leftovers: None" = "残り: なし";
+"Leftovers: %lld" = "残り: %lld";
+"Storage & Cleanup" = "ストレージと整理";
+"%@ available to reclaim" = "%@ 解放可能";
+"Scan caches, large files, duplicates, and ghost files." = "キャッシュ、大きなファイル、重複、残存ファイルをスキャンします。";
+"Caches" = "キャッシュ";
+"%lld/%lld" = "%lld/%lld";

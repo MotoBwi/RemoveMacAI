@@ -2,6 +2,38 @@ import AppKit
 import Observation
 import SwiftUI
 
+enum AppAppearance: String, CaseIterable, Identifiable {
+  case system, light, dark
+
+  var id: String { rawValue }
+
+  var title: String {
+    switch self {
+    case .system: return "System"
+    case .light: return "Light"
+    case .dark: return "Dark"
+    }
+  }
+
+  var symbol: String {
+    switch self {
+    case .system: return "circle.lefthalf.filled"
+    case .light: return "sun.max.fill"
+    case .dark: return "moon.fill"
+    }
+  }
+
+  @MainActor
+  func apply() {
+    guard let app = NSApp else { return }
+    switch self {
+    case .system: app.appearance = nil
+    case .light: app.appearance = NSAppearance(named: .aqua)
+    case .dark: app.appearance = NSAppearance(named: .darkAqua)
+    }
+  }
+}
+
 enum Page: Hashable {
   case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, duplicates, ghostFiles, uninstall, changes, pro
 
@@ -91,6 +123,16 @@ final class AppModel {
   /// Everything past Apple Intelligence stays out of the way until it's asked for.
   var showMoreTools = false
   static let moreToolsKey = "ShowMoreTools"
+  static let appearanceKey = "AppAppearance"
+
+  var appearance: AppAppearance = AppAppearance(
+    rawValue: UserDefaults.standard.string(forKey: AppModel.appearanceKey) ?? "system"
+  ) ?? .system {
+    didSet {
+      UserDefaults.standard.set(appearance.rawValue, forKey: Self.appearanceKey)
+      appearance.apply()
+    }
+  }
 
   static weak var shared: AppModel?
 
@@ -102,6 +144,7 @@ final class AppModel {
     if !UserDefaults.standard.bool(forKey: Self.welcomeSeenKey) { showingWelcome = true }
     showMoreTools = UserDefaults.standard.object(forKey: Self.moreToolsKey) as? Bool
       ?? (!journal.entries.isEmpty || !snapshot.profile.tweaks.isEmpty)
+    appearance.apply()
   }
 
   func setMoreTools(_ on: Bool) {

@@ -727,3 +727,37 @@
 "Quit RemoveMacAI" = "Завершить RemoveMacAI";
 "Apple Intelligence is on (%@)" = "Apple Intelligence включена (%@)";
 "Show in Menu Bar" = "Показывать в строке меню";
+
+/* Appearance */
+"System" = "Системное";
+"Light" = "Светлое";
+"Dark" = "Тёмное";
+
+/* Overview Control Center */
+"Excellent protection" = "Отличная защита";
+"Good protection" = "Хорошая защита";
+"Needs attention" = "Нужно внимание";
+"Protected" = "Защищено";
+"Privacy Score" = "Оценка приватности";
+"Quick Actions" = "Быстрые действия";
+"Manage AI" = "Настроить ИИ";
+"Turn Off AI" = "Выключить ИИ";
+"Run Doctor" = "Проверка";
+"Find Duplicates" = "Найти дубликаты";
+"Clean Caches" = "Очистить кэши";
+"System Health" = "Состояние системы";
+"AI: Off" = "ИИ: Выкл";
+"AI: Partial" = "ИИ: Частично";
+"AI: On" = "ИИ: Вкл";
+"Profile: Old" = "Профиль: Старый";
+"Profile: Current" = "Профиль: Актуальный";
+"Profile: None" = "Профиль: Нет";
+"Drift: None" = "Сбросы: Нет";
+"Drift: %lld" = "Сбросы: %lld";
+"Leftovers: None" = "Остатки: Нет";
+"Leftovers: %lld" = "Остатки: %lld";
+"Storage & Cleanup" = "Память и очистка";
+"%@ available to reclaim" = "Можно освободить %@";
+"Scan caches, large files, duplicates, and ghost files." = "Проверить кэши, большие файлы, дубликаты и фантомные файлы.";
+"Caches" = "Кэши";
+"%lld/%lld" = "%lld/%lld";

@@ -727,3 +727,37 @@
 "Quit RemoveMacAI" = "RemoveMacAI بند کریں";
 "Apple Intelligence is on (%@)" = "Apple Intelligence آن ہے (%@)";
 "Show in Menu Bar" = "مینو بار میں دکھائیں";
+
+/* Appearance */
+"System" = "سسٹم";
+"Light" = "لائٹ";
+"Dark" = "ڈارک";
+
+/* Overview Control Center */
+"Excellent protection" = "بہترین تحفظ";
+"Good protection" = "اچھا تحفظ";
+"Needs attention" = "توجہ درکار";
+"Protected" = "محفوظ";
+"Privacy Score" = "پرائیویسی اسکور";
+"Quick Actions" = "فوری اعمال";
+"Manage AI" = "AI منظم کریں";
+"Turn Off AI" = "AI بند کریں";
+"Run Doctor" = "ہیلتھ چیک چلائیں";
+"Find Duplicates" = "ڈپلیکیٹ تلاش کریں";
+"Clean Caches" = "کیش صاف کریں";
+"System Health" = "سسٹم کی صحت";
+"AI: Off" = "AI: بند";
+"AI: Partial" = "AI: جزوی";
+"AI: On" = "AI: آن";
+"Profile: Old" = "پروفائل: پرانی";
+"Profile: Current" = "پروفائل: موجودہ";
+"Profile: None" = "پروفائل: نہیں";
+"Drift: None" = "تبدیلی: نہیں";
+"Drift: %lld" = "تبدیلی: %lld";
+"Leftovers: None" = "باقیات: نہیں";
+"Leftovers: %lld" = "باقیات: %lld";
+"Storage & Cleanup" = "اسٹوریج اور صفائی";
+"%@ available to reclaim" = "%@ خالی کیا جا سکتا ہے";
+"Scan caches, large files, duplicates, and ghost files." = "کیش، بڑی فائلیں، ڈپلیکیٹ اور باقی ماندہ فائلیں اسکین کریں۔";
+"Caches" = "کیش";
+"%lld/%lld" = "%lld/%lld";
