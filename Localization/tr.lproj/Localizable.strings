@@ -138,7 +138,6 @@
 "Why does macOS ask for a profile?" = "macOS neden bir profil istiyor?";
 "macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage their Macs. You can read what's in it before you install it." = "macOS bu ayarların kilitli kalmasına yalnızca bir yapılandırma profiliyle izin verir; okulların ve şirketlerin Mac'lerini yönetmek için kullandığı şeyin aynısı. Yüklemeden önce içinde ne olduğunu okuyabilirsiniz.";
 "Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI." = "İstediğiniz zaman Sistem Ayarları › Genel › Aygıt Yönetimi'nden veya RemoveMacAI'daki Geri Al ile kaldırın.";
-"Watch the demo" = "Tanıtım videosunu izle";
 "Where do you want to start?" = "Nereden başlamak istersiniz?";
 "You can change any of this later. Nothing changes until you review it." = "Bunların hepsini daha sonra değiştirebilirsiniz. Siz gözden geçirene kadar hiçbir şey değişmez.";
 "Most people" = "Çoğu kişi için";

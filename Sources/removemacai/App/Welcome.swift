@@ -5,7 +5,6 @@ import SwiftUI
 /// Help > How RemoveMacAI Works or the Overview.
 struct WelcomeSheet: View {
   @Environment(AppModel.self) private var model
-  @Environment(\.openURL) private var openURL
   @State private var start: Start = .appleIntelligence
 
   enum Start: CaseIterable, Identifiable {
@@ -83,8 +82,6 @@ struct WelcomeSheet: View {
             .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
           Text("Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI.")
             .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-          Button("Watch the demo") { openURL(URL(string: "https://github.com/MotoBwi/RemoveMacAI#readme")!) }
-            .buttonStyle(.link)
         }
         .font(.callout)
       }

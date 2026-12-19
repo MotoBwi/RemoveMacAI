@@ -138,7 +138,6 @@
 "Why does macOS ask for a profile?" = "macOS가 프로파일을 요구하는 이유";
 "macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage their Macs. You can read what's in it before you install it." = "macOS는 구성 프로파일을 통해서만 이 설정을 잠긴 채로 둡니다. 학교와 회사가 Mac을 관리할 때 쓰는 것과 같은 수단입니다. 설치하기 전에 내용을 읽을 수 있습니다.";
 "Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI." = "시스템 설정 › 일반 › 기기 관리에서 언제든 제거하거나, RemoveMacAI의 실행 취소로 제거할 수 있습니다.";
-"Watch the demo" = "데모 보기";
 "Where do you want to start?" = "어디서 시작할까요?";
 "You can change any of this later. Nothing changes until you review it." = "이 모든 것은 나중에 바꿀 수 있습니다. 검토하기 전에는 아무것도 바뀌지 않습니다.";
 "Most people" = "대부분의 사람";

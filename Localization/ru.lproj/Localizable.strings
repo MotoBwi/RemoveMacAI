@@ -138,7 +138,6 @@
 "Why does macOS ask for a profile?" = "Почему macOS просит установить профиль?";
 "macOS only lets these settings stay locked through a configuration profile, the same thing schools and companies use to manage their Macs. You can read what's in it before you install it." = "macOS позволяет закрепить эти настройки только с помощью профиля конфигурации — того же механизма, которым школы и компании управляют своими Mac. Перед установкой можно посмотреть, что в нём.";
 "Remove it any time in System Settings › General › Device Management, or with Undo in RemoveMacAI." = "Удалить его можно в любой момент в Системных настройках › Основные › Управление устройством или через «Отменить» в RemoveMacAI.";
-"Watch the demo" = "Смотреть демонстрацию";
 "Where do you want to start?" = "С чего хотите начать?";
 "You can change any of this later. Nothing changes until you review it." = "Всё это можно изменить позже. Ничего не изменится, пока вы не просмотрите изменения.";
 "Most people" = "Для большинства";
