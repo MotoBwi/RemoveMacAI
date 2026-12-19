@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Every Pro feature is free: putting settings back after macOS updates, the Sunday clean-up and stopping the knowledge graph. There is no license key, no payment and no key check with Polar.
+- The app comes as a DMG, signed with a Developer ID.
+- The README and the website no longer show prices or Buy links, and the Chinese README is removed.
+- The Simplified Chinese translation of the app is removed.
+
 ## 1.4.1
 
 - On the Apple Intelligence page, a warning shows when half or more of the features are switched on under "Keep anything you use". A switch that's on there keeps the feature, which is the opposite of the rest of the app (#127).

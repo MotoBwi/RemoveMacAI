@@ -11,12 +11,10 @@
 
 # RemoveMacAI
 
-English | [简体中文](README.zh-CN.md)
-
 Turn off Apple Intelligence and delete its models. The app starts with just that. If you want to debloat further, it can also stop the analytics and ads, quiet the pop-ups, switch off other apps' background updaters and get disk space back. You see every change before it happens, and every change can be undone.
 
 <p align="center">
-  <a href="https://github.com/omlahore/RemoveMacAI/releases/latest/download/RemoveMacAI.zip"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
+  <a href="https://github.com/MotoBwi/RemoveMacAI/releases/latest"><img src="docs/download.svg" alt="Download for Mac" width="236" height="56"></a>
 </p>
 
 <p align="center">
@@ -27,11 +25,11 @@ Built on [pared](https://github.com/4evy/pared) by 4evy, who did the hard work f
 
 [The Verge](https://www.theverge.com/ai-artificial-intelligence/1004672/mac-delete-apple-intelligence-ai-tool), [Ars Technica](https://arstechnica.com/apple/2026/10/command-line-tool-quickly-removes-apple-intelligence-from-macos-27/), [The Register](https://www.theregister.com/ai-and-ml/2026/10/05/get-rid-of-apples-ai-bloatware-and-reclaim-12-gb-of-storage-with-this-open-source-tool/5301213), [MacRumors](https://www.macrumors.com/2026/10/05/apple-intelligence-removal-tool-frees-mac-storage/), [AppleInsider](https://appleinsider.com/articles/26/10/05/dumb-down-your-mac-save-12gb-by-removing-apple-intelligence) and [Help Net Security](https://www.helpnetsecurity.com/2026/10/05/removemacai-turn-off-apple-intelligence/) have written about RemoveMacAI, and [Daring Fireball](https://daringfireball.net/linked/2026/10/06/cli-tool-removes-apple-intelligence-from-macos-27) linked to it.
 
-RemoveMacAI is free, and I make it on my own. If it helped you, you can [sponsor it on GitHub](https://github.com/sponsors/omlahore).
+RemoveMacAI is free. Every feature works without a license key, an account or a payment.
 
-## RemoveMacAI Pro
+## Everything is free
 
-Pro features are free in this version. No license key is needed.
+The features that used to be paid Pro are part of the free app. Turn them on from the Pro page in the app, or from the command line. You don't need a license key, and the app never contacts a payment service.
 
 - After a macOS update, it puts back the settings the update reset.
 - Every Sunday, it moves files that rebuild themselves to the Trash.
@@ -46,29 +44,15 @@ removemacai pro clean on
 
 ### The app
 
-Open Terminal (Applications > Utilities), paste this line and press Return:
+1. Download `RemoveMacAI-<version>.dmg` from the [latest release](https://github.com/MotoBwi/RemoveMacAI/releases/latest).
+2. Open the DMG and drag RemoveMacAI to Applications.
+3. Open RemoveMacAI from Applications.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash -s app
-```
-
-It downloads the latest release, checks its SHA-256 checksum, puts RemoveMacAI in Applications and opens it.
-
-To download it yourself instead, get `RemoveMacAI.zip` from the [latest release](https://github.com/omlahore/RemoveMacAI/releases/latest), unzip it and drag RemoveMacAI to Applications. The app is not notarized, so the first time you open it macOS says it can't verify it. Open System Settings > Privacy & Security, scroll down and click Open Anyway.
+The app is signed with a Developer ID and notarized by Apple, so macOS opens it without a warning.
 
 ### The command line
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/omlahore/RemoveMacAI/main/install.sh | bash
-```
-
-This runs the command-line version from a temporary folder and installs nothing. With Homebrew:
-
-```sh
-brew install omlahore/tap/removemacai
-```
-
-The app and the command line are the same program and share the same undo history. If you installed the app from the zip, choose RemoveMacAI > Install Command Line Tool… to get the `removemacai` command too.
+Open the app and choose RemoveMacAI > Install Command Line Tool… to get the `removemacai` command. The app and the command line are the same program and share the same undo history.
 
 ## What it does
 
@@ -161,7 +145,7 @@ An unsupervised phone only honors the Siri and ChatGPT switches.
 - **Models** are removed through Apple's asset service, and the profile points their downloads at a folder that doesn't exist on Apple's own download server, so macOS can't fetch them again.
 - **Storage** cleanup moves files to the Trash, so they aren't gone until you empty it. Unavailable simulators and Time Machine local snapshots are deleted right away by `simctl` and `tmutil`.
 
-System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app, and to Polar when you activate a Pro key or confirm a monthly one.
+System Integrity Protection stays on, nothing under `/System` is modified, and RemoveMacAI collects no data. It makes no network requests, except to GitHub when you choose Check for Updates… or turn on the weekly check in the app.
 
 ## What it doesn't do
 
