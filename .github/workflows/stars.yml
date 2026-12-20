@@ -18,7 +18,8 @@ jobs:
           python3 tools/star-chart.py "$GITHUB_REPOSITORY" out
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
+      - if: hashFiles('out/*') != ''
+        run: |
           cd out
           git init -q -b stars
           git config user.name "github-actions[bot]"

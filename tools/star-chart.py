@@ -25,6 +25,9 @@ while batch := page(n):
     times += [dt.datetime.fromisoformat(s["starred_at"].replace("Z", "+00:00")) for s in batch]
     n += 1
 times.sort()
+if not times:
+    print(f"{repo} has no stars yet, so there is no chart to draw.")
+    sys.exit(0)
 now = dt.datetime.now(dt.timezone.utc)
 points = [(t, i + 1) for i, t in enumerate(times)] + [(now, len(times))]
 
