@@ -762,3 +762,36 @@
 "Caches" = "Cachés";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "Abrir la página que lo arregla";
+
+/* Battery Limit */
+"Battery Limit" = "Límite de carga";
+"Health: %@%" = "Salud: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "No se detectó ninguna batería en este Mac.";
+"Current Battery" = "Batería actual";
+"Charge limit" = "Límite de carga";
+"Stops charging at %@% and resumes below %@%." = "Detiene la carga en %@% y la reanuda por debajo de %@%.";
+"Resume charging gap" = "Margen para reanudar";
+"3% below limit" = "3% bajo el límite";
+"5% below limit" = "5% bajo el límite";
+"10% below limit" = "10% bajo el límite";
+"Active via AppleSMC (%@)" = "Activo vía AppleSMC (%@)";
+"Limit daemon installed" = "Servicio de límite instalado";
+"Hardware limit is off" = "El límite está desactivado";
+"Turn Off & Restore" = "Desactivar y restaurar";
+"Update Limit" = "Actualizar límite";
+"Enable Limit" = "Activar límite";
+"Hardware Charge Limit" = "Límite de carga por hardware";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "Comprueba cada 60 segundos en segundo plano con AppleSMC. macOS pide tu contraseña una vez para instalarlo o quitarlo, y al desactivarlo vuelve la carga normal.";
+"Charging paused at limit (running on AC power)" = "Carga pausada en el límite (con corriente)";
+"Charging" = "Cargando";
+"Connected to power" = "Conectado a la corriente";
+"On battery" = "Con batería";
+"Charge limit set to %@%." = "Límite de carga fijado en %@%.";
+"Battery charge limit turned off. Normal charging restored." = "Límite desactivado. Carga normal restaurada.";
+"Could not encode battery configuration." = "No se pudo guardar la configuración de batería.";
+"RemoveMacAI needs your password to set up the battery charge limit." = "RemoveMacAI necesita tu contraseña para configurar el límite de carga.";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "RemoveMacAI necesita tu contraseña para desactivar el límite y restaurar la carga normal.";
+"Active via macOS PowerUIAgent" = "Activo mediante macOS PowerUIAgent";
+"Renamed" = "Renombrado";
+"SHA-256: %@" = "SHA-256: %@";

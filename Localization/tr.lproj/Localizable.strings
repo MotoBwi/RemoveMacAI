@@ -761,3 +761,36 @@
 "Caches" = "Önbellekler";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "Bunu düzelten sayfayı aç";
+
+/* Battery Limit */
+"Battery Limit" = "Pil Sınırı";
+"Health: %@%" = "Sağlık: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "Bu Mac’te pil algılanmadı.";
+"Current Battery" = "Mevcut Pil";
+"Charge limit" = "Şarj sınırı";
+"Stops charging at %@% and resumes below %@%." = "Şarjı %@% seviyesinde durdurur ve %@% altında devam ettirir.";
+"Resume charging gap" = "Devam etme aralığı";
+"3% below limit" = "Sınırın %3 altı";
+"5% below limit" = "Sınırın %5 altı";
+"10% below limit" = "Sınırın %10 altı";
+"Active via AppleSMC (%@)" = "AppleSMC (%@) ile etkin";
+"Limit daemon installed" = "Sınır hizmeti kurulu";
+"Hardware limit is off" = "Donanım sınırı kapalı";
+"Turn Off & Restore" = "Kapat ve geri yükle";
+"Update Limit" = "Sınırı Güncelle";
+"Enable Limit" = "Sınırı Etkinleştir";
+"Hardware Charge Limit" = "Donanım Şarj Sınırı";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "AppleSMC kullanarak her 60 saniyede bir hafif arka plan kontrolü yapar. Kurulum veya kaldırma için macOS bir kez parolanızı ister, kapatmak normal şarjı geri getirir.";
+"Charging paused at limit (running on AC power)" = "Sınırda şarj duraklatıldı (AC güçte)";
+"Charging" = "Şarj oluyor";
+"Connected to power" = "Güce bağlı";
+"On battery" = "Pilde";
+"Charge limit set to %@%." = "Şarj sınırı %@% olarak ayarlandı.";
+"Battery charge limit turned off. Normal charging restored." = "Şarj sınırı kapatıldı. Normal şarj geri yüklendi.";
+"Could not encode battery configuration." = "Pil yapılandırması oluşturulamadı.";
+"RemoveMacAI needs your password to set up the battery charge limit." = "Şarj sınırını ayarlamak için RemoveMacAI parolanıza ihtiyaç duyar.";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "Şarj sınırını kapatıp normal şarjı geri yüklemek için RemoveMacAI parolanıza ihtiyaç duyar.";
+"Active via macOS PowerUIAgent" = "macOS PowerUIAgent ile etkin";
+"Renamed" = "Yeniden adlandırıldı";
+"SHA-256: %@" = "SHA-256: %@";

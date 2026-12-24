@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 
 /// A launch agent or daemon another app installed: updaters, helpers and
@@ -24,9 +25,11 @@ struct BackgroundItem: Identifiable, Hashable {
   }
 
   /// Whether what it runs is gone, as when its app was deleted and the agent
-  /// stayed behind. Such an item can't run, so it can go to the Trash. Only a
-  /// path macOS confirms is missing counts, and a command an interpreter runs
-  /// with -c or -e is never judged, so a working item isn't offered.
+  /// stayed behind, or whether it is a privileged helper in
+  /// `/Library/PrivilegedHelperTools/` whose app is no longer installed.
+  /// Such an item can't run for anything useful, so it can go to the Trash.
+  /// Only a path macOS confirms is missing counts, and a command an interpreter
+  /// runs with -c or -e is never judged, so a working item isn't offered.
   var isLeftover: Bool {
     var path = program
     if Self.interpreters.contains((program as NSString).lastPathComponent) {
@@ -35,7 +38,45 @@ struct BackgroundItem: Identifiable, Hashable {
       guard !inline, let script = rest.first(where: { !$0.hasPrefix("-") }) else { return false }
       path = script
     }
-    return Self.confirmedMissing(path)
+    if Self.confirmedMissing(path) { return true }
+    if Self.isOrphanedPrivilegedHelper(label: label, program: program) { return true }
+    return false
+  }
+
+  /// True for a `/Library/PrivilegedHelperTools/` helper whose vendor has no
+  /// matching app installed on this Mac.
+  static func isOrphanedPrivilegedHelper(
+    label: String,
+    program: String,
+    installed: Set<String>? = nil,
+    isKnownInstalled: ((String) -> Bool)? = nil
+  ) -> Bool {
+    guard program.hasPrefix("/Library/PrivilegedHelperTools/") else { return false }
+    guard let id = GhostFiles.bundleID(from: label) else { return false }
+    let installedIDs = installed ?? GhostFiles.installedBundleIDs()
+    if GhostFiles.belongsToInstalled(id, installed: installedIDs) { return false }
+    if let vendor = Self.vendorPrefix(of: id), installedIDs.contains(where: { $0.hasPrefix(vendor) }) {
+      return false
+    }
+    let lookup: (String) -> Bool = isKnownInstalled ?? { bid in
+      NSWorkspace.shared.urlForApplication(withBundleIdentifier: bid) != nil
+    }
+    return !lookup(id)
+  }
+
+  /// The `com.vendor.` prefix for a reverse-DNS identifier with 3+ parts.
+  static func vendorPrefix(of bundleID: String) -> String? {
+    let parts = bundleID.lowercased().split(separator: ".")
+    guard parts.count >= 3, parts[1].count >= 3 else { return nil }
+    return parts[0] + "." + parts[1] + "."
+  }
+
+  /// Helper binary under `/Library/PrivilegedHelperTools/` owned by this item, if any.
+  var privilegedHelperPath: String? {
+    guard program.hasPrefix("/Library/PrivilegedHelperTools/"),
+      FileManager.default.fileExists(atPath: program)
+    else { return nil }
+    return program
   }
 
   /// True only when macOS says the path doesn't exist, not when it can't look.
@@ -180,7 +221,11 @@ enum BackgroundItems {
         continue
       }
       // -n never overwrites; a move that doesn't happen is reported below.
-      let move = "/bin/mv -n \(Shell.quote(item.plist)) \(Shell.quote(trashPath(item.plist)))"
+      var moves = ["/bin/mv -n \(Shell.quote(item.plist)) \(Shell.quote(trashPath(item.plist)))"]
+      if let helper = item.privilegedHelperPath {
+        moves.append("/bin/mv -n \(Shell.quote(helper)) \(Shell.quote(trashPath(helper)))")
+      }
+      let move = moves.joined(separator: "; ")
       if item.system {
         let target = Shell.quote(item.target)
         adminCommands.append(

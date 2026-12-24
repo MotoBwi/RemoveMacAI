@@ -40,6 +40,8 @@ let usage = """
     removemacai export-setup <file.json>  save your current choices to a JSON file
     removemacai import-setup <file.json> [--dry-run] [--yes]
                                           restore choices from a JSON file
+    removemacai battery [status|set <50-100> [--gap <1-20>]|off]
+                                          set a hardware battery charge limit via AppleSMC
 
     removemacai revert          undo everything RemoveMacAI changed
     removemacai update [--yes]  download, check and install the latest release
@@ -73,7 +75,7 @@ func unknownOption(in args: [String]) -> String? {
 }
 let knownCommands = [
   "status", "doctor", "off", "on", "revert", "features", "tweaks", "apply", "undo",
-  "background", "clean", "large-files", "duplicates", "ghosts", "uninstall", "permissions", "update", "export", "export-setup", "import-setup", "pro", "selftest", "app", "help", "version",
+  "background", "clean", "large-files", "duplicates", "ghosts", "uninstall", "permissions", "battery", "update", "export", "export-setup", "import-setup", "pro", "selftest", "app", "help", "version",
 ]
 func commandDistance(_ a: String, _ b: String) -> Int {
   let a = Array(a), b = Array(b)
@@ -210,6 +212,9 @@ case "permissions":
   let yes = flag("--yes") || flag("-y")
   if let extra = args.first { Term.fail("unexpected argument \(extra)") }
   exit(Permissions.command(json: json, cleanUp: cleanUp, yes: yes) ? 0 : 1)
+case "battery":
+  args.removeFirst()
+  exit(BatteryLimit.command(args) ? 0 : 1)
 case "large-files":
   args.removeFirst()
   let minimum = option("--min").map { value -> Int in

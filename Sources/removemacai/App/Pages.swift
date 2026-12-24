@@ -962,6 +962,192 @@ struct StorageView: View {
   }
 }
 
+// MARK: - Battery Limit
+
+struct BatteryView: View {
+  @State private var battery: BatteryStatus? = BatteryLimit.status()
+  @State private var activeConfig: BatteryLimit.Config? = BatteryLimit.loadConfig()
+  @State private var runtimeState: BatteryLimit.RuntimeState = BatteryLimit.loadState()
+  @State private var limitValue: Double = Double(BatteryLimit.loadConfig()?.limit ?? BatteryLimit.defaultLimit)
+  @State private var gapValue: Int = BatteryLimit.loadConfig()?.gap ?? BatteryLimit.defaultGap
+  @State private var busy = false
+  @State private var message: String?
+
+  var isEnabled: Bool { activeConfig?.enabled == true && BatteryLimit.isDaemonInstalled }
+
+  var body: some View {
+    Form {
+      Section {
+        if let battery {
+          HStack(spacing: 16) {
+            Image(systemName: battery.isCharging ? "battery.100.bolt" : (battery.externalConnected ? "powerplug.fill" : "battery.75"))
+              .font(.system(size: 32))
+              .foregroundStyle(runtimeState.chargingPaused && isEnabled ? .orange : (battery.isCharging ? .green : .secondary))
+              .frame(width: 44)
+            VStack(alignment: .leading, spacing: 3) {
+              Text("\(battery.percent)%")
+                .font(.title.weight(.bold))
+                .monospacedDigit()
+              Text(statusLine(battery))
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            }
+            Spacer()
+            if battery.designCapacity > 0 {
+              VStack(alignment: .trailing, spacing: 2) {
+                Text("Health: \(battery.healthPercent)%")
+                  .font(.callout.weight(.semibold))
+                  .monospacedDigit()
+                Text("\(battery.maxCapacity) / \(battery.designCapacity) mAh")
+                  .font(.caption)
+                  .foregroundStyle(.secondary)
+                  .monospacedDigit()
+              }
+            }
+          }
+          .padding(.vertical, 4)
+        } else {
+          Text("No battery detected on this Mac.")
+            .foregroundStyle(.secondary)
+        }
+      } header: {
+        Text("Current Battery")
+      }
+
+      if battery != nil {
+        Section {
+          VStack(alignment: .leading, spacing: 8) {
+            HStack {
+              Text("Charge limit")
+              Spacer()
+              Text("\(Int(limitValue))%")
+                .font(.headline)
+                .monospacedDigit()
+            }
+            Slider(value: $limitValue, in: Double(BatteryLimit.minLimit)...Double(BatteryLimit.maxLimit), step: 5)
+            Text("Stops charging at \(Int(limitValue))% and resumes below \(max(BatteryLimit.minLimit - 10, Int(limitValue) - gapValue))%.")
+              .font(.caption)
+              .foregroundStyle(.secondary)
+          }
+          .padding(.vertical, 2)
+
+          Picker("Resume charging gap", selection: $gapValue) {
+            Text("3% below limit").tag(3)
+            Text("5% below limit").tag(5)
+            Text("10% below limit").tag(10)
+          }
+
+          HStack {
+            if let err = runtimeState.lastError, isEnabled {
+              Text(err)
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .textSelection(.enabled)
+            } else if let key = runtimeState.smcKey, isEnabled {
+              if key == "PowerUIAgent" {
+                Text(verbatim: "Active via macOS PowerUIAgent")
+                  .font(.caption)
+                  .foregroundStyle(.green)
+              } else {
+                Text("Active via AppleSMC (\(key))")
+                  .font(.caption)
+                  .foregroundStyle(.green)
+              }
+            } else if isEnabled {
+              Text("Limit daemon installed")
+                .font(.caption)
+                .foregroundStyle(.green)
+            } else {
+              Text("Hardware limit is off")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+            Spacer()
+            if busy { ProgressView().controlSize(.small) }
+            if isEnabled {
+              Button("Turn Off & Restore") { turnOff() }
+                .disabled(busy)
+            }
+            Button(isEnabled ? "Update Limit" : "Enable Limit") { applyLimit() }
+              .buttonStyle(.borderedProminent)
+              .disabled(busy)
+          }
+          .padding(.top, 4)
+        } header: {
+          Text("Hardware Charge Limit")
+        } footer: {
+          Footer("Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging.")
+        }
+
+        if let message {
+          Section {
+            Text(message)
+              .foregroundStyle(.secondary)
+              .textSelection(.enabled)
+          }
+        }
+      }
+    }
+    .formStyle(.grouped)
+    .navigationTitle("Battery Limit")
+    .toolbar {
+      ToolbarItem {
+        Button { refresh() } label: { Label("Refresh", systemImage: "arrow.clockwise") }
+      }
+    }
+    .task {
+      refresh()
+      while !Task.isCancelled {
+        try? await Task.sleep(nanoseconds: 15_000_000_000)
+        refresh()
+      }
+    }
+  }
+
+  func statusLine(_ b: BatteryStatus) -> String {
+    if isEnabled && runtimeState.chargingPaused && b.externalConnected {
+      return L("Charging paused at limit (running on AC power)")
+    }
+    if b.isCharging { return L("Charging") }
+    if b.externalConnected { return L("Connected to power") }
+    return L("On battery")
+  }
+
+  func refresh() {
+    battery = BatteryLimit.status()
+    activeConfig = BatteryLimit.loadConfig()
+    runtimeState = BatteryLimit.loadState()
+  }
+
+  func applyLimit() {
+    let target = Int(limitValue)
+    let gap = gapValue
+    busy = true
+    message = nil
+    Task.detached(priority: .userInitiated) {
+      let problem = BatteryLimit.enable(limit: target, gap: gap)
+      await MainActor.run {
+        self.busy = false
+        self.refresh()
+        self.message = problem ?? String(localized: "Charge limit set to \(target)%.")
+      }
+    }
+  }
+
+  func turnOff() {
+    busy = true
+    message = nil
+    Task.detached(priority: .userInitiated) {
+      let problem = BatteryLimit.disable()
+      await MainActor.run {
+        self.busy = false
+        self.refresh()
+        self.message = problem ?? String(localized: "Battery charge limit turned off. Normal charging restored.")
+      }
+    }
+  }
+}
+
 // MARK: - App permissions
 
 struct PermissionsView: View {
@@ -1263,9 +1449,23 @@ struct DuplicatesView: View {
             fileRow(file, keep: index == 0)
           }
         } header: {
-          HStack {
+          HStack(spacing: 8) {
             Text("\(group.files.count) copies, \(UISize.of(group.bytes)) each").textCase(nil)
+            if group.hasDifferentNames {
+              Text(verbatim: "Renamed")
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(.orange)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 1)
+                .background(Capsule().fill(Color.orange.opacity(0.14)))
+                .textCase(nil)
+            }
             Spacer()
+            Text(verbatim: "SHA-256: \(group.shortHash)")
+              .font(.caption.monospaced())
+              .foregroundStyle(.secondary)
+              .textSelection(.enabled)
+              .textCase(nil)
             Text("Extra: \(UISize.of(group.wastedBytes))").font(.caption).foregroundStyle(.secondary).textCase(nil)
           }
         }

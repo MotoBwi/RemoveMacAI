@@ -41,6 +41,7 @@ struct DetailView: View {
     case .group(let group): TweakGroupView(group: group)
     case .background: BackgroundView()
     case .permissions: PermissionsView()
+    case .battery: BatteryView()
     case .storage: StorageView()
     case .largeFiles: LargeFilesView()
     case .duplicates: DuplicatesView()
@@ -75,6 +76,7 @@ struct Sidebar: View {
             ForEach([TweakGroup.finder, .windows, .typing], id: \.self) { group in
               row(.group(group), badge: count(group))
             }
+            row(.battery)
           }
           Section("Clean Up") {
             row(.storage)

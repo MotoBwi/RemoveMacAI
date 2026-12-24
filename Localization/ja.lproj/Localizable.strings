@@ -761,3 +761,36 @@
 "Caches" = "キャッシュ";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "これを直すページを開く";
+
+/* Battery Limit */
+"Battery Limit" = "充電上限";
+"Health: %@%" = "状態: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "この Mac ではバッテリーが検出されませんでした。";
+"Current Battery" = "現在のバッテリー";
+"Charge limit" = "充電上限";
+"Stops charging at %@% and resumes below %@%." = "%@% で充電を停止し、%@% 未満で再開します。";
+"Resume charging gap" = "再開までの差";
+"3% below limit" = "上限より 3% 下";
+"5% below limit" = "上限より 5% 下";
+"10% below limit" = "上限より 10% 下";
+"Active via AppleSMC (%@)" = "AppleSMC (%@) で有効";
+"Limit daemon installed" = "上限サービスをインストール済み";
+"Hardware limit is off" = "ハードウェア上限はオフ";
+"Turn Off & Restore" = "オフにして元に戻す";
+"Update Limit" = "上限を更新";
+"Enable Limit" = "上限を有効にする";
+"Hardware Charge Limit" = "ハードウェア充電上限";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "AppleSMC を使って 60 秒ごとにバックグラウンドで確認します。インストール・削除時にパスワードを 1 回求めます。オフにすると通常の充電に戻ります。";
+"Charging paused at limit (running on AC power)" = "上限で充電を一時停止中（AC 電源）";
+"Charging" = "充電中";
+"Connected to power" = "電源に接続中";
+"On battery" = "バッテリー駆動";
+"Charge limit set to %@%." = "充電上限を %@% に設定しました。";
+"Battery charge limit turned off. Normal charging restored." = "充電上限をオフにしました。通常の充電に戻りました。";
+"Could not encode battery configuration." = "バッテリー設定を作成できませんでした。";
+"RemoveMacAI needs your password to set up the battery charge limit." = "充電上限を設定するには RemoveMacAI にパスワードが必要です。";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "充電上限をオフにして通常の充電に戻すには RemoveMacAI にパスワードが必要です。";
+"Active via macOS PowerUIAgent" = "macOS PowerUIAgent経由で有効";
+"Renamed" = "名前変更済み";
+"SHA-256: %@" = "SHA-256: %@";

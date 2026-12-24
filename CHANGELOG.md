@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.0
+
+- New Battery Limit page and `removemacai battery [status|set <50-100> [--gap <1-20>]|off]` command. Pauses charging at your chosen limit and resumes below your chosen gap using AppleSMC on supported Macs and native macOS `PowerUIAgent` on macOS 26/27 Apple Silicon.
+- Duplicates now include `1 KB` and `100 KB` minimum size options so small renamed copies (like certificates and documents) are detected alongside large files, skip 0-byte files, and display the `Renamed` badge plus the `SHA-256` hash prefix in both the app and CLI.
+- Background Items now flags orphaned third-party tools left in `/Library/PrivilegedHelperTools/` after an app is uninstalled and lets you move them to the Trash cleanly.
+
 ## 1.9.2
 
 - Closing the window with the menu bar icon on now leaves RemoveMacAI only in the menu bar. The Dock icon comes back when the window opens again, and Quit removes it everywhere.

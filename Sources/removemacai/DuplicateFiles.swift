@@ -16,12 +16,14 @@ struct DuplicateGroup: Identifiable, Hashable {
   let files: [DuplicateFile]
 
   var wastedBytes: Int64 { bytes * Int64(max(0, files.count - 1)) }
+  var hasDifferentNames: Bool { Set(files.map(\.name)).count > 1 }
+  var shortHash: String { String(id.prefix(12)) }
 }
 
 /// Finds exact duplicate files in the home folder using a 3-stage check:
 /// exact file size, first 64 KB SHA-256, then full SHA-256.
 enum DuplicateFiles {
-  static let sizes: [Int64] = [1, 10, 50, 100].map { $0 * 1_000_000 }
+  static let sizes: [Int64] = [1_000, 100_000, 1_000_000, 10_000_000, 50_000_000, 100_000_000]
   static let defaultMinimum: Int64 = 10_000_000
   static let partialBytes = 65_536
   static let limit = 200
@@ -46,7 +48,7 @@ enum DuplicateFiles {
       }
       guard values.isRegularFile == true, let size = values.fileSize else { continue }
       let bytes = Int64(size)
-      if bytes >= minimum { bySize[bytes, default: []].append(url.path) }
+      if bytes > 0 && bytes >= minimum { bySize[bytes, default: []].append(url.path) }
     }
 
     // Stage 2: partial SHA-256 (first 64 KB).
@@ -127,7 +129,8 @@ extension DuplicateFiles {
     let wasted = groups.reduce(Int64(0)) { $0 + $1.wastedBytes }
     print()
     for group in groups {
-      print(Term.bold(Term.size(group.bytes)) + Term.dim("  \(group.files.count) copies"))
+      let tag = group.hasDifferentNames ? "  [renamed]" : ""
+      print(Term.bold(Term.size(group.bytes)) + Term.dim("  \(group.files.count) copies  SHA-256 \(group.shortHash)\(tag)"))
       for file in group.files {
         let path = file.path.hasPrefix(Storage.home + "/") ? "~" + file.path.dropFirst(Storage.home.count) : file.path
         print("  " + path)

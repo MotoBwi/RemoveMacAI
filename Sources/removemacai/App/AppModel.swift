@@ -35,7 +35,7 @@ enum AppAppearance: String, CaseIterable, Identifiable {
 }
 
 enum Page: Hashable {
-  case overview, intelligence, group(TweakGroup), background, permissions, storage, largeFiles, duplicates, ghostFiles, uninstall, changes, pro
+  case overview, intelligence, group(TweakGroup), background, permissions, battery, storage, largeFiles, duplicates, ghostFiles, uninstall, changes, pro
 
   var title: String {
     switch self {
@@ -44,6 +44,7 @@ enum Page: Hashable {
     case .group(let g): return g.title
     case .background: return "Background Items"
     case .permissions: return "App Permissions"
+    case .battery: return "Battery Limit"
     case .storage: return "Storage"
     case .largeFiles: return "Large Files"
     case .duplicates: return "Duplicates"
@@ -61,6 +62,7 @@ enum Page: Hashable {
     case .group(let g): return g.symbol
     case .background: return "gearshape.2"
     case .permissions: return "hand.raised"
+    case .battery: return "battery.100.bolt"
     case .storage: return "internaldrive"
     case .largeFiles: return "doc.badge.ellipsis"
     case .duplicates: return "doc.on.doc"

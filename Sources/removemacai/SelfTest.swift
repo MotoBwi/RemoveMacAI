@@ -484,7 +484,9 @@ func selfTest() -> Bool {
   check(dupGroups.count == 1
     && dupGroups[0].files.count == 2
     && dupGroups[0].wastedBytes == Int64(sameA.count)
-    && dupGroups[0].files[0].name == "a.bin",
+    && dupGroups[0].files[0].name == "a.bin"
+    && dupGroups[0].hasDifferentNames
+    && dupGroups[0].shortHash.count == 12,
     "duplicate scan matches exact content only, skips Library, and keeps shortest path first")
   // Uninstaller: what counts as an app's leftover.
   let chrome = InstalledApp(path: "/Applications/Google Chrome.app", name: "Google Chrome", bundleID: "com.google.Chrome")
@@ -503,6 +505,27 @@ func selfTest() -> Bool {
     && Uninstaller.owns(label: "org.other.agent", program: "/Applications/Google Chrome.app/Contents/MacOS/helper", app: chrome)
     && !Uninstaller.owns(label: "com.google.keystone.agent", program: "/Library/Google/Keystone", app: chrome),
     "background items belong to an app by label or by what they run")
+  let teamViewer = InstalledApp(path: "/Applications/TeamViewer.app", name: "TeamViewer", bundleID: "com.teamviewer.TeamViewer")
+  check(Uninstaller.owns(label: "com.teamviewer.Helper", program: "/Library/PrivilegedHelperTools/com.teamviewer.Helper", app: teamViewer)
+    && Uninstaller.owns(label: "com.teamviewer.UninstallerHelper", program: "/Library/PrivilegedHelperTools/com.teamviewer.UninstallerHelper", app: teamViewer)
+    && !Uninstaller.owns(label: "com.teamviewer.Helper", program: "/Library/PrivilegedHelperTools/com.teamviewer.Helper", app: teamViewer, otherInstalled: ["com.teamviewer.Host"]),
+    "privileged helpers match by vendor prefix only when no sibling app from that vendor is installed")
+  check(BackgroundItem.isOrphanedPrivilegedHelper(
+      label: "com.teamviewer.Helper",
+      program: "/Library/PrivilegedHelperTools/com.teamviewer.Helper",
+      installed: ["com.google.Chrome"],
+      isKnownInstalled: { _ in false })
+    && !BackgroundItem.isOrphanedPrivilegedHelper(
+      label: "com.teamviewer.Helper",
+      program: "/Library/PrivilegedHelperTools/com.teamviewer.Helper",
+      installed: ["com.teamviewer.TeamViewer"],
+      isKnownInstalled: { _ in false })
+    && !BackgroundItem.isOrphanedPrivilegedHelper(
+      label: "com.teamviewer.Helper",
+      program: "/Library/LaunchDaemons/other",
+      installed: [],
+      isKnownInstalled: { _ in false }),
+    "orphaned privileged helpers are detected when no app from their vendor remains installed")
   check(!Uninstaller.removable(bundleID: "com.apple.Safari") && !Uninstaller.removable(bundleID: "io.github.motobwi.removemacai.app")
     && Uninstaller.removable(bundleID: "com.google.Chrome"), "Apple's apps and RemoveMacAI are never offered")
   let listed = [chrome, InstalledApp(path: "/Applications/Docker.app", name: "Docker", bundleID: "com.docker.docker")]
@@ -610,6 +633,18 @@ func selfTest() -> Bool {
   try? Data("{not json".utf8).write(to: badJournalURL)
   check(Doctor.checkJournal(url: badJournalURL).status == .warn,
     "doctor detects a corrupted journal without modifying it")
+  // BatteryLimit: hysteresis and daemon plist generation.
+  check(!BatteryLimit.shouldCharge(percent: 80, wasPaused: false, limit: 80, gap: 5)
+    && !BatteryLimit.shouldCharge(percent: 78, wasPaused: true, limit: 80, gap: 5)
+    && BatteryLimit.shouldCharge(percent: 75, wasPaused: true, limit: 80, gap: 5)
+    && BatteryLimit.shouldCharge(percent: 78, wasPaused: false, limit: 80, gap: 5)
+    && BatteryLimit.shouldCharge(percent: 100, wasPaused: true, limit: 100, gap: 5),
+    "battery charge limit stops at limit and resumes only below the hysteresis gap")
+  let sampleBatt = BatteryStatus(percent: 48, isCharging: true, externalConnected: true, designCapacity: 4629, maxCapacity: 3915, powerMilliwatts: 20000)
+  check(sampleBatt.healthPercent == 85, "battery health percentage is calculated from raw max and design capacity")
+  let battPlist = BatteryLimit.daemonPlistData(binary: "/Applications/RemoveMacAI.app/Contents/MacOS/RemoveMacAI")
+  check((try? PropertyListSerialization.propertyList(from: battPlist, format: nil) as? [String: Any])?["Label"] as? String == BatteryLimit.label,
+    "battery launch daemon plist uses the expected label")
   // SetupBackup: JSON round-trip, schema check, and unknown ID handling.
   let sampleConfig = SetupConfig(
     removeMacAIVersion: version,

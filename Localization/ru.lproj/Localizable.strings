@@ -762,3 +762,36 @@
 "Caches" = "Кэши";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "Открыть страницу, где это исправить";
+
+/* Battery Limit */
+"Battery Limit" = "Лимит заряда";
+"Health: %@%" = "Состояние: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "На этом Mac аккумулятор не обнаружен.";
+"Current Battery" = "Текущий аккумулятор";
+"Charge limit" = "Лимит заряда";
+"Stops charging at %@% and resumes below %@%." = "Останавливает зарядку на %@% и возобновляет ниже %@%.";
+"Resume charging gap" = "Гистерезис возобновления";
+"3% below limit" = "На 3% ниже лимита";
+"5% below limit" = "На 5% ниже лимита";
+"10% below limit" = "На 10% ниже лимита";
+"Active via AppleSMC (%@)" = "Активно через AppleSMC (%@)";
+"Limit daemon installed" = "Служба лимита установлена";
+"Hardware limit is off" = "Аппаратный лимит выключен";
+"Turn Off & Restore" = "Выключить и вернуть";
+"Update Limit" = "Обновить лимит";
+"Enable Limit" = "Включить лимит";
+"Hardware Charge Limit" = "Аппаратный лимит заряда";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "Лёгкая проверка каждые 60 секунд через AppleSMC. macOS спросит пароль один раз для установки или удаления, а выключение вернёт обычную зарядку.";
+"Charging paused at limit (running on AC power)" = "Зарядка на паузе у лимита (от сети)";
+"Charging" = "Заряжается";
+"Connected to power" = "От сети";
+"On battery" = "От аккумулятора";
+"Charge limit set to %@%." = "Лимит заряда установлен на %@%.";
+"Battery charge limit turned off. Normal charging restored." = "Лимит заряда выключен. Обычная зарядка восстановлена.";
+"Could not encode battery configuration." = "Не удалось сохранить настройки аккумулятора.";
+"RemoveMacAI needs your password to set up the battery charge limit." = "RemoveMacAI нужен пароль для настройки лимита заряда.";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "RemoveMacAI нужен пароль, чтобы выключить лимит и вернуть обычную зарядку.";
+"Active via macOS PowerUIAgent" = "Активно через macOS PowerUIAgent";
+"Renamed" = "Переименовано";
+"SHA-256: %@" = "SHA-256: %@";

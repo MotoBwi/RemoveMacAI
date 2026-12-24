@@ -108,12 +108,27 @@ enum Uninstaller {
     return appName.count >= 3 && base == appName
   }
 
-  /// Whether a launch agent or daemon belongs to the app: its label starts
-  /// with the app's bundle identifier, or what it runs is inside the app.
-  static func owns(label: String, program: String, app: InstalledApp) -> Bool {
+  /// Whether a launch agent, daemon, or privileged helper belongs to the app:
+  /// its label starts with the app's bundle identifier, what it runs is inside
+  /// the app, or (when no sibling app from the same vendor is installed) it
+  /// shares the app's `com.vendor.` prefix.
+  static func owns(
+    label: String,
+    program: String,
+    app: InstalledApp,
+    otherInstalled: Set<String> = []
+  ) -> Bool {
     let id = app.bundleID.lowercased()
     let l = label.lowercased()
-    return l == id || l.hasPrefix(id + ".") || program.hasPrefix(app.path + "/")
+    if l == id || l.hasPrefix(id + ".") || program.hasPrefix(app.path + "/") { return true }
+    if program.hasPrefix("/Library/PrivilegedHelperTools/"),
+      let vendor = BackgroundItem.vendorPrefix(of: id),
+      l.hasPrefix(vendor),
+      !otherInstalled.contains(where: { $0.hasPrefix(vendor) })
+    {
+      return true
+    }
+    return false
   }
 
   /// The app and everything found that belongs to it, with sizes.
@@ -138,13 +153,20 @@ enum Uninstaller {
     for folder in ["Library/Application Support", "Library/Caches"] {
       for path in vendorFolders(home + "/" + folder, app: app) { add(path) }
     }
+    let otherInstalled = GhostFiles.installedBundleIDs().subtracting([app.bundleID.lowercased()])
     for folder in systemFolders {
-      for path in Storage.children(folder)
-      where matches((path as NSString).lastPathComponent, bundleID: app.bundleID, name: app.name) {
-        add(path)
+      for path in Storage.children(folder) {
+        let name = (path as NSString).lastPathComponent
+        if matches(name, bundleID: app.bundleID, name: app.name)
+          || (folder == "/Library/PrivilegedHelperTools"
+            && owns(label: name, program: path, app: app, otherInstalled: otherInstalled))
+        {
+          add(path)
+        }
       }
     }
-    for item in BackgroundItems.scan() where owns(label: item.label, program: item.program, app: app) {
+    for item in BackgroundItems.scan()
+    where owns(label: item.label, program: item.program, app: app, otherInstalled: otherInstalled) {
       add(item.plist, item.system ? .daemon(label: item.label) : .agent(label: item.label))
     }
     return [items[0]] + items.dropFirst().sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }

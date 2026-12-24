@@ -762,3 +762,36 @@
 "Caches" = "कैश";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "वह पेज खोलें जो इसे ठीक करता है";
+
+/* Battery Limit */
+"Battery Limit" = "बैटरी लिमिट";
+"Health: %@%" = "हेल्थ: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "इस Mac में कोई बैटरी नहीं मिली।";
+"Current Battery" = "मौजूदा बैटरी";
+"Charge limit" = "चार्ज लिमिट";
+"Stops charging at %@% and resumes below %@%." = "%@% पर चार्जिंग रोकता है और %@% से नीचे फिर से शुरू करता है।";
+"Resume charging gap" = "दोबारा चार्जिंग का गैप";
+"3% below limit" = "लिमिट से 3% नीचे";
+"5% below limit" = "लिमिट से 5% नीचे";
+"10% below limit" = "लिमिट से 10% नीचे";
+"Active via AppleSMC (%@)" = "AppleSMC (%@) के ज़रिए चालू";
+"Limit daemon installed" = "लिमिट डेमन इंस्टॉल है";
+"Hardware limit is off" = "हार्डवेयर लिमिट बंद है";
+"Turn Off & Restore" = "बंद करें और रीस्टोर करें";
+"Update Limit" = "लिमिट अपडेट करें";
+"Enable Limit" = "लिमिट चालू करें";
+"Hardware Charge Limit" = "हार्डवेयर चार्ज लिमिट";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "AppleSMC के ज़रिए हर 60 सेकंड में हल्की बैकग्राउंड जाँच करता है। इसे लगाने या हटाने के लिए macOS एक बार पासवर्ड माँगता है, और बंद करने पर नॉर्मल चार्जिंग वापस आ जाती है।";
+"Charging paused at limit (running on AC power)" = "लिमिट पर चार्जिंग रुकी है (AC पावर पर)";
+"Charging" = "चार्ज हो रही है";
+"Connected to power" = "पावर से कनेक्टेड";
+"On battery" = "बैटरी पर";
+"Charge limit set to %@%." = "चार्ज लिमिट %@% पर सेट हुई।";
+"Battery charge limit turned off. Normal charging restored." = "बैटरी लिमिट बंद। नॉर्मल चार्जिंग वापस आ गई।";
+"Could not encode battery configuration." = "बैटरी कॉन्फ़िगरेशन बनाई नहीं जा सकी।";
+"RemoveMacAI needs your password to set up the battery charge limit." = "बैटरी चार्ज लिमिट सेट करने के लिए RemoveMacAI को पासवर्ड चाहिए।";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "बैटरी लिमिट बंद करने और नॉर्मल चार्जिंग वापस लाने के लिए RemoveMacAI को पासवर्ड चाहिए।";
+"Active via macOS PowerUIAgent" = "macOS PowerUIAgent के ज़रिए सक्रिय";
+"Renamed" = "नाम बदला गया";
+"SHA-256: %@" = "SHA-256: %@";

@@ -762,3 +762,36 @@
 "Caches" = "کیش";
 "%lld/%lld" = "%lld/%lld";
 "Open the page that fixes this" = "وہ صفحہ کھولیں جو اسے ٹھیک کرتا ہے";
+
+/* Battery Limit */
+"Battery Limit" = "بیٹری حد";
+"Health: %@%" = "صحت: %@%";
+"%@ / %@ mAh" = "%@ / %@ mAh";
+"No battery detected on this Mac." = "اس Mac پر کوئی بیٹری نہیں ملی۔";
+"Current Battery" = "موجودہ بیٹری";
+"Charge limit" = "چارج کی حد";
+"Stops charging at %@% and resumes below %@%." = "%@% پر چارجنگ روکتا ہے اور %@% سے نیچے دوبارہ شروع کرتا ہے۔";
+"Resume charging gap" = "دوبارہ چارجنگ کا فرق";
+"3% below limit" = "حد سے 3% نیچے";
+"5% below limit" = "حد سے 5% نیچے";
+"10% below limit" = "حد سے 10% نیچے";
+"Active via AppleSMC (%@)" = "AppleSMC (%@) کے ذریعے فعال";
+"Limit daemon installed" = "حد کی سروس انسٹال ہے";
+"Hardware limit is off" = "ہارڈویئر حد بند ہے";
+"Turn Off & Restore" = "بند کریں اور بحال کریں";
+"Update Limit" = "حد اپ ڈیٹ کریں";
+"Enable Limit" = "حد فعال کریں";
+"Hardware Charge Limit" = "ہارڈویئر چارج حد";
+"Runs a lightweight background check every 60 seconds using AppleSMC. macOS asks for your password once to install or remove it, and turning it off restores normal charging." = "AppleSMC کے ذریعے ہر 60 سیکنڈ میں ہلکی پس منظر جانچ کرتا ہے۔ انسٹال یا ہٹانے کے لیے macOS ایک بار پاس ورڈ مانگتا ہے، اور بند کرنے پر عام چارجنگ بحال ہو جاتی ہے۔";
+"Charging paused at limit (running on AC power)" = "حد پر چارجنگ رکی ہے (AC پاور پر)";
+"Charging" = "چارج ہو رہی ہے";
+"Connected to power" = "پاور سے منسلک";
+"On battery" = "بیٹری پر";
+"Charge limit set to %@%." = "چارج کی حد %@% پر مقرر ہو گئی۔";
+"Battery charge limit turned off. Normal charging restored." = "بیٹری حد بند۔ عام چارجنگ بحال ہو گئی۔";
+"Could not encode battery configuration." = "بیٹری کی ترتیب محفوظ نہ ہو سکی۔";
+"RemoveMacAI needs your password to set up the battery charge limit." = "بیٹری چارج حد لگانے کے لیے RemoveMacAI کو پاس ورڈ چاہیے۔";
+"RemoveMacAI needs your password to turn off the battery charge limit and restore normal charging." = "بیٹری حد بند کرنے اور عام چارجنگ بحال کرنے کے لیے RemoveMacAI کو پاس ورڈ چاہیے۔";
+"Active via macOS PowerUIAgent" = "macOS PowerUIAgent کے ذریعے فعال";
+"Renamed" = "نام تبدیل شدہ";
+"SHA-256: %@" = "SHA-256: %@";
